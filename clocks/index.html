@@ -9,6 +9,7 @@
 .wink-open{opacity:0;transform:scaleY(.07);transform-origin:198px 236px;transition:transform .3s cubic-bezier(.18,.75,.42,1.28),opacity .14s}.wink-face.eye-awake .wink-open{opacity:1;transform:scaleY(1)}.wink-face.eye-awake #wink-lid{opacity:0}body.wink{background:radial-gradient(ellipse at 50% 49%,#59334f,#2d1b33 58%,#17111f 82%)}body.wink .stage:fullscreen{background:radial-gradient(ellipse at center,#59334f,#17111f 80%)}body.wink .clock-picker a[aria-current]{background:#733b62;border-color:#dfa3bd}body.wink .wink-face{width:min(89vw,66svh,42rem)}body.wink .stage:fullscreen .wink-face{width:min(91vw,85vh)}@media(prefers-reduced-motion:reduce){.wink-open{transition:none}}@media(max-height:500px) and (orientation:landscape){body.wink .wink-face{width:min(65vw,50vh)}}
 body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#080f24 80%)}body.orbit .stage:fullscreen{background:radial-gradient(ellipse at center,#233b70,#080f24 80%)}body.orbit .clock-picker a[aria-current]{background:#3d5487;border-color:#9bc6f6}.clock-picker{max-width:100%}
 body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#081b25 82%)}body.comet .stage:fullscreen{background:radial-gradient(ellipse at center,#23504f,#081b25 80%)}body.comet .clock-picker a[aria-current]{background:#365d52;border-color:#bbd29d}body.comet .comet-face{width:min(88vw,66svh,41rem)}body.comet .stage:fullscreen .comet-face{width:min(91vw,76vh)}
+body.facet{background:radial-gradient(ellipse at 50% 48%,#402933,#221a25 56%,#120e18 83%)}body.facet .stage:fullscreen{background:radial-gradient(ellipse at center,#402933,#120e18 82%)}body.facet .clock-picker a[aria-current]{background:#683947;border-color:#f1ab9e}.clock-picker{row-gap:.3rem}
 </style>
 </head>
 <body>
@@ -265,9 +266,51 @@ body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#08
 <path d="m0-192 5 3-6 4-5 6m13-3-3 4" fill="none" stroke="#9d4e41" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
 </g>
 </svg>
+<svg id="facet-face" class="face facet-face" hidden viewBox="0 0 540 540" role="img" aria-labelledby="facet-title facet-desc">
+<title id="facet-title">Crimson Facet, designed by RK</title><desc id="facet-desc">A round charcoal and red clock with triangular glass panels. The shorter dark-red hand shows the hour and the longer bright-red hand shows the minutes. It shows Perth time.</desc>
+<defs>
+ <linearGradient id="rk-frame" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eff1f4"/><stop offset=".16" stop-color="#67717e"/><stop offset=".4" stop-color="#1b1e29"/><stop offset=".72" stop-color="#343d4c"/><stop offset="1" stop-color="#aab8cc"/></linearGradient>
+ <radialGradient id="rk-face" cx=".49" cy=".42" r=".66"><stop stop-color="#3c3845"/><stop offset=".6" stop-color="#211d28"/><stop offset="1" stop-color="#12121a"/></radialGradient>
+ <linearGradient id="rk-plate" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#49505e"/><stop offset=".47" stop-color="#21242e"/><stop offset="1" stop-color="#100f16"/></linearGradient>
+ <linearGradient id="rk-red" x1=".2" x2=".8" y1="0" y2="1"><stop stop-color="#ff9374"/><stop offset=".28" stop-color="#da3e51"/><stop offset=".7" stop-color="#9d1535"/><stop offset="1" stop-color="#3e112d"/></linearGradient>
+ <linearGradient id="rk-crimson" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#4c112b"/><stop offset=".45" stop-color="#a91f3a"/><stop offset="1" stop-color="#f16c5d"/></linearGradient>
+ <linearGradient id="rk-long" x1="0" x2="1"><stop stop-color="#ed4a58"/><stop offset=".5" stop-color="#ffbe9b"/><stop offset="1" stop-color="#c6274c"/></linearGradient>
+ <pattern id="rk-grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 6 6-2m-4 12 8-8" stroke="#a7acba" stroke-opacity=".16" stroke-width=".6"/></pattern>
+ <clipPath id="rk-window"><circle cx="270" cy="270" r="205"/></clipPath>
+</defs>
+<circle cx="270" cy="275" r="251" fill="#0b0c11"/>
+<circle cx="270" cy="270" r="249" fill="url(#rk-frame)" stroke="#c1c6d2" stroke-width="1.9"/>
+<circle cx="270" cy="270" r="237" fill="#1b202a" stroke="#3f4552" stroke-width="3"/>
+<circle cx="270" cy="270" r="219" fill="url(#rk-face)" stroke="#74808e" stroke-width="2"/>
+<g clip-path="url(#rk-window)" aria-hidden="true">
+<circle cx="270" cy="270" r="206" fill="url(#rk-grain)" opacity=".52"/>
+<path d="M139 348 100 241l39-96 85-64h92l85 64 39 96-39 107-42 48H181z" fill="url(#rk-plate)" stroke="#11111a" stroke-width="7" stroke-linejoin="round"/>
+<path d="m139 146 85-65-28 121-84 26zm262 0-85-65 28 121 84 26zM115 246l81-31-47 115zm310 0-81-31 47 115z" fill="#161822" stroke="#51525d" stroke-width="2"/>
+<path d="m220 96 48 46-62 36zm100 0-48 46 62 36z" fill="url(#rk-crimson)" stroke="#210f20" stroke-width="6" stroke-linejoin="round"/>
+<path d="m151 223 119-20 119 20-42 27-77 72-77-72z" fill="url(#rk-red)" stroke="#17131e" stroke-width="8" stroke-linejoin="round"/>
+<path d="m151 223 42 27 77 72 77-72 42-27m-119-20v119" fill="none" stroke="#201721" stroke-width="5" stroke-linejoin="round"/>
+<path d="m193 252-38 55-14-52zm154 0 38 55 14-52z" fill="url(#rk-crimson)" stroke="#1e1320" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 333h240l-31 60H181Z" fill="url(#rk-crimson)" stroke="#1f1622" stroke-width="6" stroke-linejoin="round"/>
+<path d="M150 338h240m-232 23h224m-149-28 37 35 37-35m-65 60 28-25 28 25" stroke="#281a25" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M160 214h220m-222 109h224" stroke="#89919b" stroke-opacity=".55" stroke-width="3"/>
+<path d="m183 396-34 49 30 10 24-55zm42 4-16 67 31 5 10-72zm46 0v75l30-2-10-73zm45 0 18 67 30-11-27-56zm43-2 30 55 28-14-38-49z" fill="url(#rk-red)" stroke="#1e1824" stroke-width="3"/>
+<path d="m221 105 33 33m65-33-34 35m-93 84 66 3m24 0 66-3m-161 122 42 0m83 0 41 0" fill="none" stroke="#ffb591" stroke-opacity=".61" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<circle cx="270" cy="270" r="208" fill="none" stroke="#a27882" stroke-opacity=".45"/>
+<g id="facet-marks" aria-hidden="true"></g>
+<g id="facet-minute" opacity="0" aria-hidden="true">
+<path d="M-4 16-8-159 0-199 8-159 4 16Z" fill="url(#rk-long)" stroke="#161522" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-3-21-4-155 0-192" fill="none" stroke="#fff2da" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<g id="facet-hour" opacity="0" aria-hidden="true">
+<path d="M-7 12-13-93 0-148 13-93 7 12Z" fill="#7c1e3c" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-7-25-9-94 0-141 5-95" fill="none" stroke="#ff9d87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="270" cy="270" r="14" fill="#1a1723" stroke="#cca9aa" stroke-width="2.5"/><circle cx="270" cy="270" r="7" fill="url(#rk-red)"/><path d="M266 267l4-2" stroke="#ffd4ac" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
 <h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
 <p id="clock-credit" class="credit" hidden>Design by HH</p>
-<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a><a id="choose-comet" href="/clocks/?design=comet-time">Comet Time</a></nav>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a><a id="choose-comet" href="/clocks/?design=comet-time">Comet Time</a><a id="choose-facet" href="/clocks/?design=crimson-facet">Crimson Facet</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -277,7 +320,7 @@ body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#08
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
   const design = new URLSearchParams(location.search).get('design');
-  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit', comet = design === 'comet-time';
+  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit', comet = design === 'comet-time', facet = design === 'crimson-facet';
   const winkFace = document.getElementById('wink-face');
   if (evil) {
     document.body.classList.add('evil');
@@ -325,16 +368,28 @@ body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#08
     document.getElementById('choose-comet').setAttribute('aria-current','page');
     document.title = 'Comet Time · Clocks';
   }
-  const cx = evil || wink || orbit || comet ? 270 : 240, cy = comet ? 302 : evil ? 300 : wink || orbit ? 270 : 240;
-  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : comet ? 'comet-' : '';
+  if (facet) {
+    document.body.classList.add('facet');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    document.getElementById('facet-face').removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'Crimson Facet';
+    const credit = document.getElementById('clock-credit');
+    credit.textContent = 'Design by RK';
+    credit.hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-facet').setAttribute('aria-current','page');
+    document.title = 'Crimson Facet · Clocks';
+  }
+  const cx = evil || wink || orbit || comet || facet ? 270 : 240, cy = comet ? 302 : evil ? 300 : wink || orbit || facet ? 270 : 240;
+  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : comet ? 'comet-' : facet ? 'facet-' : '';
   const marks = document.getElementById(prefix + 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = evil ? 193 : wink ? 201 : orbit ? 209 : comet ? 202 : 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : wink ? 201 : orbit ? 209 : comet ? 202 : facet ? 210 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:comet?(major?'#ead9a2':'#aeb891'):orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:facet?(major?'#f8c6ba':'#b9919b'):comet?(major?'#ead9a2':'#aeb891'):orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
   const hour = document.getElementById(prefix + 'hour'), minute = document.getElementById(prefix + 'minute');
