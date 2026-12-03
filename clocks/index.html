@@ -6,6 +6,7 @@
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081626;color:#e9f6ff}*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 52%,#173b5d 0%,#0c2139 45%,#081321 76%)}header{padding:clamp(.7rem,2.8vw,1.5rem) clamp(.9rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}a,button{font:inherit;color:inherit;text-decoration:none;border:1px solid #416484;border-radius:999px;padding:.55rem .9rem;background:#132b44;white-space:nowrap}button{cursor:pointer}a:hover,button:hover{background:#244767}a:focus-visible,button:focus-visible{outline:3px solid #82d9ff;outline-offset:4px}header p{margin:0;color:#aec8df;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.stage{display:grid;place-content:center;justify-items:center;padding:0 1rem 1.4rem;gap:.7rem}.stage:fullscreen{background:radial-gradient(ellipse at center,#193d60,#081321 77%);width:100%;height:100%;padding:1rem}.face{display:block;width:min(89vw,69vh,42rem);width:min(89vw,69svh,42rem);height:auto;filter:drop-shadow(0 1.15rem 1.45rem #020b17b5)}.stage:fullscreen .face{width:min(91vw,87vh)}.label{margin:0;text-transform:uppercase;letter-spacing:.23em;color:#c7def2;font-size:clamp(.72rem,2vw,.95rem);font-weight:760}.live{display:inline-block;width:.48em;height:.48em;border-radius:100%;background:#78e1ea;box-shadow:0 0 .6em #71e6f4;margin:0 .55em .16em 0}.stage:fullscreen button{position:absolute;top:1rem;right:1rem}@media(max-width:420px){header p{letter-spacing:.05em}}@media(max-height:460px) and (orientation:landscape){header{padding:.35rem .8rem}.stage{gap:.2rem;padding-bottom:.35rem}.face{width:min(65vw,64vh)}}
 .face[hidden]{display:none}.clock-picker{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.clock-picker a{font-size:.86rem;padding:.38rem .72rem}.clock-picker a[aria-current]{background:#315676;border-color:#9ccfed}.credit{margin:0;color:#debcad;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}body.evil{background:radial-gradient(ellipse at 50% 48%,#542648,#24162d 52%,#140f20 80%)}body.evil .stage:fullscreen{background:radial-gradient(ellipse at center,#542648,#140f20 77%)}body.evil .evil-face{width:min(89vw,62svh,40rem)}body.evil .stage:fullscreen .evil-face{width:min(91vw,73vh)}body.evil .clock-picker a[aria-current]{background:#653b60;border-color:#d7a0b8}.stage:fullscreen .clock-picker,.stage:fullscreen .credit{display:none}@media(max-height:500px) and (orientation:landscape){body.evil .evil-face{width:min(65vw,49vh)}}
+.wink-open{opacity:0;transform:scaleY(.07);transform-origin:198px 236px;transition:transform .3s cubic-bezier(.18,.75,.42,1.28),opacity .14s}.wink-face.eye-awake .wink-open{opacity:1;transform:scaleY(1)}.wink-face.eye-awake #wink-lid{opacity:0}body.wink{background:radial-gradient(ellipse at 50% 49%,#59334f,#2d1b33 58%,#17111f 82%)}body.wink .stage:fullscreen{background:radial-gradient(ellipse at center,#59334f,#17111f 80%)}body.wink .clock-picker a[aria-current]{background:#733b62;border-color:#dfa3bd}body.wink .wink-face{width:min(89vw,66svh,42rem)}body.wink .stage:fullscreen .wink-face{width:min(91vw,85vh)}@media(prefers-reduced-motion:reduce){.wink-open{transition:none}}@media(max-height:500px) and (orientation:landscape){body.wink .wink-face{width:min(65vw,50vh)}}
 </style>
 </head>
 <body>
@@ -107,9 +108,62 @@
 <circle cx="270" cy="300" r="9" fill="#41263f" stroke="#ffd589" stroke-width="2"/>
 <circle cx="268" cy="298" r="2.5" fill="#fff0bc"/>
 </svg>
+<svg id="wink-face" class="face wink-face" hidden viewBox="0 0 540 540" role="img" aria-labelledby="wink-title wink-desc">
+<title id="wink-title">The Hour Wink, designed by AC</title>
+<desc id="wink-desc">A smiling round clock with red hands and a cheeky tongue. Its left eye opens during the first minute of each Perth hour.</desc>
+<defs>
+ <linearGradient id="wink-metal" x2="1" y2="1"><stop stop-color="#ffe1d4"/><stop offset=".21" stop-color="#e58c94"/><stop offset=".47" stop-color="#5b233f"/><stop offset=".73" stop-color="#ac5266"/><stop offset="1" stop-color="#ffd2ae"/></linearGradient>
+ <linearGradient id="wink-dark" x2="0" y2="1"><stop stop-color="#5b283e"/><stop offset="1" stop-color="#291923"/></linearGradient>
+ <radialGradient id="wink-dial" cx=".39" cy=".34" r=".72"><stop stop-color="#fffdf1"/><stop offset=".64" stop-color="#fff2d9"/><stop offset="1" stop-color="#eac6b4"/></radialGradient>
+ <linearGradient id="wink-red" x1="0" x2="1" y1="0" y2=".15"><stop stop-color="#ff696a"/><stop offset=".48" stop-color="#d82147"/><stop offset="1" stop-color="#841d41"/></linearGradient>
+ <linearGradient id="wink-pink" x2="0" y2="1"><stop stop-color="#ffb7b0"/><stop offset="1" stop-color="#dc566f"/></linearGradient>
+ <radialGradient id="wink-iris"><stop stop-color="#67132b"/><stop offset=".58" stop-color="#c72d43"/><stop offset=".9" stop-color="#f45c62"/><stop offset="1" stop-color="#831b3a"/></radialGradient>
+ <pattern id="wink-dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".55" fill="#a95961" opacity=".3"/></pattern>
+ <clipPath id="wink-eye-window"><path d="M174 236Q198 197 222 236 198 273 174 236Z"/></clipPath>
+</defs>
+<circle cx="270" cy="275" r="256" fill="#1b0f1d"/>
+<circle cx="270" cy="270" r="253" fill="url(#wink-metal)" stroke="#f8c2b5" stroke-width="2"/>
+<circle cx="270" cy="270" r="240" fill="url(#wink-dark)" stroke="#6a3c55" stroke-width="3"/>
+<circle cx="270" cy="270" r="221" fill="url(#wink-dial)" stroke="#ffd9c8" stroke-width="2.7"/>
+<circle cx="270" cy="270" r="219" fill="url(#wink-dot)" opacity=".55"/>
+<circle cx="270" cy="270" r="212" fill="none" stroke="#b77b85" stroke-opacity=".48"/>
+<path d="M89 107a243 243 0 0 1 117-72M421 458a242 242 0 0 1-100 50" fill="none" stroke="#ffe2d1" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+<g id="wink-marks" aria-hidden="true"></g>
+<g aria-hidden="true">
+  <ellipse cx="164" cy="268" rx="19" ry="8" fill="#e56f81" opacity=".23"/>
+  <ellipse cx="363" cy="264" rx="18" ry="8" fill="#e56f81" opacity=".23"/>
+  <path id="wink-lid" d="M174 237q22-45 47-6" fill="none" stroke="#513140" stroke-width="7" stroke-linecap="round"/>
+  <path d="M303 230q22-44 47-6" fill="none" stroke="#513140" stroke-width="7" stroke-linecap="round"/>
+  <g id="wink-open" class="wink-open">
+    <path d="M174 236Q198 197 222 236 198 273 174 236Z" fill="#fffaf2" stroke="#513140" stroke-width="5.5" stroke-linejoin="round"/>
+    <g clip-path="url(#wink-eye-window)">
+      <circle cx="198" cy="236" r="19" fill="url(#wink-iris)" stroke="#961c3c" stroke-width="1.8"/>
+      <circle cx="198.5" cy="236" r="9.5" fill="#392137"/>
+      <circle cx="194.5" cy="231.4" r="3.9" fill="#fff5e5"/>
+      <circle cx="203" cy="241" r="1.75" fill="#ffd0c3"/>
+    </g>
+  </g>
+  <path d="M188 316q41 51 92 33 34-13 61-57-16 62-68 78-45 13-85-54Z" fill="#53283e"/>
+  <path d="M195 329q17 17 39 22-10 16-24 24-15 7-22 0-10-12 7-46z" fill="url(#wink-pink)" stroke="#633746" stroke-width="4.6" stroke-linejoin="round"/>
+  <path d="M201 359q8-12 13-14" fill="none" stroke="#9b4056" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M185 316q7-8 14-9m134-16q6-3 12-2" fill="none" stroke="#513140" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<g id="wink-minute" opacity="0" aria-hidden="true">
+ <path d="M-4 10-5-132h10L4 10z" fill="#b27179" stroke="#4d2538" stroke-width="2"/>
+ <path d="M-8-108-9-164 0-187 9-164 8-108Z" fill="url(#wink-red)" stroke="#631936" stroke-width="2.8" stroke-linejoin="round"/>
+ <path d="M-5-119v-42l3-15" fill="none" stroke="#ffd2bd" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g id="wink-hour" opacity="0" aria-hidden="true">
+ <path d="M-5 9-5-93h10L5 9z" fill="#734254" stroke="#4d2538" stroke-width="2"/>
+ <path d="M-10-68l-1-44 11-22 11 22-1 44Z" fill="url(#wink-red)" stroke="#631936" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M-6-77v-31l4-13" fill="none" stroke="#ffc2b7" stroke-opacity=".73" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<circle cx="270" cy="270" r="11" fill="#4c2337" stroke="#edb2a5" stroke-width="2.5"/>
+<circle cx="267.5" cy="267.5" r="3" fill="#fff0d0"/>
+</svg>
 <h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
 <p id="clock-credit" class="credit" hidden>Design by HH</p>
-<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a></nav>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -118,7 +172,9 @@
   const zone = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
-  const evil = new URLSearchParams(location.search).get('design') === 'evil-teacher';
+  const design = new URLSearchParams(location.search).get('design');
+  const evil = design === 'evil-teacher', wink = design === 'hour-wink';
+  const winkFace = document.getElementById('wink-face');
   if (evil) {
     document.body.classList.add('evil');
     document.getElementById('curve-face').setAttribute('hidden','');
@@ -129,21 +185,35 @@
     document.getElementById('choose-evil').setAttribute('aria-current','page');
     document.title = 'Evil Teacher · Clocks';
   }
-  const cx = evil ? 270 : 240, cy = evil ? 300 : 240;
-  const marks = document.getElementById(evil ? 'evil-marks' : 'marks');
+  if (wink) {
+    document.body.classList.add('wink');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    winkFace.removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'The Hour Wink';
+    const credit = document.getElementById('clock-credit');
+    credit.textContent = 'Design by AC';
+    credit.hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-wink').setAttribute('aria-current','page');
+    document.title = 'The Hour Wink · Clocks';
+  }
+  const cx = evil || wink ? 270 : 240, cy = evil ? 300 : wink ? 270 : 240;
+  const prefix = evil ? 'evil-' : wink ? 'wink-' : '';
+  const marks = document.getElementById(prefix + 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = evil ? 193 : 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : wink ? 201 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
-  const hour = document.getElementById(evil ? 'evil-hour' : 'hour'), minute = document.getElementById(evil ? 'evil-minute' : 'minute');
+  const hour = document.getElementById(prefix + 'hour'), minute = document.getElementById(prefix + 'minute');
   const translate = 'translate(' + cx + ' ' + cy + ') rotate(';
   function tick() {
     const parts = Object.fromEntries(zone.formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
+    if (wink) winkFace.classList.toggle('eye-awake', parts.minute === 0);
     const minutes = parts.minute + parts.second / 60;
     hour.setAttribute('transform', translate + (parts.hour % 12 * 30 + minutes / 2) + ')');
     minute.setAttribute('transform', translate + (minutes * 6) + ')');
