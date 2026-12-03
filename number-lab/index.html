@@ -82,30 +82,8 @@ button.icon-btn:not(.cell):not(.tile){min-height:32px;padding:4px 8px;font-size:
  box-shadow:0 4px 11px #37275c55;font-size:26px;font-weight:900;
 }
 </style>
-<style>
-#entry{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#355550,#101d26 72%);color:#fff7e6}
-#entry .intro{margin:auto;width:min(100%,440px);padding:clamp(18px,6vw,30px);text-align:center;border:1px solid #bd9c5e90;border-radius:24px;box-shadow:0 18px 60px #090c13aa;background:#17282b}
-#entry img{display:block;width:min(52vw,192px);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 13px;border:1px solid #e4c481;border-radius:18px}
-.entry-kicker{font-size:.72rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#e5c988}
-#entry h2{font-size:clamp(1.8rem,6vw,2.35rem);margin:.23rem 0 .45rem}
-#entry form{display:grid;gap:9px;max-width:250px;margin:18px auto 8px}
-#entry label{font-size:.86rem;font-weight:750;color:#f1dca9}
-#entry input{color:#fff7e6;background:#101e23;border:1px solid #c9aa7c;border-radius:11px;padding:9px;text-align:center;letter-spacing:.35em;min-width:0}
-#entry button{background:#e7ce95;color:#122628;border-color:#e7ce95}
-#entry button:focus-visible,#entry input:focus-visible,#entry a:focus-visible{outline-color:#d8c2ff}
-#entry a{color:#cde9e1;font-weight:650;font-size:.86rem}
-#entry-error{color:#ffd1bd;min-height:1.4em;margin:0;font-size:.86rem}
-</style>
 </head><body>
-<section id="entry" aria-labelledby="entry-title"><div class="intro">
-<img src="/portal/assets/game-icons/number-lab.svg" alt="" width="400" height="400">
-<p class="entry-kicker">Vandawoods · Class Games</p><h2 id="entry-title">Number Lab</h2>
-<p>Build with arrays and ten-frames.</p>
-<form id="entry-form"><label for="entry-pin">Class PIN</label>
-<input id="entry-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required autofocus>
-<p id="entry-error" role="status"></p><button type="submit">Open Number Lab</button></form>
-<a href="/#class-games">Back to Class Games</a></div></section>
-<div class="shell" hidden>
+<div class="shell">
 <header><div class="brand"><span class="mark" aria-hidden="true">▦</span><div><div class="eyebrow">Dino Bytes · Maths tools</div><h1>Number Lab</h1></div></div><button id="fullscreen" type="button" hidden>Full screen</button></header>
 <div class="tabs" role="tablist" aria-label="Maths tool"><button id="tab-s" type="button" role="tab" aria-controls="lab" aria-selected="true">▦ Arrays</button><button id="tab-f" type="button" role="tab" aria-controls="lab" aria-selected="false" tabindex="-1">⠿ Ten-frames</button></div>
 <main id="lab" role="tabpanel" aria-labelledby="tab-s" class="workspace">
@@ -694,35 +672,5 @@ function renderSymbolsV5(board){symbolsV5UI?.paint(board);}
 makeBank();
 if(typeof setupSymbolsV5==='function')setupSymbolsV5();
 render();
-</script>
-<script>
-(() => {
-  'use strict';
-  // Classroom entry prompt, not private access control for this static game.
-  const form = document.getElementById('entry-form');
-  const input = document.getElementById('entry-pin');
-  const error = document.getElementById('entry-error');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (input.value !== '1010') {
-      error.textContent = 'That PIN didn’t match. Try again.';
-      input.setAttribute('aria-invalid', 'true');
-      input.focus();
-      input.select();
-      return;
-    }
-    input.value = '';
-    document.getElementById('entry').hidden = true;
-    document.querySelector('.shell').hidden = false;
-    window.dispatchEvent(new Event('resize'));
-    const heading = document.querySelector('.shell h1');
-    heading.tabIndex = -1;
-    heading.focus({preventScroll:true});
-  });
-  input.addEventListener('input', () => {
-    input.removeAttribute('aria-invalid');
-    error.textContent = '';
-  });
-})();
 </script>
 </body></html>
