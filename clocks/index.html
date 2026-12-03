@@ -7,6 +7,7 @@
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081626;color:#e9f6ff}*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 52%,#173b5d 0%,#0c2139 45%,#081321 76%)}header{padding:clamp(.7rem,2.8vw,1.5rem) clamp(.9rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}a,button{font:inherit;color:inherit;text-decoration:none;border:1px solid #416484;border-radius:999px;padding:.55rem .9rem;background:#132b44;white-space:nowrap}button{cursor:pointer}a:hover,button:hover{background:#244767}a:focus-visible,button:focus-visible{outline:3px solid #82d9ff;outline-offset:4px}header p{margin:0;color:#aec8df;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.stage{display:grid;place-content:center;justify-items:center;padding:0 1rem 1.4rem;gap:.7rem}.stage:fullscreen{background:radial-gradient(ellipse at center,#193d60,#081321 77%);width:100%;height:100%;padding:1rem}.face{display:block;width:min(89vw,69vh,42rem);width:min(89vw,69svh,42rem);height:auto;filter:drop-shadow(0 1.15rem 1.45rem #020b17b5)}.stage:fullscreen .face{width:min(91vw,87vh)}.label{margin:0;text-transform:uppercase;letter-spacing:.23em;color:#c7def2;font-size:clamp(.72rem,2vw,.95rem);font-weight:760}.live{display:inline-block;width:.48em;height:.48em;border-radius:100%;background:#78e1ea;box-shadow:0 0 .6em #71e6f4;margin:0 .55em .16em 0}.stage:fullscreen button{position:absolute;top:1rem;right:1rem}@media(max-width:420px){header p{letter-spacing:.05em}}@media(max-height:460px) and (orientation:landscape){header{padding:.35rem .8rem}.stage{gap:.2rem;padding-bottom:.35rem}.face{width:min(65vw,64vh)}}
 .face[hidden]{display:none}.clock-picker{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.clock-picker a{font-size:.86rem;padding:.38rem .72rem}.clock-picker a[aria-current]{background:#315676;border-color:#9ccfed}.credit{margin:0;color:#debcad;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}body.evil{background:radial-gradient(ellipse at 50% 48%,#542648,#24162d 52%,#140f20 80%)}body.evil .stage:fullscreen{background:radial-gradient(ellipse at center,#542648,#140f20 77%)}body.evil .evil-face{width:min(89vw,62svh,40rem)}body.evil .stage:fullscreen .evil-face{width:min(91vw,73vh)}body.evil .clock-picker a[aria-current]{background:#653b60;border-color:#d7a0b8}.stage:fullscreen .clock-picker,.stage:fullscreen .credit{display:none}@media(max-height:500px) and (orientation:landscape){body.evil .evil-face{width:min(65vw,49vh)}}
 .wink-open{opacity:0;transform:scaleY(.07);transform-origin:198px 236px;transition:transform .3s cubic-bezier(.18,.75,.42,1.28),opacity .14s}.wink-face.eye-awake .wink-open{opacity:1;transform:scaleY(1)}.wink-face.eye-awake #wink-lid{opacity:0}body.wink{background:radial-gradient(ellipse at 50% 49%,#59334f,#2d1b33 58%,#17111f 82%)}body.wink .stage:fullscreen{background:radial-gradient(ellipse at center,#59334f,#17111f 80%)}body.wink .clock-picker a[aria-current]{background:#733b62;border-color:#dfa3bd}body.wink .wink-face{width:min(89vw,66svh,42rem)}body.wink .stage:fullscreen .wink-face{width:min(91vw,85vh)}@media(prefers-reduced-motion:reduce){.wink-open{transition:none}}@media(max-height:500px) and (orientation:landscape){body.wink .wink-face{width:min(65vw,50vh)}}
+body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#080f24 80%)}body.orbit .stage:fullscreen{background:radial-gradient(ellipse at center,#233b70,#080f24 80%)}body.orbit .clock-picker a[aria-current]{background:#3d5487;border-color:#9bc6f6}.clock-picker{max-width:100%}
 </style>
 </head>
 <body>
@@ -161,9 +162,61 @@
 <circle cx="270" cy="270" r="11" fill="#4c2337" stroke="#edb2a5" stroke-width="2.5"/>
 <circle cx="267.5" cy="267.5" r="3" fill="#fff0d0"/>
 </svg>
+<svg id="orbit-face" class="face orbit-face" hidden viewBox="0 0 540 540" role="img" aria-labelledby="orbit-title orbit-desc">
+<title id="orbit-title">Rocket Orbit, designed by MH</title><desc id="orbit-desc">A space-themed analogue clock. The rocket points to the hour and the long trail of stars points to the minutes. Earth and the Moon stay still.</desc>
+<defs>
+<linearGradient id="orb-rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7f2ff"/><stop offset=".16" stop-color="#76aedf"/><stop offset=".43" stop-color="#172849"/><stop offset=".73" stop-color="#6265a1"/><stop offset="1" stop-color="#acd9ff"/></linearGradient>
+<radialGradient id="orb-space" cx=".46" cy=".46" r=".68"><stop stop-color="#273c68"/><stop offset=".55" stop-color="#142248"/><stop offset="1" stop-color="#080f27"/></radialGradient>
+<radialGradient id="orb-sea" cx=".35" cy=".28" r=".74"><stop stop-color="#71e6ed"/><stop offset=".38" stop-color="#188dc1"/><stop offset=".75" stop-color="#175b9c"/><stop offset="1" stop-color="#0c285e"/></radialGradient>
+<linearGradient id="orb-land" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#b1daa0"/><stop offset=".47" stop-color="#54aa83"/><stop offset="1" stop-color="#317377"/></linearGradient>
+<radialGradient id="orb-moon" cx=".32" cy=".25" r=".7"><stop stop-color="#eff3ff"/><stop offset=".56" stop-color="#a3b4d0"/><stop offset="1" stop-color="#536582"/></radialGradient>
+<linearGradient id="orb-hull" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#8199c8"/><stop offset=".32" stop-color="#f8fbff"/><stop offset=".61" stop-color="#c9e2fc"/><stop offset="1" stop-color="#7089bf"/></linearGradient>
+<linearGradient id="orb-flame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff8ba"/><stop offset=".5" stop-color="#ffb55e"/><stop offset="1" stop-color="#e66b68"/></linearGradient>
+<radialGradient id="orb-nebula"><stop stop-color="#8c5fca" stop-opacity=".37"/><stop offset="1" stop-color="#8c5fca" stop-opacity="0"/></radialGradient>
+<clipPath id="orb-window"><circle cx="270" cy="270" r="213"/></clipPath>
+<clipPath id="orb-earth-window"><circle cx="270" cy="270" r="79"/></clipPath>
+<path id="orb-star" d="M0-10 2.8-3.1 10-3 4.4 1.9 6.3 9 0 4.9-6.3 9-4.4 1.9-10-3-2.8-3.1Z"/>
+</defs>
+<circle cx="270" cy="275" r="254" fill="#05091b"/>
+<circle cx="270" cy="270" r="251" fill="url(#orb-rim)" stroke="#acc8ef" stroke-width="2"/>
+<circle cx="270" cy="270" r="239" fill="#152344" stroke="#4c6a98" stroke-width="2"/>
+<circle cx="270" cy="270" r="222" fill="url(#orb-space)" stroke="#9ab5d9" stroke-width="2"/>
+<circle cx="270" cy="270" r="212" fill="none" stroke="#9ab5d9" stroke-opacity=".26"/>
+<g clip-path="url(#orb-window)" aria-hidden="true">
+<ellipse cx="158" cy="144" rx="181" ry="52" transform="rotate(-25 158 144)" fill="url(#orb-nebula)"/>
+<ellipse cx="394" cy="375" rx="168" ry="70" transform="rotate(-24 394 375)" fill="url(#orb-nebula)"/>
+<path d="M90 308q105-175 345-167M117 404q159 26 308-153" fill="none" stroke="#a087d2" stroke-width="1.4" stroke-dasharray="2 16" opacity=".47"/>
+<g fill="#c9e4ff" opacity=".5">
+<circle cx="91" cy="247" r="1.9"/><circle cx="117" cy="208" r="1.1"/><circle cx="137" cy="155" r="1.1"/><circle cx="158" cy="194" r="1.1"/><circle cx="176" cy="127" r="1.1"/><circle cx="200" cy="103" r="1.9"/><circle cx="225" cy="156" r="1.1"/><circle cx="277" cy="93" r="1.1"/><circle cx="310" cy="172" r="1.1"/><circle cx="341" cy="110" r="1.1"/><circle cx="361" cy="194" r="1.9"/><circle cx="422" cy="188" r="1.1"/><circle cx="445" cy="251" r="1.1"/><circle cx="411" cy="283" r="1.1"/><circle cx="372" cy="322" r="1.1"/><circle cx="438" cy="339" r="1.9"/><circle cx="396" cy="408" r="1.1"/><circle cx="344" cy="424" r="1.1"/><circle cx="311" cy="387" r="1.1"/><circle cx="260" cy="450" r="1.1"/><circle cx="212" cy="413" r="1.9"/><circle cx="170" cy="378" r="1.1"/><circle cx="144" cy="425" r="1.1"/><circle cx="119" cy="332" r="1.1"/><circle cx="183" cy="305" r="1.1"/><circle cx="355" cy="271" r="1.9"/><circle cx="111" cy="274" r="1.1"/><circle cx="389" cy="146" r="1.1"/>
+</g></g>
+<g id="orbit-marks" aria-hidden="true"></g>
+<g id="orbit-earth" aria-hidden="true">
+<circle cx="270" cy="270" r="86" fill="#81dff5" opacity=".16"/><circle cx="270" cy="270" r="80" fill="url(#orb-sea)" stroke="#9ee8f1" stroke-width="2"/>
+<g clip-path="url(#orb-earth-window)">
+<path d="M192 237l14-19 17 2 12-13 13 4 13-13 18 5 10-8 22 7 17 10 9 15-10 8-9-6-8 15-15 1-8 10-10-5-2 15-10-1-5-13-14-5-5 8-14-3-8 9-14-10-12 2zM253 260l8 1 9 16 10 3-5 6-13-4zM283 279l13-9 9 6-5 8-16 2zM301 286l13-2 9 6-11 3zM278 316l7-15 18 4 10-11 13 3 6 15-7 16-15 4-11-7-13 7-10-7zM320 338l10-3 2 8-8 5zM339 323l9-9 3 6-7 14zM196 311l15 2 13 15 17 2 6 10-11 13-36-16zM221 348l32-3 18 6 30-6 37 1 5 16-113 8z" fill="url(#orb-land)" stroke="#b5deb8" stroke-opacity=".45" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M185 226q32-14 53 12t57 3m-101 51q30-17 57 9t70-2m-13-72q16-14 44-3m-131 111q17-4 50 11" fill="none" stroke="#e8fbff" stroke-opacity=".41" stroke-linecap="round" stroke-width="4"/>
+<path d="M204 309q9 28 42 37M205 238q8-20 27-29" fill="none" stroke="#b3f7ff" stroke-opacity=".38" stroke-width="2"/>
+</g></g>
+<g id="orbit-moon" aria-hidden="true" transform="translate(380 375)">
+<circle r="30" fill="#667da8" opacity=".32"/><circle r="26" fill="url(#orb-moon)" stroke="#d3e6ff" stroke-width="1.5"/>
+<g fill="#63728e" stroke="#c3cfe2" stroke-width="1" opacity=".74"><circle cx="-9" cy="-9" r="7"/><circle cx="8" cy="6" r="8"/><circle cx="11" cy="-11" r="4"/><circle cx="-10" cy="12" r="4"/></g>
+</g>
+<g id="orbit-minute" opacity="0" aria-hidden="true">
+<path d="M0-84V-203" stroke="#ddbe78" stroke-opacity=".5" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="2 6"/>
+<g fill="#ffdc82" stroke="#715635" stroke-width="1.7" stroke-linejoin="round">
+<use href="#orb-star" transform="translate(0 -93) scale(.44)"/><use href="#orb-star" transform="translate(0 -113) scale(.58)"/><use href="#orb-star" transform="translate(0 -138) scale(.68)"/><use href="#orb-star" transform="translate(0 -165) scale(.81)"/><use href="#orb-star" transform="translate(0 -195) scale(1.13)" fill="#fff1ad"/>
+</g></g>
+<g id="orbit-hour" opacity="0" aria-hidden="true">
+<path d="M0-76v-47" fill="none" stroke="#ed8373" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/>
+<path d="M-7-112q-8 14 7 28 15-14 7-28z" fill="url(#orb-flame)" stroke="#6e405e" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-10-139-21-118l3 11 15-10m13-22 11 21-3 11-15-10" fill="#e35e74" stroke="#3b3558" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M0-164q-17 13-15 36l5 13h20l5-13q2-23-15-36z" fill="url(#orb-hull)" stroke="#343658" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M-9-154 0-164l9 10q-9 5-18 0z" fill="#f57780" stroke="#784b72" stroke-width="1.2"/>
+<circle cx="0" cy="-145" r="3.8" fill="#33628e" stroke="#dcefff" stroke-width="1.2"/><circle cx="0" cy="-134" r="3.4" fill="#33628e" stroke="#dcefff" stroke-width="1.1"/><circle cx="0" cy="-124" r="2.9" fill="#33628e" stroke="#dcefff" stroke-width="1"/>
+</g></svg>
 <h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
 <p id="clock-credit" class="credit" hidden>Design by HH</p>
-<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a></nav>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -173,7 +226,7 @@
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
   const design = new URLSearchParams(location.search).get('design');
-  const evil = design === 'evil-teacher', wink = design === 'hour-wink';
+  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit';
   const winkFace = document.getElementById('wink-face');
   if (evil) {
     document.body.classList.add('evil');
@@ -197,16 +250,28 @@
     document.getElementById('choose-wink').setAttribute('aria-current','page');
     document.title = 'The Hour Wink · Clocks';
   }
-  const cx = evil || wink ? 270 : 240, cy = evil ? 300 : wink ? 270 : 240;
-  const prefix = evil ? 'evil-' : wink ? 'wink-' : '';
+  if (orbit) {
+    document.body.classList.add('orbit');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    document.getElementById('orbit-face').removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'Rocket Orbit';
+    const credit = document.getElementById('clock-credit');
+    credit.textContent = 'Design by MH';
+    credit.hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-orbit').setAttribute('aria-current','page');
+    document.title = 'Rocket Orbit · Clocks';
+  }
+  const cx = evil || wink || orbit ? 270 : 240, cy = evil ? 300 : wink || orbit ? 270 : 240;
+  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : '';
   const marks = document.getElementById(prefix + 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = evil ? 193 : wink ? 201 : 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : wink ? 201 : orbit ? 209 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
   const hour = document.getElementById(prefix + 'hour'), minute = document.getElementById(prefix + 'minute');
