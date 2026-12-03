@@ -8,6 +8,7 @@
 .face[hidden]{display:none}.clock-picker{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.clock-picker a{font-size:.86rem;padding:.38rem .72rem}.clock-picker a[aria-current]{background:#315676;border-color:#9ccfed}.credit{margin:0;color:#debcad;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}body.evil{background:radial-gradient(ellipse at 50% 48%,#542648,#24162d 52%,#140f20 80%)}body.evil .stage:fullscreen{background:radial-gradient(ellipse at center,#542648,#140f20 77%)}body.evil .evil-face{width:min(89vw,62svh,40rem)}body.evil .stage:fullscreen .evil-face{width:min(91vw,73vh)}body.evil .clock-picker a[aria-current]{background:#653b60;border-color:#d7a0b8}.stage:fullscreen .clock-picker,.stage:fullscreen .credit{display:none}@media(max-height:500px) and (orientation:landscape){body.evil .evil-face{width:min(65vw,49vh)}}
 .wink-open{opacity:0;transform:scaleY(.07);transform-origin:198px 236px;transition:transform .3s cubic-bezier(.18,.75,.42,1.28),opacity .14s}.wink-face.eye-awake .wink-open{opacity:1;transform:scaleY(1)}.wink-face.eye-awake #wink-lid{opacity:0}body.wink{background:radial-gradient(ellipse at 50% 49%,#59334f,#2d1b33 58%,#17111f 82%)}body.wink .stage:fullscreen{background:radial-gradient(ellipse at center,#59334f,#17111f 80%)}body.wink .clock-picker a[aria-current]{background:#733b62;border-color:#dfa3bd}body.wink .wink-face{width:min(89vw,66svh,42rem)}body.wink .stage:fullscreen .wink-face{width:min(91vw,85vh)}@media(prefers-reduced-motion:reduce){.wink-open{transition:none}}@media(max-height:500px) and (orientation:landscape){body.wink .wink-face{width:min(65vw,50vh)}}
 body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#080f24 80%)}body.orbit .stage:fullscreen{background:radial-gradient(ellipse at center,#233b70,#080f24 80%)}body.orbit .clock-picker a[aria-current]{background:#3d5487;border-color:#9bc6f6}.clock-picker{max-width:100%}
+body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#081b25 82%)}body.comet .stage:fullscreen{background:radial-gradient(ellipse at center,#23504f,#081b25 80%)}body.comet .clock-picker a[aria-current]{background:#365d52;border-color:#bbd29d}body.comet .comet-face{width:min(88vw,66svh,41rem)}body.comet .stage:fullscreen .comet-face{width:min(91vw,76vh)}
 </style>
 </head>
 <body>
@@ -214,9 +215,59 @@ body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#08
 <path d="M-9-154 0-164l9 10q-9 5-18 0z" fill="#f57780" stroke="#784b72" stroke-width="1.2"/>
 <circle cx="0" cy="-145" r="3.8" fill="#33628e" stroke="#dcefff" stroke-width="1.2"/><circle cx="0" cy="-134" r="3.4" fill="#33628e" stroke="#dcefff" stroke-width="1.1"/><circle cx="0" cy="-124" r="2.9" fill="#33628e" stroke="#dcefff" stroke-width="1"/>
 </g></svg>
+<svg id="comet-face" class="face comet-face" hidden viewBox="0 0 540 605" role="img" aria-labelledby="comet-title comet-desc">
+<title id="comet-title">Comet Time, designed by LG</title>
+<desc id="comet-desc">Earth stays in the middle of this space watch. The Moon travels around the inner ring for the hours, and a bright comet follows the outer ring for the minutes. It shows Perth time.</desc>
+<defs>
+ <linearGradient id="lg-rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0be"/><stop offset=".2" stop-color="#b88453"/><stop offset=".43" stop-color="#513e42"/><stop offset=".73" stop-color="#9a6a55"/><stop offset="1" stop-color="#f7cd89"/></linearGradient>
+ <linearGradient id="lg-strap" x2="1" y2="0"><stop stop-color="#1d494a"/><stop offset=".25" stop-color="#122f34"/><stop offset=".73" stop-color="#22454e"/><stop offset="1" stop-color="#10272c"/></linearGradient>
+ <radialGradient id="lg-space" cx=".48" cy=".47" r=".7"><stop stop-color="#114345"/><stop offset=".58" stop-color="#102b36"/><stop offset="1" stop-color="#081a27"/></radialGradient>
+ <radialGradient id="lg-aurora"><stop stop-color="#63e7ae" stop-opacity=".31"/><stop offset="1" stop-color="#63e7ae" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lg-earth" cx=".34" cy=".28" r=".71"><stop stop-color="#87ece7"/><stop offset=".48" stop-color="#247eac"/><stop offset="1" stop-color="#124263"/></radialGradient>
+ <linearGradient id="lg-land" x2="1" y2="1"><stop stop-color="#d4eca6"/><stop offset=".6" stop-color="#66ae86"/><stop offset="1" stop-color="#307775"/></linearGradient>
+ <radialGradient id="lg-moon" cx=".33" cy=".27" r=".72"><stop stop-color="#fff9d7"/><stop offset=".61" stop-color="#d0caae"/><stop offset="1" stop-color="#7a7a79"/></radialGradient>
+ <radialGradient id="lg-fire"><stop stop-color="#fff6ce"/><stop offset=".63" stop-color="#ffbf6e"/><stop offset="1" stop-color="#e46947"/></radialGradient>
+ <linearGradient id="lg-tail" x1=".86" y1=".3" x2="0" y2=".8"><stop stop-color="#ffd385"/><stop offset=".55" stop-color="#f38156" stop-opacity=".78"/><stop offset="1" stop-color="#f38156" stop-opacity="0"/></linearGradient>
+ <clipPath id="lg-field"><circle cx="270" cy="302" r="204"/></clipPath>
+ <clipPath id="lg-globe"><circle cx="270" cy="302" r="57"/></clipPath>
+</defs>
+<path d="M180 108 192 10q78-10 156 0l12 98v388l-12 98q-78 10-156 0l-12-98z" fill="url(#lg-strap)" stroke="#0b2329" stroke-width="7"/>
+<path d="M207 20l-10 103m137-103 10 103M198 478l10 106m134-106-10 106" fill="none" stroke="#7c9b89" stroke-width="2" stroke-dasharray="5 6" opacity=".75"/>
+<path d="M224 25h92M224 577h92" stroke="#83ad96" stroke-width="2" opacity=".36"/>
+<circle cx="270" cy="307" r="244" fill="#091619"/>
+<circle cx="270" cy="302" r="241" fill="url(#lg-rim)" stroke="#ffe1a1" stroke-width="2"/>
+<circle cx="270" cy="302" r="227" fill="#243534" stroke="#6a584b" stroke-width="3"/>
+<circle cx="270" cy="302" r="213" fill="url(#lg-space)" stroke="#caaf70" stroke-width="2"/>
+<g clip-path="url(#lg-field)" aria-hidden="true">
+<ellipse cx="193" cy="217" rx="191" ry="57" transform="rotate(-27 193 217)" fill="url(#lg-aurora)"/>
+<ellipse cx="348" cy="367" rx="201" ry="53" transform="rotate(-28 348 367)" fill="url(#lg-aurora)"/>
+<path d="M80 282q107-109 212-93t172-50M95 399q137-18 187-90t209-71M90 465q139-18 242-80t150-90" fill="none" stroke="#78deb0" stroke-opacity=".19" stroke-width="2"/>
+<g fill="#c5e6d4" opacity=".55"><circle cx="91" cy="246" r="1.75"/><circle cx="126" cy="203" r="1.05"/><circle cx="142" cy="167" r="1.05"/><circle cx="167" cy="198" r="1.05"/><circle cx="199" cy="141" r="1.05"/><circle cx="215" cy="190" r="1.05"/><circle cx="251" cy="145" r="1.75"/><circle cx="309" cy="120" r="1.05"/><circle cx="335" cy="173" r="1.05"/><circle cx="360" cy="231" r="1.05"/><circle cx="385" cy="162" r="1.05"/><circle cx="425" cy="204" r="1.05"/><circle cx="448" cy="253" r="1.75"/><circle cx="423" cy="300" r="1.05"/><circle cx="418" cy="364" r="1.05"/><circle cx="406" cy="418" r="1.05"/><circle cx="368" cy="447" r="1.05"/><circle cx="318" cy="463" r="1.05"/><circle cx="278" cy="425" r="1.75"/><circle cx="236" cy="453" r="1.05"/><circle cx="199" cy="409" r="1.05"/><circle cx="159" cy="445" r="1.05"/><circle cx="132" cy="382" r="1.05"/><circle cx="104" cy="343" r="1.05"/><circle cx="179" cy="368" r="1.75"/><circle cx="315" cy="367" r="1.05"/><circle cx="367" cy="332" r="1.05"/><circle cx="154" cy="285" r="1.05"/></g>
+</g>
+<circle cx="270" cy="302" r="113" fill="none" stroke="#d6c49a" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 6"/>
+<circle cx="270" cy="302" r="183" fill="none" stroke="#89beab" stroke-opacity=".26" stroke-width="1.6"/>
+<g id="comet-marks" aria-hidden="true"></g>
+<g id="comet-earth" aria-hidden="true">
+<circle cx="270" cy="302" r="66" fill="#6adee3" opacity=".12"/><circle cx="270" cy="302" r="58" fill="url(#lg-earth)" stroke="#b4f2ec" stroke-width="1.8"/>
+<g clip-path="url(#lg-globe)">
+<path d="m225 270 11 1 8-11 11 2 6-8 16 1 9-6 21 5 10 9-11 4 5 5-11 5-7-3-7 4-3 12-8-3-1 11-6 11-9-10-4-12-11-4-10 3-4-5-11 3zM269 303l10 3 5 10 8-1-1 5-14-2zM290 308l8-4 8 6-8 4zM302 324l6-6 11 4 3 11-8 11-10-4-9 2-6-7zM313 349l5 2-6 6-6-1zM216 330l18 3 7 11 13 3 4 7-35 1z" fill="url(#lg-land)" stroke="#aadeb3" stroke-width=".8"/>
+<path d="M210 284q24-11 41 4t34 3m-46 49q26-13 54-9m9-64q16-1 23-6" fill="none" stroke="#e8fff4" stroke-width="3.3" stroke-opacity=".46" stroke-linecap="round"/>
+</g></g>
+<g id="comet-hour" opacity="0" aria-hidden="true">
+<circle cy="-113" r="26" fill="#e1d3a6" opacity=".17"/>
+<circle cy="-113" r="21" fill="url(#lg-moon)" stroke="#f7edc5" stroke-width="1.8"/>
+<g fill="#898a80" stroke="#ece2c4" stroke-width=".9" opacity=".78"><circle cx="-7" cy="-119" r="5"/><circle cx="6" cy="-109" r="6.6"/><circle cx="7" cy="-123" r="3.4"/><circle cx="-8" cy="-104" r="3.3"/></g>
+</g>
+<g id="comet-minute" opacity="0" aria-hidden="true">
+<path d="M-75-159q44-33 75-36 8 0 12 8-7 13-23 12-34-1-64 16Z" fill="url(#lg-tail)"/>
+<path d="M-53-170q24-15 52-19m-39 20q16-8 34-10" fill="none" stroke="#ffe6aa" stroke-width="1.9" stroke-linecap="round" opacity=".86"/>
+<path d="m0-198 10 5 4 7-2 9-9 8-12-5-6-10 6-10z" fill="url(#lg-fire)" stroke="#fff2bd" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="m0-192 5 3-6 4-5 6m13-3-3 4" fill="none" stroke="#9d4e41" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>
 <h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
 <p id="clock-credit" class="credit" hidden>Design by HH</p>
-<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a></nav>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a><a id="choose-comet" href="/clocks/?design=comet-time">Comet Time</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -226,7 +277,7 @@ body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#08
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
   const design = new URLSearchParams(location.search).get('design');
-  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit';
+  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit', comet = design === 'comet-time';
   const winkFace = document.getElementById('wink-face');
   if (evil) {
     document.body.classList.add('evil');
@@ -262,16 +313,28 @@ body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#08
     document.getElementById('choose-orbit').setAttribute('aria-current','page');
     document.title = 'Rocket Orbit · Clocks';
   }
-  const cx = evil || wink || orbit ? 270 : 240, cy = evil ? 300 : wink || orbit ? 270 : 240;
-  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : '';
+  if (comet) {
+    document.body.classList.add('comet');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    document.getElementById('comet-face').removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'Comet Time';
+    const credit = document.getElementById('clock-credit');
+    credit.textContent = 'Design by LG';
+    credit.hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-comet').setAttribute('aria-current','page');
+    document.title = 'Comet Time · Clocks';
+  }
+  const cx = evil || wink || orbit || comet ? 270 : 240, cy = comet ? 302 : evil ? 300 : wink || orbit ? 270 : 240;
+  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : comet ? 'comet-' : '';
   const marks = document.getElementById(prefix + 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = evil ? 193 : wink ? 201 : orbit ? 209 : 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : wink ? 201 : orbit ? 209 : comet ? 202 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:comet?(major?'#ead9a2':'#aeb891'):orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
   const hour = document.getElementById(prefix + 'hour'), minute = document.getElementById(prefix + 'minute');
