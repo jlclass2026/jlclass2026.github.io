@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081626">
-<title>Clocks · Class Games</title>
+<title>Clocks · Student Games</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081626;color:#e9f6ff}*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 52%,#173b5d 0%,#0c2139 45%,#081321 76%)}header{padding:clamp(.7rem,2.8vw,1.5rem) clamp(.9rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}a,button{font:inherit;color:inherit;text-decoration:none;border:1px solid #416484;border-radius:999px;padding:.55rem .9rem;background:#132b44;white-space:nowrap}button{cursor:pointer}a:hover,button:hover{background:#244767}a:focus-visible,button:focus-visible{outline:3px solid #82d9ff;outline-offset:4px}header p{margin:0;color:#aec8df;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.stage{display:grid;place-content:center;justify-items:center;padding:0 1rem 1.4rem;gap:.7rem}.stage:fullscreen{background:radial-gradient(ellipse at center,#193d60,#081321 77%);width:100%;height:100%;padding:1rem}.face{display:block;width:min(89vw,69vh,42rem);width:min(89vw,69svh,42rem);height:auto;filter:drop-shadow(0 1.15rem 1.45rem #020b17b5)}.stage:fullscreen .face{width:min(91vw,87vh)}.label{margin:0;text-transform:uppercase;letter-spacing:.23em;color:#c7def2;font-size:clamp(.72rem,2vw,.95rem);font-weight:760}.live{display:inline-block;width:.48em;height:.48em;border-radius:100%;background:#78e1ea;box-shadow:0 0 .6em #71e6f4;margin:0 .55em .16em 0}.stage:fullscreen button{position:absolute;top:1rem;right:1rem}@media(max-width:420px){header p{letter-spacing:.05em}}@media(max-height:460px) and (orientation:landscape){header{padding:.35rem .8rem}.stage{gap:.2rem;padding-bottom:.35rem}.face{width:min(65vw,64vh)}}
 .face[hidden]{display:none}.clock-picker{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.clock-picker a{font-size:.86rem;padding:.38rem .72rem}.clock-picker a[aria-current]{background:#315676;border-color:#9ccfed}.credit{margin:0;color:#debcad;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}body.evil{background:radial-gradient(ellipse at 50% 48%,#542648,#24162d 52%,#140f20 80%)}body.evil .stage:fullscreen{background:radial-gradient(ellipse at center,#542648,#140f20 77%)}body.evil .evil-face{width:min(89vw,62svh,40rem)}body.evil .stage:fullscreen .evil-face{width:min(91vw,73vh)}body.evil .clock-picker a[aria-current]{background:#653b60;border-color:#d7a0b8}.stage:fullscreen .clock-picker,.stage:fullscreen .credit{display:none}@media(max-height:500px) and (orientation:landscape){body.evil .evil-face{width:min(65vw,49vh)}}
@@ -12,7 +12,7 @@ body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#08
 </style>
 </head>
 <body>
-<header><a href="/#class-games" aria-label="Back to Class Games">‹ Class Games</a><p>Clocks</p></header>
+<header><a href="/#student-games" aria-label="Back to Student Games">‹ Student Games</a><p>Clocks</p></header>
 <main class="stage" id="stage">
 <svg id="curve-face" class="face" viewBox="0 0 480 480" role="img" aria-labelledby="face-title face-description">
 <title id="face-title">The Curve Clock</title>
