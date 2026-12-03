@@ -5,12 +5,13 @@
 <title>Clocks · Class Games</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081626;color:#e9f6ff}*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 52%,#173b5d 0%,#0c2139 45%,#081321 76%)}header{padding:clamp(.7rem,2.8vw,1.5rem) clamp(.9rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}a,button{font:inherit;color:inherit;text-decoration:none;border:1px solid #416484;border-radius:999px;padding:.55rem .9rem;background:#132b44;white-space:nowrap}button{cursor:pointer}a:hover,button:hover{background:#244767}a:focus-visible,button:focus-visible{outline:3px solid #82d9ff;outline-offset:4px}header p{margin:0;color:#aec8df;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.stage{display:grid;place-content:center;justify-items:center;padding:0 1rem 1.4rem;gap:.7rem}.stage:fullscreen{background:radial-gradient(ellipse at center,#193d60,#081321 77%);width:100%;height:100%;padding:1rem}.face{display:block;width:min(89vw,69vh,42rem);width:min(89vw,69svh,42rem);height:auto;filter:drop-shadow(0 1.15rem 1.45rem #020b17b5)}.stage:fullscreen .face{width:min(91vw,87vh)}.label{margin:0;text-transform:uppercase;letter-spacing:.23em;color:#c7def2;font-size:clamp(.72rem,2vw,.95rem);font-weight:760}.live{display:inline-block;width:.48em;height:.48em;border-radius:100%;background:#78e1ea;box-shadow:0 0 .6em #71e6f4;margin:0 .55em .16em 0}.stage:fullscreen button{position:absolute;top:1rem;right:1rem}@media(max-width:420px){header p{letter-spacing:.05em}}@media(max-height:460px) and (orientation:landscape){header{padding:.35rem .8rem}.stage{gap:.2rem;padding-bottom:.35rem}.face{width:min(65vw,64vh)}}
+.face[hidden]{display:none}.clock-picker{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.clock-picker a{font-size:.86rem;padding:.38rem .72rem}.clock-picker a[aria-current]{background:#315676;border-color:#9ccfed}.credit{margin:0;color:#debcad;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}body.evil{background:radial-gradient(ellipse at 50% 48%,#542648,#24162d 52%,#140f20 80%)}body.evil .stage:fullscreen{background:radial-gradient(ellipse at center,#542648,#140f20 77%)}body.evil .evil-face{width:min(89vw,62svh,40rem)}body.evil .stage:fullscreen .evil-face{width:min(91vw,73vh)}body.evil .clock-picker a[aria-current]{background:#653b60;border-color:#d7a0b8}.stage:fullscreen .clock-picker,.stage:fullscreen .credit{display:none}@media(max-height:500px) and (orientation:landscape){body.evil .evil-face{width:min(65vw,49vh)}}
 </style>
 </head>
 <body>
 <header><a href="/#class-games" aria-label="Back to Class Games">‹ Class Games</a><p>Clocks</p></header>
 <main class="stage" id="stage">
-<svg class="face" viewBox="0 0 480 480" role="img" aria-labelledby="face-title face-description">
+<svg id="curve-face" class="face" viewBox="0 0 480 480" role="img" aria-labelledby="face-title face-description">
 <title id="face-title">The Curve Clock</title>
 <desc id="face-description">A square analogue clock with a midnight hour hand, a longer blue minute hand and no numerals. It shows Perth time.</desc>
 <defs>
@@ -33,7 +34,82 @@
 <g id="hour" opacity="0"><path d="M-4 7C-30-37-28-89-5-115Q-3-118 0-122Q-1-111-4-104C-15-78-17-38 7 1Q8 7-4 7Z" fill="#162a40"/><path d="M-2-7C-19-42-19-73-11-96" fill="none" stroke="#99bcd0" stroke-opacity=".64" stroke-width="1.8" stroke-linecap="round"/></g>
 <circle cx="240" cy="240" r="11" fill="#102339"/><circle cx="240" cy="240" r="7.6" fill="url(#hub)"/><circle cx="238.3" cy="238.2" r="2.1" fill="#e0f7ff"/>
 </svg>
-<h1 class="label"><span class="live" aria-hidden="true"></span>The Curve Clock</h1>
+<svg id="evil-face" class="face evil-face" hidden viewBox="0 0 540 600" role="img" aria-labelledby="evil-title evil-desc">
+<title id="evil-title">Evil Teacher, designed by HH</title>
+<desc id="evil-desc">A comic wristwatch. The Evil Teacher’s short arm holds a cartoon dynamite prop to show the hour. The long arm holds a test paper to show the minutes. The clock shows Perth time.</desc>
+<defs>
+  <linearGradient id="e-case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fce091"/><stop offset=".27" stop-color="#b46b34"/><stop offset=".5" stop-color="#482446"/><stop offset=".76" stop-color="#ad6143"/><stop offset="1" stop-color="#ffcf78"/></linearGradient>
+  <linearGradient id="e-strap" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#4b3058"/><stop offset=".5" stop-color="#25192f"/><stop offset="1" stop-color="#402842"/></linearGradient>
+  <radialGradient id="e-dial" cx=".49" cy=".43" r=".63"><stop stop-color="#fff2c6"/><stop offset=".62" stop-color="#f3cd83"/><stop offset="1" stop-color="#c38260"/></radialGradient>
+  <linearGradient id="e-skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe5a9"/><stop offset="1" stop-color="#de856d"/></linearGradient>
+  <pattern id="e-dot" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#622e49" opacity=".17"/></pattern>
+  <clipPath id="e-clip"><circle cx="270" cy="300" r="210"/></clipPath>
+</defs>
+<path d="M180 103l8-92h164l8 92v394l-8 92H188l-8-92z" fill="url(#e-strap)" stroke="#130d1c" stroke-width="8"/>
+<path d="M198 21l-10 99m152-99 12 99M190 488l9 85m151-85-9 85" fill="none" stroke="#b17a79" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M216 37h108m-112 16h116m-112 495h108m-112 16h116" stroke="#ac7196" stroke-width="3" opacity=".4"/>
+<path d="M488 268h22q10 0 10 12v40q0 12-10 12h-22z" fill="url(#e-case)" stroke="#321d38" stroke-width="4"/>
+<path d="M505 280v40m7-40v40" stroke="#4f2b40" stroke-width="2"/>
+<circle cx="270" cy="304" r="238" fill="#100e1c"/>
+<circle cx="270" cy="300" r="235" fill="url(#e-case)" stroke="#ffdb99" stroke-width="2"/>
+<circle cx="270" cy="300" r="223" fill="#302039" stroke="#502941" stroke-width="3"/>
+<circle cx="270" cy="300" r="213" fill="url(#e-dial)" stroke="#ffe3a3" stroke-width="3"/>
+<g clip-path="url(#e-clip)" aria-hidden="true">
+  <circle cx="270" cy="300" r="209" fill="url(#e-dot)"/>
+  <path d="M270 300 126 126l69 191L61 278l157 104L95 470l172-92 67 149-28-157 168 81-129-118 162-32-178-17 79-163-122 135 1-171z" fill="#fffae2" opacity=".3"/>
+  <path d="M115 213l17-12-5-14 23 9m234 191 21 6-4 17 22-10M125 395l24-4-1 16 17-4m199-232 23 6-9 13 23 3" fill="none" stroke="#ad5b59" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+</g>
+<circle cx="270" cy="300" r="199" fill="none" stroke="#a85e57" stroke-opacity=".55"/>
+<g id="evil-marks" aria-hidden="true"></g>
+<!-- The character’s stationary body, drawn behind the two moving arms. -->
+<g aria-hidden="true" stroke="#31213a" stroke-linejoin="round">
+  <ellipse cx="270" cy="431" rx="78" ry="13" fill="#684758" opacity=".23" stroke="none"/>
+  <path d="M240 365l-7 47-19 8q-11 7-3 13h39l17-54 15 54h41q8-8-4-14l-16-7-9-48z" fill="#392749" stroke-width="5"/>
+  <path d="M242 276q-21 12-23 43l9 61q40 13 85-1l8-58q-2-34-25-44z" fill="#633f61" stroke-width="5"/>
+  <path d="M249 281l20 24 22-23 5 20-28 44-25-45z" fill="#f9e5b6" stroke-width="3"/>
+  <path d="M270 299l-10 12 7 9-8 30 11 13 12-13-8-30 7-9z" fill="#c14a55" stroke-width="2"/>
+  <path d="M242 354l-4 11m64-12 4 11" fill="none" stroke="#d69a84" stroke-width="2" stroke-linecap="round"/>
+  <path d="M231 215q-13-4-13 9 1 12 13 14m78-23q13-4 13 9-1 12-13 14" fill="#e6a17b" stroke-width="4"/>
+  <path d="M231 204q3-28 38-30 36 0 41 33l-2 35q-5 27-38 39-32-11-38-37z" fill="url(#e-skin)" stroke-width="5"/>
+  <path d="M231 222l-12-28 11 3-10-28 23 11-4-25 16 15 9-29 12 25 17-19 1 26 24-10-7 22 14 1-17 33-9-23q-18 13-36 5l-22 2z" fill="#412641" stroke-width="4"/>
+  <path d="M235 185l10 8m10-18 9 12m15-18 1 15m12 4 12-9" stroke="#885470" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M238 215l24 7m41-12-24 11" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M237 220q13-3 23 6-8 12-17 7zm45 6q11-10 23-9l-4 13q-10 9-19-4z" fill="#fff3cb" stroke-width="2"/>
+  <path d="M251 225v4m43-5v4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M272 225l-6 13 9 1" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M249 246q22 6 45-8-4 23-23 24-12 0-22-16z" fill="#513045" stroke-width="3"/>
+  <path d="M253 247q18 4 37-6l-4 8q-17 8-29 3z" fill="#fff5d5" stroke="none"/>
+</g>
+<!-- Longer arm: each prop advances with its hand, remaining entirely fictional. -->
+<g id="evil-minute" opacity="0" aria-hidden="true">
+  <path d="M0 0q-6-42-4-76l2-80" fill="none" stroke="#34233d" stroke-width="19" stroke-linecap="round"/>
+  <path d="M0 0q-6-42-4-76l2-80" fill="none" stroke="#ad668c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M0-19q-4-38-3-65l1-55" fill="none" stroke="#f5b4ba" stroke-width="2.3" stroke-linecap="round" opacity=".85"/>
+  <path d="M-16-183h30l8 8v29h-38z" fill="#fffae9" stroke="#43273b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M14-183v8h8m-31 20h20m-20 4h11" fill="none" stroke="#9d776d" stroke-width="1.6"/>
+  <text x="2" y="-160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="900" fill="#a92d48">F−</text>
+  <path d="M-8-153q11-3 12 4l1 7q-9 6-14 0z" fill="#efb187" stroke="#43273b" stroke-width="2.7"/>
+</g>
+<!-- Shorter arm: a stylised red comic prop, not an interactive feature. -->
+<g id="evil-hour" opacity="0" aria-hidden="true">
+  <path d="M0 0q8-35 5-68L2-101" fill="none" stroke="#34233d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M0 0q8-35 5-68L2-101" fill="none" stroke="#64426d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M2-23q5-29 2-64" fill="none" stroke="#c287ac" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="translate(0 -113)">
+    <rect x="-14" y="-20" width="13" height="37" rx="5" fill="#bc3650" stroke="#43273b" stroke-width="3"/>
+    <rect x="1" y="-19" width="13" height="36" rx="5" fill="#bc3650" stroke="#43273b" stroke-width="3"/>
+    <rect x="-7" y="-22" width="14" height="42" rx="5" fill="#ef6759" stroke="#43273b" stroke-width="3"/>
+    <path d="M-15-5h30v10h-30z" fill="#fce0a0" stroke="#43273b" stroke-width="2"/>
+    <path d="m0-30 3-6 3 5 6-2-4 6 2 5-6-2-5 4 1-6-5-4z" fill="#fff0a2" stroke="#9d3b46" stroke-width="1.5"/>
+  </g>
+  <path d="M-10-103q11-4 15 3l1 5q-8 7-15 1z" fill="#efb187" stroke="#43273b" stroke-width="2.7"/>
+</g>
+<circle cx="270" cy="300" r="9" fill="#41263f" stroke="#ffd589" stroke-width="2"/>
+<circle cx="268" cy="298" r="2.5" fill="#fff0bc"/>
+</svg>
+<h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
+<p id="clock-credit" class="credit" hidden>Design by HH</p>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -42,22 +118,35 @@
   const zone = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
-  const marks = document.getElementById('marks');
+  const evil = new URLSearchParams(location.search).get('design') === 'evil-teacher';
+  if (evil) {
+    document.body.classList.add('evil');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    document.getElementById('evil-face').removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'Evil Teacher';
+    document.getElementById('clock-credit').hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-evil').setAttribute('aria-current','page');
+    document.title = 'Evil Teacher · Clocks';
+  }
+  const cx = evil ? 270 : 240, cy = evil ? 300 : 240;
+  const marks = document.getElementById(evil ? 'evil-marks' : 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:240+x*inner,y1:240+y*inner,x2:240+x*r,y2:240+y*r,stroke:major?'#244e74':'#63829e','stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
-  const hour = document.getElementById('hour'), minute = document.getElementById('minute');
+  const hour = document.getElementById(evil ? 'evil-hour' : 'hour'), minute = document.getElementById(evil ? 'evil-minute' : 'minute');
+  const translate = 'translate(' + cx + ' ' + cy + ') rotate(';
   function tick() {
     const parts = Object.fromEntries(zone.formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
     const minutes = parts.minute + parts.second / 60;
-    hour.setAttribute('transform', 'translate(240 240) rotate(' + (parts.hour % 12 * 30 + minutes / 2) + ')');
-    minute.setAttribute('transform', 'translate(240 240) rotate(' + (minutes * 6) + ')');
+    hour.setAttribute('transform', translate + (parts.hour % 12 * 30 + minutes / 2) + ')');
+    minute.setAttribute('transform', translate + (minutes * 6) + ')');
   }
   tick();
   hour.removeAttribute('opacity');
