@@ -66,64 +66,18 @@
   if (reduced.addEventListener) reduced.addEventListener('change', setMotion);
   else if (reduced.addListener) reduced.addListener(setMotion);
   setMotion();
-  // This is a classroom navigation gate, not access control for static files.
-  const studentPinKey = 'vandawoods-student-games-unlocked-v1';
-  let studentUnlocked = false;
-  try { studentUnlocked = sessionStorage.getItem(studentPinKey) === '1'; } catch (_) {}
-  const studentGate = document.createElement('dialog');
-  studentGate.className = 'patch-dialog';
-  studentGate.setAttribute('aria-labelledby', 'student-gate-title');
-  studentGate.innerHTML = '<h2 id="student-gate-title">Student Games</h2><form class="patch-gate"><label for="student-gate-pin">Enter PIN</label><input id="student-gate-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><p role="status" aria-live="polite"></p><div class="patch-actions"><button type="button" class="patch-cancel">Cancel</button><button type="submit" class="patch-download">Unlock</button></div></form>';
-  document.body.append(studentGate);
-  const studentGateForm = studentGate.querySelector('form');
-  const studentPin = studentGate.querySelector('input');
-  const studentPinError = studentGate.querySelector('[role="status"]');
-  let lastOpenView = 'home';
-  function leaveStudentGate() {
-    if (location.hash === '#student-games' && !studentUnlocked) {
-      history.replaceState(null, '', lastOpenView === 'home' ? location.pathname + location.search : '#' + lastOpenView);
-    }
-    route();
-  }
-  studentGate.addEventListener('cancel', event => { event.preventDefault(); leaveStudentGate(); });
-  studentGate.querySelector('.patch-cancel').addEventListener('click', leaveStudentGate);
-  studentGateForm.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!studentGate.open || location.hash !== '#student-games') return;
-    if (studentPin.value !== '1212') {
-      studentPinError.textContent = 'That PIN did not match. Try again.';
-      studentPin.select();
-      return;
-    }
-    studentUnlocked = true;
-    studentPin.value = '';
-    try { sessionStorage.setItem(studentPinKey, '1'); } catch (_) {}
-    route();
-  });
   function route(focus = true) {
     let requested = location.hash.slice(1);
     if (requested === 'new-world') requested = 'squishy-market';
-    const locked = requested === 'student-games' && !studentUnlocked;
-    const id = locked ? lastOpenView : (allowed.has(requested) ? requested : 'home');
-    if (!locked) lastOpenView = id;
-    if (!locked && studentGate.open) { studentGate.close(); studentPin.value = ''; }
+    const id = allowed.has(requested) ? requested : 'home';
     views.forEach(v => { v.hidden = v.id !== id; });
     document.body.dataset.view = id;
     document.querySelectorAll('.menu-tabs a').forEach(a => {
       if (a.hash === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    const names = {'class-games':'Class Games','student-games':'Student Games','squishy-market':'Squishy Market'};
+    const names = {'class-games':'Class Games','squishy-market':'Squishy Market'};
     document.title = id === 'home' ? 'Vandawoods' : `${names[id]} · Vandawoods`;
     window.scrollTo({top:0,behavior:'instant'});
-    if (locked) {
-      if (!studentGate.open) {
-        studentPin.value = '';
-        studentPinError.textContent = '';
-        studentGate.showModal();
-        studentPin.focus();
-      }
-      return;
-    }
     if (focus) (id === 'home' ? document.querySelector('.scene-portal') : document.getElementById(id + '-title')).focus({preventScroll:true});
   }
   addEventListener('hashchange', () => route());

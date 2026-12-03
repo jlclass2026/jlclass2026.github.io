@@ -16,3 +16,5 @@
 .patch-dialog #patch-status{font-size:14px;min-height:22px;color:#cce8dd;margin:12px 0}
 .patch-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.patch-actions button{font:700 14px system-ui;border-radius:9px;padding:11px 15px;border:1px solid #91c9ba70;cursor:pointer}
 .patch-cancel{color:#e4f4ed;background:transparent}.patch-download{color:#092f2b;background:#a6ead5}.patch-download:disabled{opacity:.6;cursor:default}
+
+.closed-portal,.portal-ash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.portal-ash-narrow{display:none}@media(max-width:700px){.portal-ash-wide{display:none}.portal-ash-narrow{display:block}}@media(forced-colors:active){.portal-ash{forced-color-adjust:none}}
