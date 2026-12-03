@@ -10,6 +10,7 @@
 body.orbit{background:radial-gradient(ellipse at 50% 50%,#233b70,#111c3d 55%,#080f24 80%)}body.orbit .stage:fullscreen{background:radial-gradient(ellipse at center,#233b70,#080f24 80%)}body.orbit .clock-picker a[aria-current]{background:#3d5487;border-color:#9bc6f6}.clock-picker{max-width:100%}
 body.comet{background:radial-gradient(ellipse at 50% 48%,#23504f,#132c34 57%,#081b25 82%)}body.comet .stage:fullscreen{background:radial-gradient(ellipse at center,#23504f,#081b25 80%)}body.comet .clock-picker a[aria-current]{background:#365d52;border-color:#bbd29d}body.comet .comet-face{width:min(88vw,66svh,41rem)}body.comet .stage:fullscreen .comet-face{width:min(91vw,76vh)}
 body.facet{background:radial-gradient(ellipse at 50% 48%,#402933,#221a25 56%,#120e18 83%)}body.facet .stage:fullscreen{background:radial-gradient(ellipse at center,#402933,#120e18 82%)}body.facet .clock-picker a[aria-current]{background:#683947;border-color:#f1ab9e}.clock-picker{row-gap:.3rem}
+body.forest{background:radial-gradient(ellipse at 50% 48%,#455641,#293b31 56%,#14231f 85%)}body.forest .stage:fullscreen{background:radial-gradient(ellipse at center,#455641,#14231f 83%)}body.forest .clock-picker a[aria-current]{background:#4d6546;border-color:#e1ce91}body.forest .forest-face{width:min(86vw,60svh,38rem)}body.forest .stage:fullscreen .forest-face{width:min(91vw,76vh)}
 </style>
 </head>
 <body>
@@ -314,9 +315,57 @@ body.facet{background:radial-gradient(ellipse at 50% 48%,#402933,#221a25 56%,#12
 </g>
 <circle cx="270" cy="270" r="14" fill="#1a1723" stroke="#cca9aa" stroke-width="2.5"/><circle cx="270" cy="270" r="7" fill="url(#rk-red)"/><path d="M266 267l4-2" stroke="#ffd4ac" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
+<svg id="forest-face" class="face forest-face" hidden viewBox="0 0 540 605" role="img" aria-labelledby="forest-title forest-desc">
+<title id="forest-title">Canopy Clock, designed by SJ</title><desc id="forest-desc">A misty forest wristwatch. The short, broad tree points to the hours and the taller tree points to the minutes. It shows live Perth time.</desc>
+<defs>
+ <linearGradient id="sj-brass" x2="1" y2="1"><stop stop-color="#f2ddab"/><stop offset=".25" stop-color="#a88c64"/><stop offset=".52" stop-color="#4a493b"/><stop offset=".77" stop-color="#8b7853"/><stop offset="1" stop-color="#eed7a0"/></linearGradient>
+ <linearGradient id="sj-strap" x2="1" y2="0"><stop stop-color="#4c4835"/><stop offset=".45" stop-color="#282d24"/><stop offset="1" stop-color="#55513b"/></linearGradient>
+ <linearGradient id="sj-sky" x2="0" y2="1"><stop stop-color="#c2d8cc"/><stop offset=".5" stop-color="#f6e4ba"/><stop offset="1" stop-color="#708b70"/></linearGradient>
+ <linearGradient id="sj-tree" x2="0" y2="1"><stop stop-color="#a9e887"/><stop offset=".53" stop-color="#4d9b69"/><stop offset="1" stop-color="#1e513b"/></linearGradient>
+ <linearGradient id="sj-maple" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".55" stop-color="#d78945"/><stop offset="1" stop-color="#9c4a35"/></linearGradient>
+ <pattern id="sj-grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#344d3b" opacity=".17"/><circle cx="7" cy="5" r=".55" fill="#ffedba" opacity=".3"/></pattern>
+ <clipPath id="sj-view"><circle cx="270" cy="302" r="209"/></clipPath>
+ <path id="sj-pine" d="M0-130-14-98-6-100-23-72-11-75-31-42-15-46-40-9-6-13-5 2H5l1-15 34 4-24-37 15 4-20-33 12 3-17-28 8 2z"/>
+</defs>
+<path d="M178 115 190 13q80-10 160 0l12 102v374l-12 103q-80 10-160 0l-12-103z" fill="url(#sj-strap)" stroke="#1a251d" stroke-width="7"/>
+<path d="M201 22l-12 97m151-97 12 97M190 487l11 98m151-98-12 98" fill="none" stroke="#b39f70" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="270" cy="307" r="247" fill="#121d18"/>
+<circle cx="270" cy="302" r="244" fill="url(#sj-brass)" stroke="#f6dfaf" stroke-width="2"/>
+<circle cx="270" cy="302" r="230" fill="#3b4333" stroke="#7e7552" stroke-width="2.5"/>
+<circle cx="270" cy="302" r="214" fill="url(#sj-sky)" stroke="#d8c39a" stroke-width="2"/>
+<g clip-path="url(#sj-view)" aria-hidden="true">
+ <circle cx="378" cy="174" r="42" fill="#faedbb" opacity=".6"/><circle cx="378" cy="174" r="30" fill="#fff0bc" opacity=".72"/>
+ <path d="M48 345 145 232l42 29 38-57 41 43 39-35 46 38 30-24 118 106v188H48z" fill="#9bb2a0"/>
+ <path d="m48 351 83-71 43 25 51-36 49 54 43-32 47 18 49-39 85 72v175H48z" fill="#779681"/>
+ <path d="M51 357q107-22 191 21t253-41v180H51Z" fill="#57836d"/>
+ <path d="M45 370q100-20 183 33t265-28v151H45z" fill="#305a49"/>
+ <g fill="#47745e"><use href="#sj-pine" transform="translate(65 407) scale(0.55)"/><use href="#sj-pine" transform="translate(87 390) scale(0.62)"/><use href="#sj-pine" transform="translate(115 405) scale(0.54)"/><use href="#sj-pine" transform="translate(140 387) scale(0.7)"/><use href="#sj-pine" transform="translate(170 400) scale(0.63)"/><use href="#sj-pine" transform="translate(194 396) scale(0.48)"/><use href="#sj-pine" transform="translate(217 402) scale(0.55)"/><use href="#sj-pine" transform="translate(245 404) scale(0.41)"/><use href="#sj-pine" transform="translate(275 408) scale(0.43)"/><use href="#sj-pine" transform="translate(301 406) scale(0.47)"/><use href="#sj-pine" transform="translate(327 402) scale(0.49)"/><use href="#sj-pine" transform="translate(355 405) scale(0.52)"/><use href="#sj-pine" transform="translate(378 401) scale(0.63)"/><use href="#sj-pine" transform="translate(404 401) scale(0.61)"/><use href="#sj-pine" transform="translate(432 408) scale(0.68)"/><use href="#sj-pine" transform="translate(460 405) scale(0.55)"/><use href="#sj-pine" transform="translate(485 411) scale(0.67)"/></g>
+ <path d="M49 423q97-16 173 25t277-35v104H49z" fill="#254536"/>
+ <path d="M372 425q-64 8-130 17-80 14-91 45l35 21q36-44 165-65z" fill="#92b7ad" opacity=".72"/>
+ <path d="M383 422q-59 8-97 14" stroke="#c4dbbf" stroke-opacity=".58" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <g fill="#1f493b" opacity=".94"><use href="#sj-pine" transform="translate(92 445) scale(1.6)"/><use href="#sj-pine" transform="translate(124 464) scale(1.37)"/><use href="#sj-pine" transform="translate(442 449) scale(1.53)"/><use href="#sj-pine" transform="translate(468 453) scale(1.42)"/></g>
+ <g fill="#b0c5a1" opacity=".55"><path d="m81 471 4-11 5 10m45 18 3-13 6 11m290-4 7-14 5 10m8-36 3-8 4 7" stroke="#98bc93" stroke-width="2.1" stroke-linecap="round" fill="none"/></g>
+ <circle cx="270" cy="302" r="208" fill="url(#sj-grain)" opacity=".69"/>
+</g>
+<circle cx="270" cy="302" r="207" fill="none" stroke="#485f45" stroke-opacity=".65"/>
+<g id="forest-marks" aria-hidden="true"></g>
+<g id="forest-minute" opacity="0" aria-hidden="true">
+ <path d="M0 5v-147" stroke="#fff0bd" stroke-width="11" stroke-linecap="round"/>
+ <path d="M0 5v-147" stroke="#4b3a2f" stroke-width="6" stroke-linecap="round"/>
+ <use href="#sj-pine" transform="translate(0 -73) scale(.92)" fill="url(#sj-tree)" stroke="#fff5cc" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M0-180v91m0-25-17 5m17-17 11 5m-11-19-10 4" fill="none" stroke="#d3ffb4" stroke-opacity=".76" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g id="forest-hour" opacity="0" aria-hidden="true">
+ <path d="M0 3q-6-41-2-87m1 23-14-13m13 5 15-17" fill="none" stroke="#fff0bd" stroke-width="15" stroke-linecap="round"/>
+ <path d="M0 3q-6-41-2-87m1 23-14-13m13 5 15-17" fill="none" stroke="#67402c" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-29-100q-10-15 6-22 2-14 17-14 4-10 13-7 12 2 14 17 17 2 13 16 10 15-7 23-9 11-20 7-12 11-28-1-17-3-8-19z" fill="url(#sj-maple)" stroke="#fff5cc" stroke-width="4.5" stroke-linejoin="round"/>
+ <path d="M-20-118q3-8 14-9m13-7q7 1 9 8m-28 23q7-5 15-3m11 12q6 1 10-3" fill="none" stroke="#fff2ad" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<circle cx="270" cy="302" r="12" fill="#513e2a" stroke="#f5dc9b" stroke-width="2.2"/><circle cx="270" cy="302" r="6" fill="#b49560"/><path d="M267 300l4-2" stroke="#fff0bf" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
 <h1 class="label"><span class="live" aria-hidden="true"></span><span id="clock-label">The Curve Clock</span></h1>
 <p id="clock-credit" class="credit" hidden>Design by HH</p>
-<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a><a id="choose-comet" href="/clocks/?design=comet-time">Comet Time</a><a id="choose-facet" href="/clocks/?design=crimson-facet">Crimson Ninja</a></nav>
+<nav class="clock-picker" aria-label="Choose a clock"><a id="choose-curve" href="/clocks/" aria-current="page">Curve Clock</a><a id="choose-evil" href="/clocks/?design=evil-teacher">Evil Teacher</a><a id="choose-wink" href="/clocks/?design=hour-wink">Hour Wink</a><a id="choose-orbit" href="/clocks/?design=rocket-orbit">Rocket Orbit</a><a id="choose-comet" href="/clocks/?design=comet-time">Comet Time</a><a id="choose-facet" href="/clocks/?design=crimson-facet">Crimson Ninja</a><a id="choose-forest" href="/clocks/?design=canopy-clock">Canopy Clock</a></nav>
 <button type="button" id="fullscreen" hidden>Full screen</button>
 <noscript>Enable JavaScript to run this clock.</noscript>
 </main>
@@ -326,7 +375,7 @@ body.facet{background:radial-gradient(ellipse at 50% 48%,#402933,#221a25 56%,#12
     timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
   const design = new URLSearchParams(location.search).get('design');
-  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit', comet = design === 'comet-time', facet = design === 'crimson-facet';
+  const evil = design === 'evil-teacher', wink = design === 'hour-wink', orbit = design === 'rocket-orbit', comet = design === 'comet-time', facet = design === 'crimson-facet', forest = design === 'canopy-clock';
   const winkFace = document.getElementById('wink-face');
   if (evil) {
     document.body.classList.add('evil');
@@ -386,16 +435,28 @@ body.facet{background:radial-gradient(ellipse at 50% 48%,#402933,#221a25 56%,#12
     document.getElementById('choose-facet').setAttribute('aria-current','page');
     document.title = 'Crimson Ninja · Clocks';
   }
-  const cx = evil || wink || orbit || comet || facet ? 270 : 240, cy = comet ? 302 : evil ? 300 : wink || orbit || facet ? 270 : 240;
-  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : comet ? 'comet-' : facet ? 'facet-' : '';
+  if (forest) {
+    document.body.classList.add('forest');
+    document.getElementById('curve-face').setAttribute('hidden','');
+    document.getElementById('forest-face').removeAttribute('hidden');
+    document.getElementById('clock-label').textContent = 'Canopy Clock';
+    const credit = document.getElementById('clock-credit');
+    credit.textContent = 'Design by SJ';
+    credit.hidden = false;
+    document.getElementById('choose-curve').removeAttribute('aria-current');
+    document.getElementById('choose-forest').setAttribute('aria-current','page');
+    document.title = 'Canopy Clock · Clocks';
+  }
+  const cx = evil || wink || orbit || comet || facet || forest ? 270 : 240, cy = comet || forest ? 302 : evil ? 300 : wink || orbit || facet ? 270 : 240;
+  const prefix = evil ? 'evil-' : wink ? 'wink-' : orbit ? 'orbit-' : comet ? 'comet-' : facet ? 'facet-' : forest ? 'forest-' : '';
   const marks = document.getElementById(prefix + 'marks');
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6;
     const x = Math.sin(theta), y = -Math.cos(theta);
-    const r = evil ? 193 : wink ? 201 : orbit ? 209 : comet ? 202 : facet ? 210 : 181 / Math.max(Math.abs(x), Math.abs(y));
+    const r = evil ? 193 : wink ? 201 : orbit ? 209 : comet ? 202 : facet ? 210 : forest ? 202 : 181 / Math.max(Math.abs(x), Math.abs(y));
     const major = i % 3 === 0, inner = r - (major ? 18 : 11);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:facet?(major?'#f8c6ba':'#b9919b'):comet?(major?'#ead9a2':'#aeb891'):orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    for (const [k,v] of Object.entries({x1:cx+x*inner,y1:cy+y*inner,x2:cx+x*r,y2:cy+y*r,stroke:forest?(major?'#f5dfad':'#647150'):facet?(major?'#f8c6ba':'#b9919b'):comet?(major?'#ead9a2':'#aeb891'):orbit?(major?'#a9d1f3':'#748db6'):wink?(major?'#79374f':'#8e5762'):evil?(major?'#5d3146':'#85534e'):(major?'#244e74':'#63829e'),'stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
     marks.append(line);
   }
   const hour = document.getElementById(prefix + 'hour'), minute = document.getElementById(prefix + 'minute');
