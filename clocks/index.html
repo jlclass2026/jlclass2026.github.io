@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081626">
+<title>Clocks · Class Games</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081626;color:#e9f6ff}*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 52%,#173b5d 0%,#0c2139 45%,#081321 76%)}header{padding:clamp(.7rem,2.8vw,1.5rem) clamp(.9rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}a,button{font:inherit;color:inherit;text-decoration:none;border:1px solid #416484;border-radius:999px;padding:.55rem .9rem;background:#132b44;white-space:nowrap}button{cursor:pointer}a:hover,button:hover{background:#244767}a:focus-visible,button:focus-visible{outline:3px solid #82d9ff;outline-offset:4px}header p{margin:0;color:#aec8df;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.stage{display:grid;place-content:center;justify-items:center;padding:0 1rem 1.4rem;gap:.7rem}.stage:fullscreen{background:radial-gradient(ellipse at center,#193d60,#081321 77%);width:100%;height:100%;padding:1rem}.face{display:block;width:min(89vw,69vh,42rem);width:min(89vw,69svh,42rem);height:auto;filter:drop-shadow(0 1.15rem 1.45rem #020b17b5)}.stage:fullscreen .face{width:min(91vw,87vh)}.label{margin:0;text-transform:uppercase;letter-spacing:.23em;color:#c7def2;font-size:clamp(.72rem,2vw,.95rem);font-weight:760}.live{display:inline-block;width:.48em;height:.48em;border-radius:100%;background:#78e1ea;box-shadow:0 0 .6em #71e6f4;margin:0 .55em .16em 0}.stage:fullscreen button{position:absolute;top:1rem;right:1rem}@media(max-width:420px){header p{letter-spacing:.05em}}@media(max-height:460px) and (orientation:landscape){header{padding:.35rem .8rem}.stage{gap:.2rem;padding-bottom:.35rem}.face{width:min(65vw,64vh)}}
+</style>
+</head>
+<body>
+<header><a href="/#class-games" aria-label="Back to Class Games">‹ Class Games</a><p>Clocks</p></header>
+<main class="stage" id="stage">
+<svg class="face" viewBox="0 0 480 480" role="img" aria-labelledby="face-title face-description">
+<title id="face-title">The Curve Clock</title>
+<desc id="face-description">A square analogue clock with a midnight hour hand, a longer blue minute hand and no numerals. It shows Perth time.</desc>
+<defs>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#bcf1ff"/><stop offset=".18" stop-color="#529bcb"/><stop offset=".48" stop-color="#122741"/><stop offset=".76" stop-color="#27547b"/><stop offset="1" stop-color="#92d3f6"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#203e62"/><stop offset="1" stop-color="#07182a"/></linearGradient>
+  <radialGradient id="dial" cx=".35" cy=".22" r=".9"><stop stop-color="#fcfeff"/><stop offset=".76" stop-color="#eef6fc"/><stop offset="1" stop-color="#cbdfee"/></radialGradient>
+  <linearGradient id="minute-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#076eae"/><stop offset="1" stop-color="#124c8d"/></linearGradient>
+  <linearGradient id="hub" x2="1" y2="1"><stop stop-color="#e9fbff"/><stop offset=".44" stop-color="#64a3ce"/><stop offset="1" stop-color="#142f50"/></linearGradient>
+  <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 1h.15" stroke="#315a7d" stroke-opacity=".16" stroke-linecap="round"/></pattern>
+</defs>
+<rect x="8" y="9" width="464" height="462" rx="35" fill="#091525"/>
+<rect x="12" y="12" width="456" height="456" rx="32" fill="url(#metal)" stroke="#98d9ff" stroke-opacity=".68" stroke-width="1.6"/>
+<rect x="20" y="20" width="440" height="440" rx="26" fill="url(#edge)" stroke="#1f3955" stroke-width="2"/>
+<path d="M29 35 54 54M451 35 426 54M29 445 54 426M451 445 426 426" fill="none" stroke="#87cfee" stroke-opacity=".53"/>
+<rect x="41" y="41" width="398" height="398" rx="15" fill="url(#dial)" stroke="#08182c" stroke-width="3"/>
+<rect x="44" y="44" width="392" height="392" rx="13" fill="url(#grain)"/>
+<rect x="50" y="50" width="380" height="380" rx="9" fill="none" stroke="#8aabc3" stroke-opacity=".46"/>
+<g id="marks" aria-hidden="true"></g>
+<g id="minute" opacity="0"><path d="M-1 5C-22-43-36-119-6-171Q-3-176 0-177Q-3-158-6-146C-21-99-23-48 5 3Z" fill="url(#minute-ink)"/><path d="M0-8C-18-49-23-101-14-135" fill="none" stroke="#8bdbff" stroke-opacity=".8" stroke-width="1.7" stroke-linecap="round"/></g>
+<g id="hour" opacity="0"><path d="M-4 7C-30-37-28-89-5-115Q-3-118 0-122Q-1-111-4-104C-15-78-17-38 7 1Q8 7-4 7Z" fill="#162a40"/><path d="M-2-7C-19-42-19-73-11-96" fill="none" stroke="#99bcd0" stroke-opacity=".64" stroke-width="1.8" stroke-linecap="round"/></g>
+<circle cx="240" cy="240" r="11" fill="#102339"/><circle cx="240" cy="240" r="7.6" fill="url(#hub)"/><circle cx="238.3" cy="238.2" r="2.1" fill="#e0f7ff"/>
+</svg>
+<h1 class="label"><span class="live" aria-hidden="true"></span>The Curve Clock</h1>
+<button type="button" id="fullscreen" hidden>Full screen</button>
+<noscript>Enable JavaScript to run this clock.</noscript>
+</main>
+<script>
+(() => {
+  const zone = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Australia/Perth', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  const marks = document.getElementById('marks');
+  for (let i = 0; i < 12; i++) {
+    const theta = i * Math.PI / 6;
+    const x = Math.sin(theta), y = -Math.cos(theta);
+    const r = 181 / Math.max(Math.abs(x), Math.abs(y));
+    const major = i % 3 === 0, inner = r - (major ? 18 : 11);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    for (const [k,v] of Object.entries({x1:240+x*inner,y1:240+y*inner,x2:240+x*r,y2:240+y*r,stroke:major?'#244e74':'#63829e','stroke-width':major?4.8:3,'stroke-linecap':'round'})) line.setAttribute(k,v);
+    marks.append(line);
+  }
+  const hour = document.getElementById('hour'), minute = document.getElementById('minute');
+  function tick() {
+    const parts = Object.fromEntries(zone.formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
+    const minutes = parts.minute + parts.second / 60;
+    hour.setAttribute('transform', 'translate(240 240) rotate(' + (parts.hour % 12 * 30 + minutes / 2) + ')');
+    minute.setAttribute('transform', 'translate(240 240) rotate(' + (minutes * 6) + ')');
+  }
+  tick();
+  hour.removeAttribute('opacity');
+  minute.removeAttribute('opacity');
+  setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  addEventListener('pageshow', tick);
+  const stage = document.getElementById('stage'), button = document.getElementById('fullscreen');
+  if (document.fullscreenEnabled && stage.requestFullscreen) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await stage.requestFullscreen();
+      } catch (_) { button.hidden = true; }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      button.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
+  }
+})();
+</script>
+</body></html>
