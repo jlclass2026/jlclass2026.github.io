@@ -83,6 +83,20 @@
   addEventListener('hashchange', () => route());
   route(false);
   const search = document.querySelector('.search-label input');
+  const vaultTile = document.createElement('a');
+  vaultTile.className = 'game-tile class';
+  vaultTile.href = '/locked-vault/';
+  vaultTile.dataset.search = 'locked vault';
+  const vaultIcon = document.createElement('img');
+  vaultIcon.src = '/portal/assets/game-icons/locked-vault.svg';
+  vaultIcon.alt = '';
+  vaultIcon.width = 400;
+  vaultIcon.height = 400;
+  vaultIcon.loading = 'lazy';
+  const vaultLabel = document.createElement('span');
+  vaultLabel.textContent = 'Locked Vault';
+  vaultTile.append(vaultIcon, vaultLabel);
+  document.querySelector('#class-games .game-tiles').append(vaultTile);
   const cards = [...document.querySelectorAll('#class-games .game-tile')];
   search.addEventListener('input', () => {
     const term = search.value.trim().toLowerCase(); let count = 0;
