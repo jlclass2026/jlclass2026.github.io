@@ -8,7 +8,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#060c09;color:#efece0}body{font:16px system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c9ec96;outline-offset:4px}[hidden]{display:none!important}
 #gate{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 73% 0%,#241f32 0%,transparent 60%),radial-gradient(ellipse at 0% 100%,#183a2b 0%,transparent 65%),#080e0b}
 form{width:min(100%,420px);padding:clamp(24px,6vw,46px);border:1px solid #cdd8a943;border-radius:25px;background:#0f1813;box-shadow:0 26px 90px #0008}
-.kicker{font-size:.69rem;letter-spacing:.29em;text-transform:uppercase;color:#d2d9a4;margin:16px 0}.mark{width:66px;height:66px}.title{font:clamp(2.3rem,9vw,3.4rem)/.98 Georgia,serif;margin:0 0 15px;color:#fbf5e6}.intro{line-height:1.55;color:#c3cdbf;margin:0 0 26px}.pin-label{display:block;font-size:.78rem;margin:0 0 8px;color:#d2dccf}.fields{display:flex;gap:10px}input{width:100%;min-width:70px;letter-spacing:.35em;padding:13px;border:1px solid #697c67;border-radius:9px;background:#0a110d;color:white}form button{border:0;border-radius:9px;padding:0 17px;background:#d5e3aa;color:#1b2517;font-weight:700}#error{color:#ffd5cd;min-height:1.4em;margin:9px 0 14px}.back{font-size:.8rem;color:#ccd5c9}
+.kicker{font-size:.69rem;letter-spacing:.29em;text-transform:uppercase;color:#d2d9a4;margin:16px 0}.mark{width:66px;height:66px}.title{font:clamp(2.3rem,9vw,3.4rem)/.98 Georgia,serif;margin:0 0 15px;color:#fbf5e6}.intro{line-height:1.55;color:#c3cdbf;margin:0 0 26px}.pin-label{display:block;font-size:.78rem;margin:0 0 8px;color:#d2dccf}.fields{display:flex;gap:10px}input{width:100%;min-width:70px;letter-spacing:.35em;padding:13px;border:1px solid #697c67;border-radius:9px;background:#0a110d;color:white}form button{border:0;border-radius:9px;padding:0 17px;background:#d5e3aa;color:#1b2517;font-weight:700}#error{color:#ffd5cd;min-height:1.4em;margin:9px 0 14px}.back{font-size:.8rem;color:#ccd5c9}.sound-credit{font-size:.72rem;line-height:1.55;color:#b1bfae;margin:14px 0 0}.sound-credit a{color:inherit}.audio-error{position:absolute;right:14px;bottom:64px;padding:8px 12px;background:#07140cec;border:1px solid #adc5ad75;border-radius:8px;font-size:.8rem;z-index:5}
 #viewer{height:100%;display:grid;place-items:center;overflow:hidden;background:#030704;position:relative}#viewer:fullscreen{width:100%;height:100%}
 #scene{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;width:min(100vw,177.7778vh);background:#0d251e}@supports(height:100dvh){#scene{width:min(100vw,177.7778dvh)}}
 #habitat,.vignette,.light,.haze,#glass,#spores{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -29,19 +29,38 @@ form{width:min(100%,420px);padding:clamp(24px,6vw,46px);border:1px solid #cdd8a9
 @keyframes left-wing{0%,100%{transform:rotateY(-9deg);filter:brightness(.91)}43%{transform:rotateY(77deg) rotate(-2deg);filter:brightness(1.18)}68%{transform:rotateY(-25deg)}}
 @keyframes right-wing{0%,100%{transform:rotateY(16deg);filter:brightness(1)}49%{transform:rotateY(-76deg) rotate(2deg);filter:brightness(.77)}74%{transform:rotateY(23deg)}}
 
+/* Ground contact and dappled light are local to each perch. */
 .resident{position:absolute;pointer-events:none;z-index:1;isolation:isolate}
 .resident .base{width:100%;height:100%;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);position:absolute;inset:0}
-.resident::before{content:"";position:absolute;bottom:-2%;left:9%;width:76%;height:16%;background:radial-gradient(ellipse,#071805ab 0%,transparent 72%);transform:rotate(-3deg)}
-#resident-frog{left:26.4%;top:76.7%;width:5.9%;aspect-ratio:365/240;--shade:brightness(.70) saturate(.81)}
-#resident-lizard{left:73%;top:75.2%;width:12.5%;aspect-ratio:520/119;--shade:brightness(.74) saturate(.8)}
+.resident::before{content:"";position:absolute;bottom:-1%;left:8%;width:78%;height:16%;background:radial-gradient(ellipse,#051008d1 0%,#0b180d55 49%,transparent 73%);transform:rotate(var(--shadow-angle,-3deg))}
+.resident::after{content:"";position:absolute;inset:0;mask:var(--skin) center/100% 100% no-repeat;background:radial-gradient(ellipse at 67% 88%,#0c241271,transparent 66%),radial-gradient(ellipse at 88% 20%,#12302355,transparent 65%);mix-blend-mode:multiply;pointer-events:none}
+#resident-frog{left:var(--frog-left,20.05%);bottom:var(--frog-bottom,17.5%);width:var(--frog-width,6.65%);aspect-ratio:550/269;--shade:brightness(.80) saturate(.92) drop-shadow(1px 2px 1px #101a17a6);--shadow-angle:6deg}
+#resident-lizard{left:var(--lizard-left,70.9%);bottom:var(--lizard-bottom,17.85%);width:var(--lizard-width,19.5%);aspect-ratio:550/159;--shade:brightness(.83) saturate(.98) drop-shadow(2px 2px 2px #14210ecd)}
+#resident-snake{left:var(--snake-left,87.1%);bottom:var(--snake-bottom,18.55%);width:var(--snake-width,11.65%);aspect-ratio:550/291;--shade:brightness(.81) saturate(.96) drop-shadow(2px 2px 2px #152518c3)}
 .lid{position:absolute;top:var(--eye-y);left:var(--eye-x);width:var(--eye-w);height:var(--eye-h);border-radius:50%;background:radial-gradient(ellipse at 40% 30%,var(--lid-light),var(--lid-dark) 88%);box-shadow:inset 0 -1px 0 #17211588;transform:rotate(var(--eye-angle)) scaleY(0);transform-origin:50% 13%}
-#resident-frog{--eye-x:24%;--eye-y:25.5%;--eye-w:16%;--eye-h:21%;--eye-angle:12deg;--lid-light:#697132;--lid-dark:#3c3d24}
-#resident-lizard{--eye-x:7.1%;--eye-y:12.7%;--eye-w:3.7%;--eye-h:12.6%;--eye-angle:10deg;--lid-light:#7b6547;--lid-dark:#392f22}
-.resident.blink .lid{animation:blink .30s ease-in-out}
+#resident-frog{--eye-x:73.6%;--eye-y:1.4%;--eye-w:12.3%;--eye-h:23.6%;--eye-angle:-10deg;--lid-light:#688e40;--lid-dark:#2e452b}
+#resident-lizard{--eye-x:7.25%;--eye-y:9%;--eye-w:4.3%;--eye-h:12%;--eye-angle:10deg;--lid-light:#9c693b;--lid-dark:#593816}
+.resident.blink .lid{animation:blink .33s ease-in-out}
 @keyframes blink{0%,100%{transform:rotate(var(--eye-angle)) scaleY(0)}42%,62%{transform:rotate(var(--eye-angle)) scaleY(1)}}
-#resident-frog .throat{position:absolute;inset:0;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);clip-path:ellipse(18% 15% at 29% 55%);transform-origin:27% 46%;visibility:hidden}
+#resident-frog .throat{position:absolute;inset:0;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);clip-path:ellipse(var(--throat-w,17%) var(--throat-h,14%) at var(--throat-x,77%) var(--throat-y,46%));transform-origin:var(--throat-x,77%) var(--throat-hinge,38%);visibility:hidden}
 #resident-frog.puff .throat{visibility:visible;animation:puff 2.7s ease-in-out}
-@keyframes puff{0%,100%{transform:scale(1,1)}44%,56%{transform:scale(1.035,1.23)}}
+@keyframes puff{0%,100%{transform:scale(1,1)}44%,56%{transform:scale(1.035,1.19)}}
+#resident-snake .tongue{position:absolute;z-index:-1;width:19%;height:15%;right:calc(100% - var(--mouth-x,2.8%));top:var(--mouth-y,56%);overflow:visible;transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);transform-origin:right center;opacity:0}
+#resident-snake.flick .tongue{animation:lick .68s ease-in-out}
+@keyframes lick{0%,24%,53%,84%,100%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);opacity:0}13%,40%,67%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(1);opacity:.94}}
+#resident-snake .glint{position:absolute;left:var(--eye-x,17.9%);top:var(--eye-y,48.7%);width:1.8%;aspect-ratio:1;border-radius:100%;background:#e4d4ac;opacity:0}
+#resident-snake.glance .glint{animation:glance 1.15s ease-in-out}
+@keyframes glance{0%,100%{opacity:0;translate:0 0}43%{opacity:.51;translate:.6px -.3px}65%{opacity:.24;translate:1px .2px}}
+#mist-pass{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0}
+#mist-pass i{position:absolute;left:-49%;width:149%;height:62%;bottom:-5%;background:var(--mist-art) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.82}
+#mist-pass i+ i{left:-36%;width:147%;bottom:13%;height:59%;opacity:.52}
+#mist-pass.running{animation:mist-veil 60s linear both}
+#mist-pass.running i{animation:mist-slide 60s linear both}
+#mist-pass.running i+i{animation:mist-slide-two 60s linear both}
+@keyframes mist-veil{0%,100%{opacity:0}14%{opacity:.42}38%,54%{opacity:.96}75%{opacity:.60}92%{opacity:.17}}
+@keyframes mist-slide{0%{transform:translate(-31%,11%) scale(1,.88)}100%{transform:translate(49%,-12%) scale(1.14,1.10)}}
+@keyframes mist-slide-two{0%{transform:translate(-48%,8%) scale(.92,.82)}100%{transform:translate(39%,2%) scale(1.14,1)}}
+body.still #mist-pass{display:none}
 .vignette{box-shadow:inset 0 0 7vmin 1vmin #01090680;background:linear-gradient(110deg,#06140d13 0%,transparent 38%,transparent 85%,#030b0860 100%)}
 .light{background:radial-gradient(ellipse at 25% 20%,#e2deb33b,transparent 56%);mix-blend-mode:screen;opacity:.25;animation:light 27s ease-in-out infinite alternate}
 @keyframes light{to{opacity:.72;transform:translate(3%,1.5%) rotate(-2deg)}}
@@ -73,17 +92,19 @@ body.still #butterfly,body.still #pool{display:none}
 <div class="fields"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" aria-describedby="error"><button>Open</button></div>
 <p id="error" role="status"></p>
 <a class="back" href="../#class-games">← Class Games</a>
+<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.</p>
 </form>
 </main>
 <main id="viewer" hidden aria-label="Vandawoods Vivarium moving display">
-<div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog or skink may be resting nearby.">
+<div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog, colourful lizard or blue snake may be resting nearby.">
 <img id="habitat" alt="" decoding="async">
-<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="lid"></span></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
+<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="lid"></span></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#a65966" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
 </div>
+<audio id="birds" preload="none" loop></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
 <nav id="controls" aria-label="Display controls">
 <button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg></button>
 <button id="pause" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false">Ⅱ</button>
-<button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
+<button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
 </nav>
 </main>
 <script>
@@ -92,8 +113,9 @@ body.still #butterfly,body.still #pool{display:none}
   const $=s=>document.querySelector(s), gate=$('#gate'), viewer=$('#viewer'), habitat=$('#habitat'), butterfly=$('#butterfly'), canvas=$('#pool'), pin=$('#pin'), error=$('#error'), pause=$('#pause');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let idle, visitTimer, dropTimer, raf, open=false, still=media.matches, first=true;
-  const frog=$('#resident-frog'), lizard=$('#resident-lizard');
-  let flightAnim, critterTimers=[], lastRoster=0, species=0, lastPaths=[-1,-1];
+  const birds=$('#birds'), birdButton=$('#bird-button'), audioError=$('#audio-error');
+  const frog=$('#resident-frog'), lizard=$('#resident-lizard'), snake=$('#resident-snake'), mist=$('#mist-pass');
+  let audioWanted=false, audioNotice, flightAnim, critterTimers=[], lastRoster=-1, species=0, lastPaths=[-1,-1], mistTimer, mistEnd;
   // Three distinct flight curves for each species. Scale stays constant except a rear exit.
   const paths=[
     [
@@ -121,6 +143,32 @@ body.still #butterfly,body.still #pool{display:none}
       f.append(el);
     }
     target.append(f);
+  }
+  function birdLabel(on){
+    birdButton.setAttribute('aria-pressed',String(on));
+    birdButton.setAttribute('aria-label',on?'Pause birds':'Play birds');
+    birdButton.title=(on?'Pause birds':'Play birds')+' (B)';
+  }
+  function pauseBirds(){
+    audioWanted=false;birds.pause();birdLabel(false);
+    clearTimeout(audioNotice);audioError.hidden=true;
+  }
+  async function toggleBirds(){
+    if(!open)return;
+    if(audioWanted){pauseBirds();return;}
+    audioWanted=true;audioError.hidden=true;
+    if(!birds.hasAttribute('src')){
+      const ogg='https://upload.wikimedia.org/wikipedia/commons/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg';
+      const mp3='https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg.mp3';
+      const useOgg=!!birds.canPlayType('audio/ogg; codecs="vorbis"');
+      birds.src=useOgg?ogg:mp3;birds.volume=.34;
+    }
+    try{await birds.play(); if(open&&audioWanted)birdLabel(true);}
+    catch(_){
+      if(!audioWanted)return;
+      pauseBirds();audioError.textContent='Bird audio couldn’t load. Check your internet connection.';
+      audioError.hidden=false;audioNotice=setTimeout(()=>audioError.hidden=true,5200);
+    }
   }
   function wake(){
     if(!open)return;
@@ -169,7 +217,7 @@ body.still #butterfly,body.still #pool{display:none}
   }
   function stopResidents(){
     critterTimers.forEach(clearTimeout);critterTimers=[];
-    for(const r of [frog,lizard])r.classList.remove('blink','puff');
+    for(const r of [frog,lizard,snake])r.classList.remove('blink','puff','flick','glance');
   }
   function animateResidents(){
     stopResidents();
@@ -186,14 +234,29 @@ body.still #butterfly,body.still #pool{display:none}
     repeat(frog,'blink',7800,22000,325,random(3600,8100));
     repeat(lizard,'blink',9000,25000,325,random(4400,9700));
     repeat(frog,'puff',12000,31000,2750,random(5500,11000));
+    repeat(snake,'flick',11000,24500,710,random(3500,8800));
+    repeat(snake,'glance',9500,18000,1180,random(5000,9500));
   }
   function residents(){
-    let draw=Math.random(), roster=draw<.28?3:draw<.51?1:draw<.75?2:4;
-    if(roster===lastRoster)roster=roster===4?1:roster+1;
+    // Frogs vary independently; the two reptiles never share the ledge.
+    let roster=(Math.random()<.60?1:0) | (Math.random()<.77?(Math.random()<.65?2:4):0);
+    if(roster===lastRoster)roster^=1;
     lastRoster=roster;
-    frog.hidden=!(roster===1||roster===3);
-    lizard.hidden=!(roster===2||roster===3);
+    frog.hidden=!(roster&1); lizard.hidden=!(roster&2); snake.hidden=!(roster&4);
     animateResidents();
+  }
+  function stopMist(){
+    clearTimeout(mistTimer);clearTimeout(mistEnd);mist.classList.remove('running');
+  }
+  function queueMist(){
+    clearTimeout(mistTimer);
+    if(open&&!still&&!document.hidden)mistTimer=setTimeout(startMist,600000);
+  }
+  function startMist(){
+    if(!open||still||document.hidden||mist.classList.contains('running'))return;
+    clearTimeout(mistTimer);mist.classList.add('running');
+    mistEnd=setTimeout(()=>mist.classList.remove('running'),60000);
+    queueMist();
   }
   function scheduleDrop(ms=random(8500,18000)){
     clearTimeout(dropTimer); cancelAnimationFrame(raf);
@@ -278,7 +341,8 @@ body.still #butterfly,body.still #pool{display:none}
     pause.setAttribute('aria-pressed',String(still));
     pause.setAttribute('aria-label',still?'Resume motion':'Pause motion');
     pause.title=still?'Resume motion':'Pause motion';
-    schedule(); scheduleDrop(2500); animateResidents();
+    schedule(); scheduleDrop(2500); animateResidents(); stopMist(); queueMist();
+    $('#mist-trigger').disabled=still;
   }
   motion(still);
   $('#pin-form').addEventListener('submit',e=>{
@@ -288,11 +352,14 @@ body.still #butterfly,body.still #pool{display:none}
     if(!habitat.hasAttribute('src')){
       habitat.src='./habitat.webp';
       for(const href of ['./butterfly.webp?v=2','./coral.webp']){const img=new Image();img.src=href;}
-      frog.style.setProperty('--skin',"url('./frog.webp')");
-      lizard.style.setProperty('--skin',"url('./skink.webp')");
+      frog.style.setProperty('--skin',"url('./red-eye.webp')");
+      lizard.style.setProperty('--skin',"url('./agama.webp')");
+      snake.style.setProperty('--skin',"url('./blue-snake.webp')");
+      mist.children[0].style.setProperty('--mist-art',"url('./mist-1.webp')");
+      mist.children[1].style.setProperty('--mist-art',"url('./mist-2.webp')");
       particles($('#spores'),19,false);particles($('#glass'),12,true);
     }
-    wake();schedule();scheduleDrop(2300);residents();
+    wake();schedule();scheduleDrop(2300);residents();queueMist();
   });
   async function full(){
     if(!open)return;
@@ -304,16 +371,21 @@ body.still #butterfly,body.still #pool{display:none}
   if(!document.fullscreenEnabled)$('#fullscreen').hidden=true;
   $('#fullscreen').addEventListener('click',full);
   pause.addEventListener('click',()=>{document.body.classList.toggle('motion-override',still);motion(!still);});
+  birdButton.addEventListener('click',toggleBirds);
+  $('#mist-trigger').addEventListener('click',startMist);
   $('#lock').addEventListener('click',async()=>{
     if(document.fullscreenElement)try{await document.exitFullscreen();}catch(_){}
-    open=false;viewer.hidden=true;gate.hidden=false;
-    stopFlight();stopResidents();clearTimeout(dropTimer);cancelAnimationFrame(raf);clearTimeout(idle);pin.focus();
+    open=false;pauseBirds();viewer.hidden=true;gate.hidden=false;
+    stopFlight();stopResidents();stopMist();clearTimeout(dropTimer);cancelAnimationFrame(raf);clearTimeout(idle);pin.focus();
   });
-  document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();});
+  document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();stopMist();queueMist();});
   document.addEventListener('keydown',e=>{
     if(!open)return;
     wake();
-    if(e.key.toLowerCase()==='f'&&!e.metaKey&&!e.ctrlKey)full();
+    if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+    if(e.key.toLowerCase()==='f')full();
+    if(e.key.toLowerCase()==='m')startMist();
+    if(e.key.toLowerCase()==='b')toggleBirds();
   });
   for(const evt of ['pointermove','pointerdown','focusin'])viewer.addEventListener(evt,wake);
 })();
