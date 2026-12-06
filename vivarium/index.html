@@ -82,12 +82,40 @@ body.still #mist-pass{display:none}
 @keyframes drift{0%{opacity:0;transform:translate(-20px,30px)}28%,75%{opacity:var(--a)}100%{opacity:0;transform:translate(42px,-48px)}}
 #glass i{width:var(--s);height:calc(var(--s)*1.36);background:radial-gradient(ellipse at 37% 25%,#edf5edd1 0%,#bfcfc25a 14%,transparent 32%),radial-gradient(ellipse at 55% 65%,#58766427 40%,#9cb6a046 66%,#0005 90%);box-shadow:.5px 1px 1px #02050375;opacity:0;animation:droplet var(--t) ease-in var(--d) infinite}
 @keyframes droplet{0%{opacity:0;transform:translateY(-3px) scaleY(.8)}14%,48%{opacity:var(--a);transform:translateY(0)}70%{opacity:var(--a);transform:translateY(18px) scaleY(1.14)}100%{opacity:0;transform:translateY(43px) scaleY(.9)}}
+/* Moonlight is a grade on the same plate, with moonlight kept in the canopy. */
+#habitat{transition:filter 1.05s ease}
+#moonlight,#fireflies{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+#moonlight{background:radial-gradient(ellipse at 67% 9%,#9cbcf64a 0%,#5574a127 28%,transparent 62%),radial-gradient(ellipse at 45% 89%,#427bb33b,transparent 12%),linear-gradient(180deg,#19376628,#08163139);mix-blend-mode:screen;opacity:0;transition:opacity 1.05s ease}
+#fireflies{z-index:2;mix-blend-mode:screen}
+#scene.night #habitat{filter:brightness(.36) saturate(.61) hue-rotate(15deg) contrast(1.04)}
+#scene.night .fronds{filter:brightness(.36) saturate(.61) hue-rotate(15deg) contrast(1.04)}
+#scene.night #moonlight,#scene.night #fireflies{visibility:visible}
+#scene.night #moonlight{opacity:1}
+#scene.night #glass{opacity:.18}
+#scene.night #spores,#scene.night .light,#scene.night .haze,#scene.night #pool,#scene.night .resident,#scene.night #frog-perch,#scene.night #butterfly{visibility:hidden}
+#scene.night #mist-pass{opacity:.39}
+#owl{position:absolute;left:53.8%;top:2.7%;width:6.37%;aspect-ratio:435/795;z-index:1;visibility:hidden;pointer-events:none;isolation:isolate;filter:brightness(.69) saturate(.63) drop-shadow(1px 2px 1px #030c15af)}
+#scene.night #owl{visibility:visible}
+#owl::before{content:"";position:absolute;bottom:-1%;left:25%;width:56%;height:8%;background:radial-gradient(ellipse,#03090ec4,transparent 73%);z-index:-1}
+#owl .owl-part{position:absolute;inset:0;background:var(--owl-body) center/100% 100% no-repeat}
+#owl .owl-body{clip-path:inset(29.9% 0 0)}
+#owl .front{clip-path:inset(0 0 68.5%);transition:opacity 115ms linear}
+#owl .angle{position:absolute;left:8.1%;top:0.2%;width:83.8%;height:32.4%;object-fit:fill;opacity:0;transition:opacity 95ms linear;transform-origin:50% 80%}
+#owl[data-view="1"] .front,#owl[data-view="2"] .front,#owl[data-view="3"] .front{opacity:0}
+#owl[data-view="1"] .a1,#owl[data-view="2"] .a2,#owl[data-view="3"] .a3{opacity:1}
+#owl[data-side="right"] .angle{transform:scaleX(-1)}
+#owl .owl-lid{position:absolute;border-radius:49%;background:radial-gradient(ellipse,#988572,#543f33);transform:scaleY(0);transform-origin:center;opacity:0}
+#owl .owl-lid.one{left:32%;top:14.5%;width:11.4%;height:5.3%}
+#owl .owl-lid.two{left:58.8%;top:14.5%;width:11.4%;height:5.3%}
+#owl.blink[data-view="0"] .owl-lid{animation:owl-blink .39s ease-in-out}
+@keyframes owl-blink{0%,100%{opacity:0;transform:scaleY(.04)}42%,63%{opacity:1;transform:scaleY(1)}}
+body.still #fireflies{visibility:hidden!important}
 #controls{position:absolute;z-index:2;right:max(11px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
 #viewer.awake #controls,#viewer.keyboard-controls #controls:focus-within{opacity:1;pointer-events:auto}
 #controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;background:#07140cc9;color:#f4f7e5;border:1px solid #adc5ad75;border-radius:10px;backdrop-filter:blur(8px);font-size:1.25rem}#controls svg{width:19px;height:19px}
 #viewer:not(.awake):not(.keyboard-controls){cursor:none}
 #bird-track{max-width:min(36vw,190px);min-width:0;height:42px;padding:0 8px;border-radius:9px;border:1px solid #adc5ad75;background:#07140ce8;color:#f4f7e5;color-scheme:dark;font-size:.75rem}
-@media(max-width:480px){#controls{gap:4px}#controls button{width:37px;height:37px}#bird-track{height:37px;max-width:35vw}}
+@media(max-width:480px){#controls{gap:4px}#controls button{width:32px;height:37px}#bird-track{height:37px;max-width:28vw}}
 body.still #scene *,body.still #scene *::before,body.still #scene{animation-play-state:paused!important}
 body.still #butterfly,body.still #pool{display:none}
 @media(prefers-reduced-motion:reduce){body:not(.motion-override) #scene *,body:not(.motion-override) #scene *::before{animation:none!important}}
@@ -104,19 +132,19 @@ body.still #butterfly,body.still #pool{display:none}
 <div class="fields"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" aria-describedby="error"><button>Open</button></div>
 <p id="error" role="status"></p>
 <a class="back" href="../#class-games">← Class Games</a>
-<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.<br><a href="https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg" target="_blank" rel="noopener">Amazon toucans</a> by Felix Blume, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.<br><a href="https://freesound.org/people/tim.kahn/sounds/183503/" target="_blank" rel="noopener">Costa Rica dawn chorus</a> by tim.kahn, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (MP3 preview).</p>
+<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.<br><a href="https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg" target="_blank" rel="noopener">Amazon toucans</a> by Felix Blume, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.<br><a href="https://freesound.org/people/tim.kahn/sounds/183503/" target="_blank" rel="noopener">Costa Rica dawn chorus</a> by tim.kahn, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (MP3 preview).<br>Night: <a href="https://commons.wikimedia.org/wiki/File:Tawny_owl_calling_at_night_in_Tuntorp,_Brastad,_Sweden.ogg" target="_blank" rel="noopener">Tawny owl in Tuntorp</a> by W.carter, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg" target="_blank" rel="noopener">wolf howls</a> by U.S. Fish and Wildlife Service, public domain.</p>
 </form>
 </main>
 <main id="viewer" tabindex="-1" hidden aria-label="Vandawoods Vivarium moving display">
 <div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog, colourful lizard or blue snake may be resting nearby.">
 <img id="habitat" alt="" decoding="async">
-<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
+<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div id="moonlight" aria-hidden="true"></div><div id="owl" data-view="0" data-side="left" aria-hidden="true"><span class="owl-part owl-body"></span><span class="owl-part front"></span><img class="angle a1" alt=""><img class="angle a2" alt=""><img class="angle a3" alt=""><span class="owl-lid one"></span><span class="owl-lid two"></span></div><canvas id="fireflies" width="960" height="540" aria-hidden="true"></canvas><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
 </div>
-<audio id="birds" preload="none" loop></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
+<audio id="birds" preload="none" loop></audio><audio id="wolves" preload="none"></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
 <nav id="controls" aria-label="Display controls">
 <button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg></button>
 <button id="pause" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false">Ⅱ</button>
-<select id="bird-track" aria-label="Birdsong recording"><option value="india">India · 8:04</option><option value="amazon">Amazon · 7:14</option><option value="costa">Costa Rica · 61:13</option></select><button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
+<select id="bird-track" aria-label="Birdsong recording"><option value="india">India · 8:04</option><option value="amazon">Amazon · 7:14</option><option value="costa">Costa Rica · 61:13</option></select><button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="scene-mode" type="button" title="Night mode (N)" aria-label="Night mode">☾</button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
 </nav>
 </main>
 <script>
@@ -126,6 +154,11 @@ body.still #butterfly,body.still #pool{display:none}
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let idle, visitTimer, dropTimer, raf, open=false, still=media.matches, first=true;
   const birds=$('#birds'), birdButton=$('#bird-button'), trackPicker=$('#bird-track'), audioError=$('#audio-error');
+  const wolves=$('#wolves'), owl=$('#owl'), nightCanvas=$('#fireflies'), scene=$('#scene'), modeButton=$('#scene-mode');
+  const moon=nightCanvas.getContext('2d');
+  let night=false,nightRaf,owlTick,owlBlink,owlBlinkEnd,wolfTick,nightAssets=false,wolfPrimed=false,groundTime=0;
+  const nightMotionLabel='Moonlit Vandawoods with a tawny owl in the branches and fireflies among the leaves.';
+  const dayMotionLabel=scene.getAttribute('aria-label');
   const frog=$('#resident-frog'), perch=$('#frog-perch'), lizard=$('#resident-lizard'), snake=$('#resident-snake'), mist=$('#mist-pass');
   let audioWanted=false, audioNotice, audioRun=0, chosenTrack='india', flightAnim, critterTimers=[], lastRoster=-1, species=0, lastPaths=[-1,-1], mistTimer, mistEnd;
   // Three distinct flight curves for each species. Scale stays constant except a rear exit.
@@ -156,6 +189,8 @@ body.still #butterfly,body.still #pool{display:none}
     }
     target.append(f);
   }
+  const owlTrack={ogg:'https://upload.wikimedia.org/wikipedia/commons/e/ef/Tawny_owl_calling_at_night_in_Tuntorp%2C_Brastad%2C_Sweden.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Tawny_owl_calling_at_night_in_Tuntorp%2C_Brastad%2C_Sweden.ogg/Tawny_owl_calling_at_night_in_Tuntorp%2C_Brastad%2C_Sweden.ogg.mp3',volume:.32};
+  const wolfTrack={ogg:'https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Wolf_howls.ogg/Wolf_howls.ogg.mp3'};
   const tracks={
     india:{ogg:'https://upload.wikimedia.org/wikipedia/commons/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg.mp3',volume:.34},
     amazon:{ogg:'https://upload.wikimedia.org/wikipedia/commons/8/87/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg.mp3',volume:.25},
@@ -182,25 +217,27 @@ body.still #butterfly,body.still #pool{display:none}
   }
   function birdLabel(on){
     birdButton.setAttribute('aria-pressed',String(on));
-    birdButton.setAttribute('aria-label',on?'Pause birds':'Play birds');
-    birdButton.title=(on?'Pause birds':'Play birds')+' (B)';
+    const label=(on?'Pause ':'Play ')+(night?'night sounds':'birds');
+    birdButton.setAttribute('aria-label',label);
+    birdButton.title=label+' (B)';
   }
   function pauseBirds(){
-    ++audioRun;audioWanted=false;birds.pause();birdLabel(false);
+    ++audioRun;audioWanted=false;birds.pause();stopWolves();birdLabel(false);
     clearTimeout(audioNotice);audioError.hidden=true;
   }
   async function playBirds(){
     if(!open)return;
     const run=++audioRun; audioWanted=true;audioError.hidden=true;
-    const track=tracks[chosenTrack];
+    const track=night?owlTrack:tracks[chosenTrack];
+    if(night){primeWolves();}else stopWolves();
     const useOgg=track.ogg&&!!birds.canPlayType('audio/ogg; codecs="vorbis"');
     const url=useOgg?track.ogg:track.mp3;
     if(birds.getAttribute('src')!==url)birds.src=url;
     birds.volume=track.volume;
-    try{await birds.play(); if(open&&audioWanted&&run===audioRun)birdLabel(true);}
+    try{await birds.play(); if(open&&audioWanted&&run===audioRun){birdLabel(true);if(night)queueWolf(true);}}
     catch(_){
       if(!audioWanted||run!==audioRun)return;
-      pauseBirds();audioError.textContent='Bird audio couldn’t load. Try another recording or check your internet connection.';
+      pauseBirds();audioError.textContent='Forest audio couldn’t load. Check your internet connection.';
       audioError.hidden=false;audioNotice=setTimeout(()=>audioError.hidden=true,5200);
     }
   }
@@ -210,6 +247,88 @@ body.still #butterfly,body.still #pool{display:none}
     wake();
     if(audioWanted)playBirds();
   });
+  function stopWolves(){
+    clearTimeout(wolfTick);wolves.pause();wolves.muted=false;
+  }
+  function primeWolves(){
+    if(wolfPrimed)return;
+    wolves.src=wolves.canPlayType('audio/ogg; codecs="vorbis"')?wolfTrack.ogg:wolfTrack.mp3;
+    wolves.volume=.118;wolves.muted=true;
+    wolves.play().then(()=>{wolfPrimed=true;wolves.pause();wolves.currentTime=0;wolves.muted=false;}).catch(()=>{wolves.muted=false;});
+  }
+  function queueWolf(first=false){
+    clearTimeout(wolfTick);
+    if(!open||!night||!audioWanted||document.hidden)return;
+    wolfTick=setTimeout(()=>{
+      if(!open||!night||!audioWanted||document.hidden)return;
+      wolves.muted=false;wolves.currentTime=0;wolves.play().catch(()=>{});
+      queueWolf();
+    },first?random(38000,83000):random(175000,355000));
+  }
+  const lights=Array.from({length:15},(_,i)=>({x:random(84,884),y:random(220,478),sx:random(18,69),sy:random(13,53),o:random(0,7),p:random(0,7),speed:random(.15,.63),cycle:random(2.3,7.1),glow:random(.53,1.0),r:random(9,26)}));
+  function drawNight(now){
+    if(!open||!night||still||document.hidden)return;
+    const t=(now-groundTime)/1000;
+    moon.clearRect(0,0,960,540);
+    lights.forEach((f,i)=>{
+      const x=f.x+Math.sin(t*f.speed+f.o)*f.sx+Math.sin(t*.93+f.p)*8+Math.sin(t*2.1+i)*1.4;
+      const y=f.y+Math.cos(t*f.speed*.69+f.p)*f.sy+Math.sin(t*1.5+i)*4;
+      const phase=(t+f.o)%f.cycle;
+      const power=phase<1.17?Math.pow(Math.sin(Math.PI*phase/1.17),1.65)*f.glow:0;
+      if(power<.016)return;
+      // Faint reflected light falls on nearby leaves rather than creating a uniform halo.
+      let g=moon.createRadialGradient(x+1.3,y+2,0,x+1.3,y+2,f.r);
+      g.addColorStop(0,'rgba(177,223,80,'+(.29*power)+')');
+      g.addColorStop(.26,'rgba(168,214,75,'+(.15*power)+')');
+      g.addColorStop(.6,'rgba(128,187,63,'+(.04*power)+')');
+      g.addColorStop(1,'rgba(120,189,60,0)');
+      moon.fillStyle=g;moon.fillRect(x-f.r+1.3,y-f.r+2,f.r*2,f.r*2);
+      let core=moon.createRadialGradient(x,y,0,x,y,4.5);
+      core.addColorStop(0,'rgba(255,250,200,'+power+')');core.addColorStop(.23,'rgba(239,251,158,'+(.86*power)+')');core.addColorStop(1,'rgba(207,240,98,0)');
+      moon.fillStyle=core;moon.fillRect(x-5,y-5,10,10);
+      if(y>437&&x>315&&x<568){
+        moon.fillStyle='rgba(153,198,94,'+(.24*power)+')';moon.fillRect(x-.5,y+4,1,2);
+      }
+    });
+    nightRaf=requestAnimationFrame(drawNight);
+  }
+  function stopNightVisuals(){
+    cancelAnimationFrame(nightRaf); clearTimeout(owlTick);clearTimeout(owlBlink);clearTimeout(owlBlinkEnd);
+    moon.clearRect(0,0,960,540);owl.dataset.view='0';owl.classList.remove('blink');
+  }
+  function startNightVisuals(){
+    stopNightVisuals();
+    if(!open||!night||still||document.hidden)return;
+    groundTime=performance.now();nightRaf=requestAnimationFrame(drawNight);
+    const blink=()=>{
+      if(owl.dataset.view==='0'){owl.classList.add('blink');owlBlinkEnd=setTimeout(()=>owl.classList.remove('blink'),410);}
+      owlBlink=setTimeout(blink,random(3700,9300));
+    };
+    const turn=()=>{
+      const far=Math.random()<.60;
+      owl.dataset.side=Math.random()<.5?'left':'right';
+      const steps=far?[[1,135],[2,145],[3,2900],[2,150],[1,145],[0,7400]]:[[1,160],[2,3100],[1,175],[0,7400]];
+      const step=(i)=>{if(i===steps.length){owlTick=setTimeout(turn,random(3200,6600));return;} const [v,ms]=steps[i];owl.dataset.view=String(v);owlTick=setTimeout(()=>step(i+1),ms);};step(0);
+    };
+    owlBlink=setTimeout(blink,1700);owlTick=setTimeout(turn,3600);
+  }
+  function setNight(value){
+    if(!open||night===value)return;
+    const resume=audioWanted;
+    if(resume){++audioRun;birds.pause();stopWolves();}
+    night=value;
+    scene.classList.toggle('night',night);scene.setAttribute('aria-label',night?nightMotionLabel:dayMotionLabel);
+    trackPicker.hidden=night;
+    modeButton.textContent=night?'☀':'☾';
+    modeButton.setAttribute('aria-label',night?'Day mode':'Night mode');
+    modeButton.title=night?'Day mode (D)':'Night mode (N)';
+    if(night&&!nightAssets){nightAssets=true;owl.style.setProperty('--owl-body',"url('./owl-moon.webp')");for(let i=1;i<=3;i++)owl.querySelector('.a'+i).src='./owl-turn-'+i+'.webp';}
+    clearTimeout(dropTimer);cancelAnimationFrame(raf);ctx.clearRect(0,0,960,540);
+    stopFlight();stopResidents();stopNightVisuals();
+    if(night)startNightVisuals();
+    else{first=true;schedule();scheduleDrop(2300);animateResidents();}
+    if(resume)playBirds();else birdLabel(false);
+  }
   function wake(){
     if(!open)return;
     viewer.classList.add('awake');
@@ -241,9 +360,9 @@ body.still #butterfly,body.still #pool{display:none}
   }
   function schedule(){
     stopFlight();
-    if(!open||still||document.hidden)return;
+    if(!open||night||still||document.hidden)return;
     visitTimer=setTimeout(()=>{
-      if(!open||still||document.hidden)return;
+      if(!open||night||still||document.hidden)return;
       const i=species;
       let p=Math.floor(random(0,3)); if(p===lastPaths[i])p=(p+1+Math.floor(random(0,2)))%3;
       lastPaths[i]=p;species=1-i;
@@ -261,7 +380,7 @@ body.still #butterfly,body.still #pool{display:none}
   }
   function animateResidents(){
     stopResidents();
-    if(!open||still||document.hidden)return;
+    if(!open||night||still||document.hidden)return;
     function repeat(el,cl,min,max,length,initial){
       if(el.hidden)return;
       const later=(cb,ms)=>{const id=setTimeout(()=>{critterTimers=critterTimers.filter(t=>t!==id);cb();},ms);critterTimers.push(id);};
@@ -302,7 +421,7 @@ body.still #butterfly,body.still #pool{display:none}
   function scheduleDrop(ms=random(8500,18000)){
     clearTimeout(dropTimer); cancelAnimationFrame(raf);
     ctx.clearRect(0,0,960,540);
-    if(!open||still||document.hidden)return;
+    if(!open||night||still||document.hidden)return;
     dropTimer=setTimeout(()=>drop(performance.now()),ms);
   }
   function drop(start){
@@ -328,7 +447,7 @@ body.still #butterfly,body.still #pool{display:none}
     }
     const frame=now=>{
       ctx.clearRect(left-5,originY-10,w+10,y-originY+ry+18);
-      if(!open||still||document.hidden)return;
+      if(!open||night||still||document.hidden)return;
       const sec=(now-start)/1000, impact=1.62;
       if(sec<impact){
         const t=Math.max(0,(sec-1.04)/(impact-1.04));
@@ -382,7 +501,7 @@ body.still #butterfly,body.still #pool{display:none}
     pause.setAttribute('aria-pressed',String(still));
     pause.setAttribute('aria-label',still?'Resume motion':'Pause motion');
     pause.title=still?'Resume motion':'Pause motion';
-    schedule(); scheduleDrop(2500); animateResidents(); stopMist(); queueMist();
+    schedule(); scheduleDrop(2500); animateResidents(); startNightVisuals(); stopMist(); queueMist();
     $('#mist-trigger').disabled=still;
   }
   motion(still);
@@ -414,12 +533,14 @@ body.still #butterfly,body.still #pool{display:none}
   pause.addEventListener('click',()=>{document.body.classList.toggle('motion-override',still);motion(!still);});
   birdButton.addEventListener('click',toggleBirds);
   $('#mist-trigger').addEventListener('click',startMist);
+  modeButton.addEventListener('click',()=>setNight(!night));
   $('#lock').addEventListener('click',async()=>{
     if(document.fullscreenElement)try{await document.exitFullscreen();}catch(_){}
+    if(night) {pauseBirds();setNight(false);}
     open=false;pauseBirds();viewer.hidden=true;gate.hidden=false;
-    stopFlight();stopResidents();stopMist();clearTimeout(dropTimer);cancelAnimationFrame(raf);clearTimeout(idle);pin.focus();
+    stopFlight();stopResidents();stopNightVisuals();stopMist();clearTimeout(dropTimer);cancelAnimationFrame(raf);clearTimeout(idle);pin.focus();
   });
-  document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();stopMist();queueMist();});
+  document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();startNightVisuals();stopMist();queueMist();if(document.hidden)stopWolves();else if(night&&audioWanted)queueWolf();});
   document.addEventListener('keydown',e=>{
     if(!open)return;
     if(e.key==='Tab'){viewer.classList.add('keyboard-controls');wake();return;}
@@ -428,6 +549,8 @@ body.still #butterfly,body.still #pool{display:none}
     if(e.key.toLowerCase()==='f')full();
     if(e.key.toLowerCase()==='m')startMist();
     if(e.key.toLowerCase()==='b')toggleBirds();
+    if(e.key.toLowerCase()==='n')setNight(true);
+    if(e.key.toLowerCase()==='d')setNight(false);
   });
   viewer.addEventListener('pointermove',wake);
   viewer.addEventListener('pointerdown',()=>{viewer.classList.remove('keyboard-controls');wake();});
