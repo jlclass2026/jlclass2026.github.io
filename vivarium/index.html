@@ -34,20 +34,27 @@ form{width:min(100%,420px);padding:clamp(24px,6vw,46px);border:1px solid #cdd8a9
 .resident .base{width:100%;height:100%;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);position:absolute;inset:0}
 .resident::before{content:"";position:absolute;bottom:-1%;left:8%;width:78%;height:16%;background:radial-gradient(ellipse,#051008d1 0%,#0b180d55 49%,transparent 73%);transform:rotate(var(--shadow-angle,-3deg))}
 .resident::after{content:"";position:absolute;inset:0;mask:var(--skin) center/100% 100% no-repeat;background:radial-gradient(ellipse at 67% 88%,#0c241271,transparent 66%),radial-gradient(ellipse at 88% 20%,#12302355,transparent 65%);mix-blend-mode:multiply;pointer-events:none}
-#resident-frog{left:var(--frog-left,20.05%);bottom:var(--frog-bottom,17.5%);width:var(--frog-width,6.65%);aspect-ratio:550/269;--shade:brightness(.80) saturate(.92) drop-shadow(1px 2px 1px #101a17a6);--shadow-angle:6deg}
+#resident-frog{left:var(--frog-left,20.35%);bottom:var(--frog-bottom,18.15%);width:var(--frog-width,6.3%);aspect-ratio:var(--frog-ratio,550/269);--shade:brightness(var(--frog-br,.73)) saturate(var(--frog-sat,.78)) blur(clamp(.22px,.045vw,.75px)) drop-shadow(1px 2px 1.4px #131c14ad);--shadow-angle:6deg;transform:rotate(var(--frog-rot,8deg));transform-origin:50% 88%}
+#resident-frog::before{left:4%;width:90%;bottom:0%;height:19%}
+#resident-frog::after{background:radial-gradient(ellipse at 80% 10%,#68745030,transparent 58%),linear-gradient(9deg,#10231577 0%,transparent 62%)}
 #resident-lizard{left:var(--lizard-left,70.9%);bottom:var(--lizard-bottom,17.85%);width:var(--lizard-width,19.5%);aspect-ratio:550/159;--shade:brightness(.83) saturate(.98) drop-shadow(2px 2px 2px #14210ecd)}
 #resident-snake{left:var(--snake-left,87.1%);bottom:var(--snake-bottom,18.55%);width:var(--snake-width,11.65%);aspect-ratio:550/291;--shade:brightness(.81) saturate(.96) drop-shadow(2px 2px 2px #152518c3)}
 .lid{position:absolute;top:var(--eye-y);left:var(--eye-x);width:var(--eye-w);height:var(--eye-h);border-radius:50%;background:radial-gradient(ellipse at 40% 30%,var(--lid-light),var(--lid-dark) 88%);box-shadow:inset 0 -1px 0 #17211588;transform:rotate(var(--eye-angle)) scaleY(0);transform-origin:50% 13%}
 #resident-frog{--eye-x:73.6%;--eye-y:1.4%;--eye-w:12.3%;--eye-h:23.6%;--eye-angle:-10deg;--lid-light:#688e40;--lid-dark:#2e452b}
 #resident-lizard{--eye-x:7.25%;--eye-y:9%;--eye-w:4.3%;--eye-h:12%;--eye-angle:10deg;--lid-light:#9c693b;--lid-dark:#593816}
 .resident.blink .lid{animation:blink .33s ease-in-out}
+#resident-lizard .lid{transform:rotate(var(--eye-angle)) scaleY(.94);box-shadow:inset 0 -1px 0 #482d1caf}
+#resident-lizard.eyes-open .lid{animation:lizard-open 3.15s ease-in-out}
+@keyframes lizard-open{0%,100%{transform:rotate(var(--eye-angle)) scaleY(.94)}10%,86%{transform:rotate(var(--eye-angle)) scaleY(0)}}
+#resident-lizard .breathe{position:absolute;inset:0;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);mask-image:radial-gradient(ellipse 23% 29% at 39% 56%,#000 34%,transparent 100%);transform-origin:39% 63%;animation:lizard-breathe 4.8s ease-in-out infinite}
+@keyframes lizard-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.026)}}
 @keyframes blink{0%,100%{transform:rotate(var(--eye-angle)) scaleY(0)}42%,62%{transform:rotate(var(--eye-angle)) scaleY(1)}}
 #resident-frog .throat{position:absolute;inset:0;background:var(--skin) center/100% 100% no-repeat;filter:var(--shade);clip-path:ellipse(var(--throat-w,17%) var(--throat-h,14%) at var(--throat-x,77%) var(--throat-y,46%));transform-origin:var(--throat-x,77%) var(--throat-hinge,38%);visibility:hidden}
 #resident-frog.puff .throat{visibility:visible;animation:puff 2.7s ease-in-out}
 @keyframes puff{0%,100%{transform:scale(1,1)}44%,56%{transform:scale(1.035,1.19)}}
-#resident-snake .tongue{position:absolute;z-index:-1;width:19%;height:15%;right:calc(100% - var(--mouth-x,2.8%));top:var(--mouth-y,56%);overflow:visible;transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);transform-origin:right center;opacity:0}
-#resident-snake.flick .tongue{animation:lick .68s ease-in-out}
-@keyframes lick{0%,24%,53%,84%,100%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);opacity:0}13%,40%,67%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(1);opacity:.94}}
+#resident-snake .tongue{position:absolute;z-index:-1;width:24%;height:16%;right:calc(100% - var(--mouth-x,2.8%));top:var(--mouth-y,56%);overflow:visible;transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);transform-origin:right center;opacity:0}
+#resident-snake.flick .tongue{animation:lick .80s ease-in-out}
+@keyframes lick{0%,24%,53%,84%,100%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(0);opacity:0}13%,40%,67%{transform:rotate(var(--tongue-rot,-5deg)) scaleX(1);opacity:1}}
 #resident-snake .glint{position:absolute;left:var(--eye-x,17.9%);top:var(--eye-y,48.7%);width:1.8%;aspect-ratio:1;border-radius:100%;background:#e4d4ac;opacity:0}
 #resident-snake.glance .glint{animation:glance 1.15s ease-in-out}
 @keyframes glance{0%,100%{opacity:0;translate:0 0}43%{opacity:.51;translate:.6px -.3px}65%{opacity:.24;translate:1px .2px}}
@@ -73,9 +80,11 @@ body.still #mist-pass{display:none}
 #glass i{width:var(--s);height:calc(var(--s)*1.36);background:radial-gradient(ellipse at 37% 25%,#edf5edd1 0%,#bfcfc25a 14%,transparent 32%),radial-gradient(ellipse at 55% 65%,#58766427 40%,#9cb6a046 66%,#0005 90%);box-shadow:.5px 1px 1px #02050375;opacity:0;animation:droplet var(--t) ease-in var(--d) infinite}
 @keyframes droplet{0%{opacity:0;transform:translateY(-3px) scaleY(.8)}14%,48%{opacity:var(--a);transform:translateY(0)}70%{opacity:var(--a);transform:translateY(18px) scaleY(1.14)}100%{opacity:0;transform:translateY(43px) scaleY(.9)}}
 #controls{position:absolute;z-index:2;right:max(11px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
-#viewer.awake #controls,#controls:focus-within{opacity:1;pointer-events:auto}
+#viewer.awake #controls,#viewer.keyboard-controls #controls:focus-within{opacity:1;pointer-events:auto}
 #controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;background:#07140cc9;color:#f4f7e5;border:1px solid #adc5ad75;border-radius:10px;backdrop-filter:blur(8px);font-size:1.25rem}#controls svg{width:19px;height:19px}
-#viewer:not(.awake){cursor:none}
+#viewer:not(.awake):not(.keyboard-controls){cursor:none}
+#bird-track{max-width:min(36vw,190px);min-width:0;height:42px;padding:0 8px;border-radius:9px;border:1px solid #adc5ad75;background:#07140ce8;color:#f4f7e5;color-scheme:dark;font-size:.75rem}
+@media(max-width:480px){#controls{gap:4px}#controls button{width:37px;height:37px}#bird-track{height:37px;max-width:35vw}}
 body.still #scene *,body.still #scene *::before,body.still #scene{animation-play-state:paused!important}
 body.still #butterfly,body.still #pool{display:none}
 @media(prefers-reduced-motion:reduce){body:not(.motion-override) #scene *,body:not(.motion-override) #scene *::before{animation:none!important}}
@@ -92,19 +101,19 @@ body.still #butterfly,body.still #pool{display:none}
 <div class="fields"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" aria-describedby="error"><button>Open</button></div>
 <p id="error" role="status"></p>
 <a class="back" href="../#class-games">← Class Games</a>
-<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.</p>
+<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.<br><a href="https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg" target="_blank" rel="noopener">Amazon toucans</a> by Felix Blume, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.<br><a href="https://freesound.org/people/tim.kahn/sounds/183503/" target="_blank" rel="noopener">Costa Rica dawn chorus</a> by tim.kahn, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (MP3 preview).</p>
 </form>
 </main>
-<main id="viewer" hidden aria-label="Vandawoods Vivarium moving display">
+<main id="viewer" tabindex="-1" hidden aria-label="Vandawoods Vivarium moving display">
 <div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog, colourful lizard or blue snake may be resting nearby.">
 <img id="habitat" alt="" decoding="async">
-<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="lid"></span></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#a65966" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
+<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lid"></span></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
 </div>
 <audio id="birds" preload="none" loop></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
 <nav id="controls" aria-label="Display controls">
 <button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg></button>
 <button id="pause" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false">Ⅱ</button>
-<button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
+<select id="bird-track" aria-label="Birdsong recording"><option value="india">India · 8:04</option><option value="amazon">Amazon · 7:14</option><option value="costa">Costa Rica · 61:13</option></select><button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
 </nav>
 </main>
 <script>
@@ -113,9 +122,9 @@ body.still #butterfly,body.still #pool{display:none}
   const $=s=>document.querySelector(s), gate=$('#gate'), viewer=$('#viewer'), habitat=$('#habitat'), butterfly=$('#butterfly'), canvas=$('#pool'), pin=$('#pin'), error=$('#error'), pause=$('#pause');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let idle, visitTimer, dropTimer, raf, open=false, still=media.matches, first=true;
-  const birds=$('#birds'), birdButton=$('#bird-button'), audioError=$('#audio-error');
+  const birds=$('#birds'), birdButton=$('#bird-button'), trackPicker=$('#bird-track'), audioError=$('#audio-error');
   const frog=$('#resident-frog'), lizard=$('#resident-lizard'), snake=$('#resident-snake'), mist=$('#mist-pass');
-  let audioWanted=false, audioNotice, flightAnim, critterTimers=[], lastRoster=-1, species=0, lastPaths=[-1,-1], mistTimer, mistEnd;
+  let audioWanted=false, audioNotice, audioRun=0, chosenTrack='india', flightAnim, critterTimers=[], lastRoster=-1, species=0, lastPaths=[-1,-1], mistTimer, mistEnd;
   // Three distinct flight curves for each species. Scale stays constant except a rear exit.
   const paths=[
     [
@@ -144,32 +153,59 @@ body.still #butterfly,body.still #pool{display:none}
     }
     target.append(f);
   }
+  const tracks={
+    india:{ogg:'https://upload.wikimedia.org/wikipedia/commons/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg.mp3',volume:.34},
+    amazon:{ogg:'https://upload.wikimedia.org/wikipedia/commons/8/87/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg',mp3:'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg/404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg.mp3',volume:.25},
+    costa:{mp3:'https://cdn.freesound.org/previews/183/183503_7037-lq.mp3',volume:.32}
+  };
+  // Art and features are calibrated independently so all three sit on the same rock.
+  const frogs=[
+    {file:'./red-eye.webp',ratio:'550/269',eye:['73.6%','1.4%','12.3%','23.6%'],throat:['77%','46%','38%'],br:'.73',sat:'.78',left:'20.35%',bottom:'18.15%',width:'6.3%',rot:'8deg'},
+    {file:'./white-tree.webp',ratio:'550/300',eye:['79.0%','29.8%','9.7%','17.6%'],throat:['79%','63%','55%'],br:'.76',sat:'.82',left:'20.3%',bottom:'18.15%',width:'6.5%',rot:'7deg'},
+    {file:'./golden-mantella.webp',ratio:'550/321',eye:['78.2%','25.0%','10.2%','13.2%'],throat:['83%','51%','43%'],br:'.74',sat:'.83',left:'21.2%',bottom:'18.1%',width:'5.25%',rot:'6deg'}
+  ];
+  let frogOrder=[0,1,2], frogIndex=3, latestFrog=-1;
+  function applyFrog(){
+    if(frogIndex>=frogOrder.length){
+      frogOrder=[0,1,2];
+      for(let i=2;i>0;i--){let n=Math.floor(random(0,i+1));[frogOrder[i],frogOrder[n]]=[frogOrder[n],frogOrder[i]];}
+      if(frogOrder[0]===latestFrog)[frogOrder[0],frogOrder[1]]=[frogOrder[1],frogOrder[0]];
+      frogIndex=0;
+    }
+    latestFrog=frogOrder[frogIndex++];const f=frogs[latestFrog];
+    const tokens={'skin':'url('+f.file+')','frog-ratio':f.ratio,'frog-br':f.br,'frog-sat':f.sat,'frog-left':f.left,'frog-bottom':f.bottom,'frog-width':f.width,'frog-rot':f.rot,'eye-x':f.eye[0],'eye-y':f.eye[1],'eye-w':f.eye[2],'eye-h':f.eye[3],'throat-x':f.throat[0],'throat-y':f.throat[1],'throat-hinge':f.throat[2]};
+    for(const [k,v] of Object.entries(tokens))frog.style.setProperty('--'+k,v);
+  }
   function birdLabel(on){
     birdButton.setAttribute('aria-pressed',String(on));
     birdButton.setAttribute('aria-label',on?'Pause birds':'Play birds');
     birdButton.title=(on?'Pause birds':'Play birds')+' (B)';
   }
   function pauseBirds(){
-    audioWanted=false;birds.pause();birdLabel(false);
+    ++audioRun;audioWanted=false;birds.pause();birdLabel(false);
     clearTimeout(audioNotice);audioError.hidden=true;
   }
-  async function toggleBirds(){
+  async function playBirds(){
     if(!open)return;
-    if(audioWanted){pauseBirds();return;}
-    audioWanted=true;audioError.hidden=true;
-    if(!birds.hasAttribute('src')){
-      const ogg='https://upload.wikimedia.org/wikipedia/commons/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg';
-      const mp3='https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg/Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg.mp3';
-      const useOgg=!!birds.canPlayType('audio/ogg; codecs="vorbis"');
-      birds.src=useOgg?ogg:mp3;birds.volume=.34;
-    }
-    try{await birds.play(); if(open&&audioWanted)birdLabel(true);}
+    const run=++audioRun; audioWanted=true;audioError.hidden=true;
+    const track=tracks[chosenTrack];
+    const useOgg=track.ogg&&!!birds.canPlayType('audio/ogg; codecs="vorbis"');
+    const url=useOgg?track.ogg:track.mp3;
+    if(birds.getAttribute('src')!==url)birds.src=url;
+    birds.volume=track.volume;
+    try{await birds.play(); if(open&&audioWanted&&run===audioRun)birdLabel(true);}
     catch(_){
-      if(!audioWanted)return;
-      pauseBirds();audioError.textContent='Bird audio couldn’t load. Check your internet connection.';
+      if(!audioWanted||run!==audioRun)return;
+      pauseBirds();audioError.textContent='Bird audio couldn’t load. Try another recording or check your internet connection.';
       audioError.hidden=false;audioNotice=setTimeout(()=>audioError.hidden=true,5200);
     }
   }
+  function toggleBirds(){if(!open)return; if(audioWanted)pauseBirds();else playBirds();}
+  trackPicker.addEventListener('change',()=>{
+    chosenTrack=trackPicker.value;
+    wake();
+    if(audioWanted)playBirds();
+  });
   function wake(){
     if(!open)return;
     viewer.classList.add('awake');
@@ -217,7 +253,7 @@ body.still #butterfly,body.still #pool{display:none}
   }
   function stopResidents(){
     critterTimers.forEach(clearTimeout);critterTimers=[];
-    for(const r of [frog,lizard,snake])r.classList.remove('blink','puff','flick','glance');
+    for(const r of [frog,lizard,snake])r.classList.remove('blink','puff','flick','glance','eyes-open');
   }
   function animateResidents(){
     stopResidents();
@@ -232,10 +268,10 @@ body.still #butterfly,body.still #pool{display:none}
       later(tick,initial);
     }
     repeat(frog,'blink',7800,22000,325,random(3600,8100));
-    repeat(lizard,'blink',9000,25000,325,random(4400,9700));
+    repeat(lizard,'eyes-open',6500,14400,3200,random(2900,5600));
     repeat(frog,'puff',12000,31000,2750,random(5500,11000));
-    repeat(snake,'flick',11000,24500,710,random(3500,8800));
-    repeat(snake,'glance',9500,18000,1180,random(5000,9500));
+    repeat(snake,'flick',7200,15400,850,random(2300,5600));
+    repeat(snake,'glance',5700,12100,1180,random(3000,6600));
   }
   function residents(){
     // Frogs vary independently; the two reptiles never share the ledge.
@@ -243,6 +279,7 @@ body.still #butterfly,body.still #pool{display:none}
     if(roster===lastRoster)roster^=1;
     lastRoster=roster;
     frog.hidden=!(roster&1); lizard.hidden=!(roster&2); snake.hidden=!(roster&4);
+    if(!frog.hidden)applyFrog();
     animateResidents();
   }
   function stopMist(){
@@ -348,11 +385,11 @@ body.still #butterfly,body.still #pool{display:none}
   $('#pin-form').addEventListener('submit',e=>{
     e.preventDefault();
     if(pin.value!=='2526'){error.textContent='That PIN didn’t match. Try again.';pin.select();return;}
-    error.textContent='';pin.value='';gate.hidden=true;viewer.hidden=false;open=true;first=true;
+    error.textContent='';pin.value='';gate.hidden=true;viewer.hidden=false;open=true;first=true;viewer.classList.remove('keyboard-controls');viewer.focus({preventScroll:true});
     if(!habitat.hasAttribute('src')){
       habitat.src='./habitat.webp';
       for(const href of ['./butterfly.webp?v=2','./coral.webp']){const img=new Image();img.src=href;}
-      frog.style.setProperty('--skin',"url('./red-eye.webp')");
+      for(const f of frogs){const img=new Image();img.src=f.file;}
       lizard.style.setProperty('--skin',"url('./agama.webp')");
       snake.style.setProperty('--skin',"url('./blue-snake.webp')");
       mist.children[0].style.setProperty('--mist-art',"url('./mist-1.webp')");
@@ -381,13 +418,16 @@ body.still #butterfly,body.still #pool{display:none}
   document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();stopMist();queueMist();});
   document.addEventListener('keydown',e=>{
     if(!open)return;
-    wake();
+    if(e.key==='Tab'){viewer.classList.add('keyboard-controls');wake();return;}
+    if(e.key==='Escape'){viewer.classList.remove('keyboard-controls','awake');viewer.focus({preventScroll:true});return;}
     if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
     if(e.key.toLowerCase()==='f')full();
     if(e.key.toLowerCase()==='m')startMist();
     if(e.key.toLowerCase()==='b')toggleBirds();
   });
-  for(const evt of ['pointermove','pointerdown','focusin'])viewer.addEventListener(evt,wake);
+  viewer.addEventListener('pointermove',wake);
+  viewer.addEventListener('pointerdown',()=>{viewer.classList.remove('keyboard-controls');wake();});
+  viewer.addEventListener('focusin',()=>{if(viewer.classList.contains('keyboard-controls'))wake();});
 })();
 </script>
 </body>
