@@ -110,6 +110,19 @@
   vivariumLabel.textContent = 'Vandawoods Vivarium';
   vivariumTile.append(vivariumIcon, vivariumLabel);
   document.querySelector('#class-games .game-tiles').append(vivariumTile);
+  const heidiTile = document.createElement('a');
+  heidiTile.className = 'game-tile class';
+  heidiTile.href = '/wheres-heidi/';
+  heidiTile.dataset.search = 'wheres where is heidi n shriek forest fair twiggynook hidden object';
+  const heidiIcon = document.createElement('img');
+  heidiIcon.src = '/wheres-heidi/tile.webp';
+  heidiIcon.alt = '';
+  heidiIcon.width = heidiIcon.height = 400;
+  heidiIcon.loading = 'lazy';
+  const heidiLabel = document.createElement('span');
+  heidiLabel.textContent = 'Where’s Heidi n Shriek?';
+  heidiTile.append(heidiIcon, heidiLabel);
+  document.querySelector('#class-games .game-tiles').append(heidiTile);
   const cards = [...document.querySelectorAll('#class-games .game-tile')];
   search.addEventListener('input', () => {
     const term = search.value.trim().toLowerCase(); let count = 0;
