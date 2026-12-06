@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vandawoods Vivarium</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060c09;color:#efece0}body{font:16px system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c9ec96;outline-offset:4px}[hidden]{display:none!important}
+#gate{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 73% 0%,#241f32 0%,transparent 60%),radial-gradient(ellipse at 0% 100%,#183a2b 0%,transparent 65%),#080e0b}
+form{width:min(100%,420px);padding:clamp(24px,6vw,46px);border:1px solid #cdd8a943;border-radius:25px;background:#0f1813;box-shadow:0 26px 90px #0008}
+.kicker{font-size:.69rem;letter-spacing:.29em;text-transform:uppercase;color:#d2d9a4;margin:16px 0}.mark{width:66px;height:66px}.title{font:clamp(2.3rem,9vw,3.4rem)/.98 Georgia,serif;margin:0 0 15px;color:#fbf5e6}.intro{line-height:1.55;color:#c3cdbf;margin:0 0 26px}.pin-label{display:block;font-size:.78rem;margin:0 0 8px;color:#d2dccf}.fields{display:flex;gap:10px}input{width:100%;min-width:70px;letter-spacing:.35em;padding:13px;border:1px solid #697c67;border-radius:9px;background:#0a110d;color:white}form button{border:0;border-radius:9px;padding:0 17px;background:#d5e3aa;color:#1b2517;font-weight:700}#error{color:#ffd5cd;min-height:1.4em;margin:9px 0 14px}.back{font-size:.8rem;color:#ccd5c9}
+#viewer{height:100%;display:grid;place-items:center;overflow:hidden;background:#030704;position:relative}#viewer:fullscreen{width:100%;height:100%}
+#scene{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;width:min(100vw,177.7778vh);background:#0d251e}@supports(height:100dvh){#scene{width:min(100vw,177.7778dvh)}}
+#habitat,.vignette,.light,.haze,#glass,#spores{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#habitat{object-fit:cover}
+.fronds,#pool{position:absolute;inset:0;pointer-events:none}
+.fronds{mask-image:radial-gradient(ellipse 13% 19% at 37% 35%,#000 32%,transparent 100%)}
+.fronds::before{content:"";position:absolute;inset:0;background:url('./habitat.webp') center/100% 100%;transform-origin:39% 54%;animation:fern 8.5s ease-in-out infinite alternate}
+@keyframes fern{from{transform:rotate(-.25deg)}to{transform:rotate(.66deg) translateX(.10%)}}
+#pool span{position:absolute;left:43.5%;top:89.6%;width:10%;height:3.2%;border-radius:50%;border:1px solid #c7d9a973;box-shadow:0 1px 1px #2c3b2b59;mix-blend-mode:screen;opacity:0;animation:ripple 15s ease-out infinite}
+#pool span+span{animation-delay:1.35s}
+@keyframes ripple{0%,55%{opacity:0;transform:scale(.05)}60%{opacity:.62}83%,100%{opacity:0;transform:scale(1.16)}}
+.vignette{box-shadow:inset 0 0 7vmin 1vmin #01090680;background:linear-gradient(110deg,#06140d13 0%,transparent 38%,transparent 85%,#030b0860 100%)}
+.light{background:radial-gradient(ellipse at 25% 20%,#e2deb33b,transparent 56%);mix-blend-mode:screen;opacity:.25;animation:light 27s ease-in-out infinite alternate}
+@keyframes light{to{opacity:.72;transform:translate(3%,1.5%) rotate(-2deg)}}
+.haze{height:32%;width:126%;inset:auto auto 6% -18%;background:radial-gradient(ellipse at 31% 55%,#b1dcbe59,transparent 43%),radial-gradient(ellipse at 65% 54%,#b4d3c83d,transparent 51%);filter:blur(1.9vw);opacity:.30;mix-blend-mode:screen;animation:mist 31s ease-in-out infinite alternate}
+.haze.second{bottom:20%;opacity:.15;animation-duration:51s;animation-direction:alternate-reverse}
+@keyframes mist{to{transform:translate(15%,-12%) scaleY(.7);opacity:.13}}
+#spores i,#glass i{position:absolute;left:var(--x);top:var(--y);border-radius:100%;pointer-events:none}
+#spores i{width:var(--s);height:var(--s);background:#e7edbc;box-shadow:0 0 5px 1px #e5efb84f;opacity:0;animation:drift var(--t) linear var(--d) infinite}
+@keyframes drift{0%{opacity:0;transform:translate(-20px,30px)}28%,75%{opacity:var(--a)}100%{opacity:0;transform:translate(42px,-48px)}}
+#glass i{width:var(--s);height:calc(var(--s)*1.36);background:radial-gradient(ellipse at 37% 25%,#edf5edd1 0%,#bfcfc25a 14%,transparent 32%),radial-gradient(ellipse at 55% 65%,#58766427 40%,#9cb6a046 66%,#0005 90%);box-shadow:.5px 1px 1px #02050375;opacity:0;animation:droplet var(--t) ease-in var(--d) infinite}
+@keyframes droplet{0%{opacity:0;transform:translateY(-3px) scaleY(.8)}14%,48%{opacity:var(--a);transform:translateY(0)}70%{opacity:var(--a);transform:translateY(18px) scaleY(1.14)}100%{opacity:0;transform:translateY(43px) scaleY(.9)}}
+#frog{position:absolute;left:var(--frog-x,74%);top:var(--frog-y,77%);width:7.1%;transform:translate(-50%,-96%);opacity:0;pointer-events:none;filter:brightness(.85) saturate(.85) drop-shadow(1px 3px 2px #000b)}
+#frog img{display:block;width:100%;animation:frog-breathe 3.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes frog-breathe{to{transform:scale(1.012,1.04)}}
+#frog.visit{animation:visit 22s linear both}
+@keyframes visit{0%{opacity:0;transform:translate(108%,-70%) scale(.90)}5%{opacity:.94;transform:translate(75%,-133%) scale(.98)}11%{opacity:1;transform:translate(55%,-94%) scale(.99,.94)}14%{transform:translate(55%,-94%)}19%{transform:translate(6%,-146%) scale(1.025,.97)}24%,81%{opacity:1;transform:translate(-50%,-96%)}88%{opacity:.9;transform:translate(-103%,-139%) scale(.93)}94%,100%{opacity:0;transform:translate(-158%,-88%) scale(.91)}}
+#controls{position:absolute;z-index:2;right:max(11px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
+#viewer.awake #controls,#controls:focus-within{opacity:1;pointer-events:auto}
+#controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;background:#07140cc9;color:#f4f7e5;border:1px solid #adc5ad75;border-radius:10px;backdrop-filter:blur(8px);font-size:1.25rem}#controls svg{width:19px;height:19px}
+#viewer:not(.awake){cursor:none}
+body.still #scene *,body.still #scene *::before,body.still #scene{animation-play-state:paused!important}
+body.still #frog{display:none}
+@media(prefers-reduced-motion:reduce){body:not(.motion-override) #scene *,body:not(.motion-override) #scene *::before{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="gate">
+<form id="pin-form">
+<img class="mark" src="../portal/assets/game-icons/vivarium.svg" alt="">
+<p class="kicker">Vandawoods · Class Games</p>
+<h1 class="title">The Vivarium</h1>
+<p class="intro">A little piece of the forest after dusk.</p>
+<label class="pin-label" for="pin">Class PIN</label>
+<div class="fields"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" aria-describedby="error"><button>Open</button></div>
+<p id="error" role="status"></p>
+<a class="back" href="../#class-games">← Class Games</a>
+</form>
+</main>
+<main id="viewer" hidden aria-label="Vandawoods Vivarium moving display">
+<div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; a tiny frog sometimes visits the moss.">
+<img id="habitat" alt="" decoding="async">
+<div class="fronds"></div><div id="pool"><span></span><span></span></div><div class="light"></div><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div id="frog"><img alt=""></div><div id="glass"></div><div class="vignette"></div>
+</div>
+<nav id="controls" aria-label="Display controls">
+<button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg></button>
+<button id="pause" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false">Ⅱ</button>
+<button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
+</nav>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $=s=>document.querySelector(s), gate=$('#gate'), viewer=$('#viewer'), habitat=$('#habitat'), frog=$('#frog'), frogImage=$('#frog img'), pin=$('#pin'), error=$('#error'), pause=$('#pause');
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let idle, visitTimer, open=false, still=media.matches, first=true;
+  const random=(a,b)=>a+Math.random()*(b-a);
+  function particles(target, count, droplets) {
+    const f=document.createDocumentFragment();
+    for(let j=0;j<count;j++){
+      const el=document.createElement('i');
+      const x=droplets?(j%2?random(2,23):random(80,98)):random(7,93);
+      const y=droplets?random(2,73):random(25,91);
+      for(const [k,v] of Object.entries({x:x+'%',y:y+'%',s:random(1,droplets?6:3)+'px',t:random(15,40)+'s',d:-random(0,30)+'s',a:random(.13,droplets?.59:.50)})) el.style.setProperty('--'+k,v);
+      f.append(el);
+    }
+    target.append(f);
+  }
+  function wake(){
+    if(!open)return;
+    viewer.classList.add('awake');
+    clearTimeout(idle);
+    idle=setTimeout(()=>{viewer.classList.remove('awake');},3000);
+  }
+  function schedule(){
+    clearTimeout(visitTimer);
+    if(!open||still||document.hidden)return;
+    visitTimer=setTimeout(()=>{
+      if(!open||still||document.hidden)return;
+      frog.classList.add('visit'); first=false;
+      visitTimer=setTimeout(()=>{frog.classList.remove('visit');schedule();},22300);
+    },first?13000:random(43000,117000));
+  }
+  function motion(value){
+    still=value;
+    document.body.classList.toggle('still',still);
+    pause.textContent=still?'▶':'Ⅱ';
+    pause.setAttribute('aria-pressed',String(still));
+    pause.setAttribute('aria-label',still?'Resume motion':'Pause motion');
+    pause.title=still?'Resume motion':'Pause motion';
+    frog.classList.remove('visit');
+    schedule();
+  }
+  motion(still);
+  $('#pin-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(pin.value!=='2526'){error.textContent='That PIN didn’t match. Try again.';pin.select();return;}
+    error.textContent='';pin.value='';gate.hidden=true;viewer.hidden=false;open=true;first=true;
+    if(!habitat.hasAttribute('src')){
+      habitat.src='./habitat.webp';frogImage.src='./frog.webp';
+      particles($('#spores'),19,false);particles($('#glass'),12,true);
+    }
+    wake();schedule();
+  });
+  async function full(){
+    if(!open)return;
+    try {
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else if(viewer.requestFullscreen)await viewer.requestFullscreen();
+    } catch (_) { /* display remains usable in browser fullscreen */ }
+  }
+  if(!document.fullscreenEnabled)$('#fullscreen').hidden=true;
+  $('#fullscreen').addEventListener('click',full);
+  pause.addEventListener('click',()=>{document.body.classList.toggle('motion-override',still);motion(!still);});
+  $('#lock').addEventListener('click',async()=>{
+    if(document.fullscreenElement)try{await document.exitFullscreen();}catch(_){}
+    open=false;viewer.hidden=true;gate.hidden=false;
+    clearTimeout(visitTimer);clearTimeout(idle);frog.classList.remove('visit');pin.focus();
+  });
+  document.addEventListener('visibilitychange',()=>{frog.classList.remove('visit');schedule();});
+  document.addEventListener('keydown',e=>{
+    if(!open)return;
+    wake();
+    if(e.key.toLowerCase()==='f'&&!e.metaKey&&!e.ctrlKey)full();
+  });
+  for(const evt of ['pointermove','pointerdown','focusin'])viewer.addEventListener(evt,wake);
+})();
+</script>
+</body>
+</html>

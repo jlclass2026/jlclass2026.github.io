@@ -97,6 +97,19 @@
   vaultLabel.textContent = 'Locked Vault';
   vaultTile.append(vaultIcon, vaultLabel);
   document.querySelector('#class-games .game-tiles').append(vaultTile);
+  const vivariumTile = document.createElement('a');
+  vivariumTile.className = 'game-tile class';
+  vivariumTile.href = '/vivarium/';
+  vivariumTile.dataset.search = 'vandawoods vivarium forest orchids frog moving display';
+  const vivariumIcon = document.createElement('img');
+  vivariumIcon.src = '/portal/assets/game-icons/vivarium.svg';
+  vivariumIcon.alt = '';
+  vivariumIcon.width = vivariumIcon.height = 400;
+  vivariumIcon.loading = 'lazy';
+  const vivariumLabel = document.createElement('span');
+  vivariumLabel.textContent = 'Vandawoods Vivarium';
+  vivariumTile.append(vivariumIcon, vivariumLabel);
+  document.querySelector('#class-games .game-tiles').append(vivariumTile);
   const cards = [...document.querySelectorAll('#class-games .game-tile')];
   search.addEventListener('input', () => {
     const term = search.value.trim().toLowerCase(); let count = 0;
