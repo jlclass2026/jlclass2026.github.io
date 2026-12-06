@@ -84,17 +84,26 @@ body.still #mist-pass{display:none}
 @keyframes droplet{0%{opacity:0;transform:translateY(-3px) scaleY(.8)}14%,48%{opacity:var(--a);transform:translateY(0)}70%{opacity:var(--a);transform:translateY(18px) scaleY(1.14)}100%{opacity:0;transform:translateY(43px) scaleY(.9)}}
 /* Moonlight is a grade on the same plate, with moonlight kept in the canopy. */
 #habitat{transition:filter 1.05s ease}
-#moonlight,#fireflies{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+#moonlight,#firefly-glow,#fireflies,#owl-log,#canopy-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 #moonlight{background:radial-gradient(ellipse at 67% 9%,#9cbcf64a 0%,#5574a127 28%,transparent 62%),radial-gradient(ellipse at 45% 89%,#427bb33b,transparent 12%),linear-gradient(180deg,#19376628,#08163139);mix-blend-mode:screen;opacity:0;transition:opacity 1.05s ease}
-#fireflies{z-index:2;mix-blend-mode:screen}
+#moonlight{z-index:2}
+#firefly-glow{z-index:3;mix-blend-mode:screen}
+#fireflies{z-index:4}
+#owl-log{z-index:1;background:url('./habitat.webp') center/100% 100%;clip-path:polygon(51.3% 20.4%,52.9% 20.95%,54% 21.6%,55.0% 22.25%,56% 23%,56.9% 23.7%,57.7% 24.65%,58.7% 25.2%,60.2% 27.45%,60.2% 32%,51.3% 32%);filter:brightness(.36) saturate(.61) hue-rotate(15deg) contrast(1.04)}
+#canopy-veil{z-index:2;opacity:.27;background:radial-gradient(ellipse at 58% 20%,#7898bb69 0%,#799cb342 15%,transparent 36%);mix-blend-mode:screen;animation:veil-drift 24s ease-in-out infinite alternate}
+@keyframes veil-drift{from{transform:translateX(-3.5%);opacity:.21}to{transform:translateX(6%);opacity:.55}}
+#mist-pass{z-index:5}
+#mist-pass i.canopy{left:-31%;width:146%;top:-1%;height:57%;bottom:auto;opacity:.66}
+#mist-pass.running i.canopy{animation:mist-canopy 60s linear both}
+@keyframes mist-canopy{from{transform:translateX(-31%) scaleY(.94)}to{transform:translateX(32%) scaleY(1.10)}}
 #scene.night #habitat{filter:brightness(.36) saturate(.61) hue-rotate(15deg) contrast(1.04)}
 #scene.night .fronds{filter:brightness(.36) saturate(.61) hue-rotate(15deg) contrast(1.04)}
-#scene.night #moonlight,#scene.night #fireflies{visibility:visible}
+#scene.night #moonlight,#scene.night #firefly-glow,#scene.night #fireflies,#scene.night #owl-log,#scene.night #canopy-veil{visibility:visible}
 #scene.night #moonlight{opacity:1}
 #scene.night #glass{opacity:.18}
 #scene.night #spores,#scene.night .light,#scene.night .haze,#scene.night #pool,#scene.night .resident,#scene.night #frog-perch,#scene.night #butterfly{visibility:hidden}
 #scene.night #mist-pass{opacity:.39}
-#owl{position:absolute;left:53.8%;top:2.7%;width:6.37%;aspect-ratio:435/795;z-index:1;visibility:hidden;pointer-events:none;isolation:isolate;filter:brightness(.69) saturate(.63) drop-shadow(1px 2px 1px #030c15af)}
+#owl{position:absolute;left:53.65%;top:9%;width:5.25%;aspect-ratio:435/795;z-index:1;visibility:hidden;pointer-events:none;isolation:isolate;filter:brightness(.46) saturate(.52) hue-rotate(10deg) drop-shadow(1px 1px .65px #030a10ba)}
 #scene.night #owl{visibility:visible}
 #owl::before{content:"";position:absolute;bottom:-1%;left:25%;width:56%;height:8%;background:radial-gradient(ellipse,#03090ec4,transparent 73%);z-index:-1}
 #owl .owl-part{position:absolute;inset:0;background:var(--owl-body) center/100% 100% no-repeat}
@@ -109,7 +118,7 @@ body.still #mist-pass{display:none}
 #owl .owl-lid.two{left:58.8%;top:14.5%;width:11.4%;height:5.3%}
 #owl.blink[data-view="0"] .owl-lid{animation:owl-blink .39s ease-in-out}
 @keyframes owl-blink{0%,100%{opacity:0;transform:scaleY(.04)}42%,63%{opacity:1;transform:scaleY(1)}}
-body.still #fireflies{visibility:hidden!important}
+body.still #fireflies,body.still #firefly-glow{visibility:hidden!important}
 #controls{position:absolute;z-index:2;right:max(11px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
 #viewer.awake #controls,#viewer.keyboard-controls #controls:focus-within{opacity:1;pointer-events:auto}
 #controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;background:#07140cc9;color:#f4f7e5;border:1px solid #adc5ad75;border-radius:10px;backdrop-filter:blur(8px);font-size:1.25rem}#controls svg{width:19px;height:19px}
@@ -138,7 +147,7 @@ body.still #butterfly,body.still #pool{display:none}
 <main id="viewer" tabindex="-1" hidden aria-label="Vandawoods Vivarium moving display">
 <div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog, colourful lizard or blue snake may be resting nearby.">
 <img id="habitat" alt="" decoding="async">
-<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div id="moonlight" aria-hidden="true"></div><div id="owl" data-view="0" data-side="left" aria-hidden="true"><span class="owl-part owl-body"></span><span class="owl-part front"></span><img class="angle a1" alt=""><img class="angle a2" alt=""><img class="angle a3" alt=""><span class="owl-lid one"></span><span class="owl-lid two"></span></div><canvas id="fireflies" width="960" height="540" aria-hidden="true"></canvas><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
+<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div id="moonlight" aria-hidden="true"></div><div id="owl" data-view="0" data-side="left" aria-hidden="true"><span class="owl-part owl-body"></span><span class="owl-part front"></span><img class="angle a1" alt=""><img class="angle a2" alt=""><img class="angle a3" alt=""><span class="owl-lid one"></span><span class="owl-lid two"></span></div><div id="owl-log" aria-hidden="true"></div><div id="canopy-veil" aria-hidden="true"></div><canvas id="firefly-glow" width="960" height="540" aria-hidden="true"></canvas><canvas id="fireflies" width="1920" height="1080" aria-hidden="true"></canvas><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i><i class="canopy"></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
 </div>
 <audio id="birds" preload="none" loop></audio><audio id="wolves" preload="none"></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
 <nav id="controls" aria-label="Display controls">
@@ -155,7 +164,10 @@ body.still #butterfly,body.still #pool{display:none}
   let idle, visitTimer, dropTimer, raf, open=false, still=media.matches, first=true;
   const birds=$('#birds'), birdButton=$('#bird-button'), trackPicker=$('#bird-track'), audioError=$('#audio-error');
   const wolves=$('#wolves'), owl=$('#owl'), nightCanvas=$('#fireflies'), scene=$('#scene'), modeButton=$('#scene-mode');
-  const moon=nightCanvas.getContext('2d');
+  const moon=nightCanvas.getContext('2d'), beam=$('#firefly-glow').getContext('2d');
+  const lightPatch=document.createElement('canvas'); lightPatch.width=lightPatch.height=96;
+  const patchCtx=lightPatch.getContext('2d'), patchPixels=patchCtx.createImageData(96,96);
+  let forestPixels=null,lastNightFrame=0;
   let night=false,nightRaf,owlTick,owlBlink,owlBlinkEnd,wolfTick,nightAssets=false,wolfPrimed=false,groundTime=0;
   const nightMotionLabel='Moonlit Vandawoods with a tawny owl in the branches and fireflies among the leaves.';
   const dayMotionLabel=scene.getAttribute('aria-label');
@@ -265,41 +277,78 @@ body.still #butterfly,body.still #pool{display:none}
       queueWolf();
     },first?random(38000,83000):random(175000,355000));
   }
-  const lights=Array.from({length:15},(_,i)=>({x:random(84,884),y:random(220,478),sx:random(18,69),sy:random(13,53),o:random(0,7),p:random(0,7),speed:random(.15,.63),cycle:random(2.3,7.1),glow:random(.53,1.0),r:random(9,26)}));
+  const swarms=[[255,340],[354,243],[396,347],[480,429],[584,328],[636,411],[746,264],[776,424],[857,343],[142,256],[209,431],[679,208]];
+  const lights=swarms.map(([x,y],i)=>({x,y,sx:random(17,58),sy:random(9,37),o:i<4?i*.74:random(0,10),p:random(0,7),speed:random(.34,.68),cycle:i<4?3.15:random(3.9,8.4),glow:random(.75,1.0),size:i<4?random(1.16,1.43):random(.72,1.22),isNear:i<4, double:i%4===0}));
+  function sampleForest(){
+    if(forestPixels||!habitat.complete||!habitat.naturalWidth)return;
+    try{src.drawImage(habitat,0,0,960,540);forestPixels=src.getImageData(0,0,960,540).data;}catch(_){}
+  }
+  function shine(x,y,r,power){
+    const lx=Math.round(x)-48,ly=Math.round(y)-48,out=patchPixels.data;
+    out.fill(0);
+    for(let py=0;py<96;py++){
+      const sy=ly+py,dy=py-50;
+      for(let px=Math.max(0,48-r|0),max=Math.min(96,49+r|0);px<max;px++){
+        const j=(py*96+px)*4,sx=lx+px,dx=px-48,d=(dx*dx+dy*dy)/(r*r);
+        if(d>=1||sx<0||sx>=960||sy<0||sy>=540){out[j+3]=0;continue;}
+        const k=(sy*960+sx)*4,red=forestPixels?forestPixels[k]:78,green=forestPixels?forestPixels[k+1]:94,blue=forestPixels?forestPixels[k+2]:57;
+        const material=.14+.86*(red*.21+green*.69+blue*.10)/255;
+        const falloff=(1-d)*(1-d)*(.42+.58*(1-Math.sqrt(d)));
+        out[j]=138+red*.39;out[j+1]=172+green*.28;out[j+2]=43+blue*.52;
+        out[j+3]=Math.min(170,Math.round(263*falloff*power*material));
+      }
+    }
+    patchCtx.putImageData(patchPixels,0,0);beam.drawImage(lightPatch,lx,ly);
+  }
+  function wingedFly(x,y,yaw,scale,power,beat){
+    moon.save();moon.translate(x,y);moon.rotate(yaw);moon.scale(scale,scale);
+    // Dark oblong body, separate thorax/wing cases, and a luminous tail segment.
+    const tip=3.8, spread=1.0+3.15*beat;
+    const local=moon.createRadialGradient(0,tip,0,0,tip,4.1);
+    local.addColorStop(0,'rgba(238,255,157,'+(.44*power)+')');local.addColorStop(1,'rgba(207,255,111,0)');
+    moon.fillStyle=local;moon.fillRect(-5,tip-5,10,10);
+    for(const dir of [-1,1]){
+      moon.save();moon.scale(dir,1);
+      moon.fillStyle='rgba(210,232,204,'+(.25+.39*power)+')';
+      moon.strokeStyle='rgba(213,243,211,'+(.24+.51*power)+')';moon.lineWidth=.43;
+      moon.beginPath();moon.moveTo(.66,-1.8);moon.bezierCurveTo(spread+1.38,-4.55,spread+2.3,-.2,spread,2.2);moon.quadraticCurveTo(spread*.56,2.25,.67,1);moon.closePath();moon.fill();moon.stroke();
+      moon.strokeStyle='rgba(60,79,60,'+(.51+.24*power)+')';moon.beginPath();moon.moveTo(1,-1.55);moon.lineTo(spread,1.1);moon.stroke();moon.restore();
+    }
+    moon.fillStyle='#151812';moon.strokeStyle='rgba(173,167,108,'+(.4+.28*power)+')';moon.lineWidth=.32;
+    moon.beginPath();moon.ellipse(0,.76,1.48,3.55,0,0,Math.PI*2);moon.fill();moon.stroke();
+    moon.fillStyle='#674331';moon.beginPath();moon.ellipse(0,-1.65,1.16,1.15,0,0,Math.PI*2);moon.fill();
+    moon.fillStyle='#171b14';moon.beginPath();moon.ellipse(0,-3.07,.85,.78,0,0,Math.PI*2);moon.fill();
+    moon.strokeStyle='rgba(197,201,154,'+(.4+.3*power)+')';moon.lineWidth=.27;moon.beginPath();moon.moveTo(-.38,-3.5);moon.quadraticCurveTo(-.92,-4.75,-1.4,-4.99);moon.moveTo(.38,-3.5);moon.quadraticCurveTo(.92,-4.75,1.4,-4.99);moon.stroke();
+    moon.fillStyle='rgba(237,255,142,'+(.11+.87*power)+')';moon.beginPath();moon.ellipse(0,3.75,.91,1.30,0,0,Math.PI*2);moon.fill();
+    moon.restore();
+  }
   function drawNight(now){
     if(!open||!night||still||document.hidden)return;
-    const t=(now-groundTime)/1000;
-    moon.clearRect(0,0,960,540);
+    if(now-lastNightFrame<25){nightRaf=requestAnimationFrame(drawNight);return;}
+    lastNightFrame=now;const t=(now-groundTime)/1000;sampleForest();
+    moon.setTransform(2,0,0,2,0,0);moon.clearRect(0,0,960,540);beam.clearRect(0,0,960,540);
     lights.forEach((f,i)=>{
-      const x=f.x+Math.sin(t*f.speed+f.o)*f.sx+Math.sin(t*.93+f.p)*8+Math.sin(t*2.1+i)*1.4;
-      const y=f.y+Math.cos(t*f.speed*.69+f.p)*f.sy+Math.sin(t*1.5+i)*4;
+      const x=f.x+Math.sin(t*f.speed+f.p)*f.sx+Math.sin(t*1.61+f.p)*5+Math.sin(t*3.1+i)*1.25;
+      const y=f.y+Math.cos(t*f.speed*.79+f.p)*f.sy+Math.sin(t*1.64+i)*4;
+      const dx=Math.cos(t*f.speed+f.p)*f.speed*f.sx+8.05*Math.cos(t*1.61+f.p);
+      const dy=-Math.sin(t*f.speed*.79+f.p)*f.speed*.79*f.sy+6.56*Math.cos(t*1.64+i);
       const phase=(t+f.o)%f.cycle;
-      const power=phase<1.17?Math.pow(Math.sin(Math.PI*phase/1.17),1.65)*f.glow:0;
-      if(power<.016)return;
-      // Faint reflected light falls on nearby leaves rather than creating a uniform halo.
-      let g=moon.createRadialGradient(x+1.3,y+2,0,x+1.3,y+2,f.r);
-      g.addColorStop(0,'rgba(177,223,80,'+(.29*power)+')');
-      g.addColorStop(.26,'rgba(168,214,75,'+(.15*power)+')');
-      g.addColorStop(.6,'rgba(128,187,63,'+(.04*power)+')');
-      g.addColorStop(1,'rgba(120,189,60,0)');
-      moon.fillStyle=g;moon.fillRect(x-f.r+1.3,y-f.r+2,f.r*2,f.r*2);
-      let core=moon.createRadialGradient(x,y,0,x,y,4.5);
-      core.addColorStop(0,'rgba(255,250,200,'+power+')');core.addColorStop(.23,'rgba(239,251,158,'+(.86*power)+')');core.addColorStop(1,'rgba(207,240,98,0)');
-      moon.fillStyle=core;moon.fillRect(x-5,y-5,10,10);
-      if(y>437&&x>315&&x<568){
-        moon.fillStyle='rgba(153,198,94,'+(.24*power)+')';moon.fillRect(x-.5,y+4,1,2);
-      }
+      const span=f.isNear?1.72:1.29;
+      let power=phase<span?Math.pow(Math.sin(Math.PI*phase/span),1.25)*f.glow:.0;
+      if(f.double&&phase>2.22&&phase<2.72)power+=Math.sin(Math.PI*(phase-2.22)/.5)*.54;
+      if(power>.042)shine(x,y,(f.isNear?37:29)*Math.sqrt(f.size),power);
+      if(power>.016||f.isNear)wingedFly(x,y,Math.atan2(dx,-dy),f.size,power,Math.abs(Math.sin(t*45+i)));
     });
     nightRaf=requestAnimationFrame(drawNight);
   }
   function stopNightVisuals(){
     cancelAnimationFrame(nightRaf); clearTimeout(owlTick);clearTimeout(owlBlink);clearTimeout(owlBlinkEnd);
-    moon.clearRect(0,0,960,540);owl.dataset.view='0';owl.classList.remove('blink');
+    moon.setTransform(2,0,0,2,0,0);moon.clearRect(0,0,960,540);beam.clearRect(0,0,960,540);owl.dataset.view='0';owl.classList.remove('blink');
   }
   function startNightVisuals(){
     stopNightVisuals();
     if(!open||!night||still||document.hidden)return;
-    groundTime=performance.now();nightRaf=requestAnimationFrame(drawNight);
+    groundTime=performance.now();lastNightFrame=0;nightRaf=requestAnimationFrame(drawNight);
     const blink=()=>{
       if(owl.dataset.view==='0'){owl.classList.add('blink');owlBlinkEnd=setTimeout(()=>owl.classList.remove('blink'),410);}
       owlBlink=setTimeout(blink,random(3700,9300));
@@ -517,6 +566,7 @@ body.still #butterfly,body.still #pool{display:none}
       snake.style.setProperty('--skin',"url('./blue-snake.webp')");
       mist.children[0].style.setProperty('--mist-art',"url('./mist-1.webp')");
       mist.children[1].style.setProperty('--mist-art',"url('./mist-2.webp')");
+      mist.children[2].style.setProperty('--mist-art',"url('./mist-1.webp')");
       particles($('#spores'),19,false);particles($('#glass'),12,true);
     }
     wake();schedule();scheduleDrop(2300);residents();queueMist();
