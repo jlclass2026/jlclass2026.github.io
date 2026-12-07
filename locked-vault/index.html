@@ -1,44 +1,91 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Locked Vault</title><style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#fcf7e7;background:#0a1215 radial-gradient(ellipse at 50% 12%,#285047,#111927 43%,#080d13 85%) fixed;font:17px system-ui,sans-serif}a{color:#b8ffd7}a:hover{text-decoration:none}main{max-width:1180px;margin:auto;padding:20px 18px 44px}.bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.tag{letter-spacing:.24em;color:#f7cf74;font-size:.75rem;font-weight:800}h1,h2,p{margin:0}h1{font:800 clamp(2rem,6vw,5rem)/.98 Georgia,serif;letter-spacing:-.05em;text-shadow:0 4px 20px #000}h2{font:700 clamp(1.4rem,3.5vw,2.5rem) Georgia,serif}header p{margin:.7rem 0 1.25rem;color:#daead7}.gate{text-align:center;padding:min(12vh,105px) 12px}.gateform,.check{display:grid;justify-items:center;gap:12px}.gate h1{margin:.3em}.gateform label,.check label{font-weight:800}.plate{border:1px solid #bca069;border-radius:24px;box-shadow:0 25px 60px #0009,inset 0 0 0 5px #0c1519;background:linear-gradient(130deg,#1f3d3e,#131d2c);padding:clamp(12px,3vw,27px)}input{background:#080e16;color:#fff;border:1px solid #729385;border-radius:9px;padding:.55rem;font:700 1.1rem system-ui;min-width:0}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffdd7c;outline-offset:3px}button{border:0;border-radius:9px;padding:10px 14px;font:800 1rem system-ui;background:#f1cc73;color:#241806;cursor:pointer}button.subtle{background:#283c43;color:#e5ffec;border:1px solid #629082}.error{min-height:1.45em;color:#ffbda8;text-align:center}.vgrid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:15px;align-items:start}.door{aspect-ratio:1.52;border-radius:42% 42% 11% 11% / 52% 52% 12% 12%;border:7px double #a58245;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at bottom,#fbc588,#6c3677 42%,#172442 72%);box-shadow:inset 0 0 24px #130915,0 9px 30px #0008}.door:before,.door:after{content:"";position:absolute;inset:0 50% 0 0;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 23%,#ffffff13 23.4%,#050811 24%,transparent 25%),linear-gradient(130deg,#3a6163,#151c28 55%,#93764a);border-right:3px ridge #ccaa64;transition:transform 1.2s cubic-bezier(.65,0,.3,1)}.door:after{inset:0 0 0 50%;border-left:3px ridge #ccaa64;border-right:0;background:repeating-linear-gradient(0deg,transparent 0 23%,#ffffff13 23.4%,#050811 24%,transparent 25%),linear-gradient(225deg,#37575a,#151c28 55%,#93764a)}.seal{position:absolute;z-index:3;left:50%;top:53%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;aspect-ratio:1;border:7px double #e6c36e;border-radius:50%;background:radial-gradient(#5e5b39,#1c2636);color:#fff3bb;font:700 clamp(1.4rem,6vw,4rem) Georgia;box-shadow:0 0 20px #161314;transition:opacity .25s}.open .door:before{transform:translateX(-108%)}.open .door:after{transform:translateX(108%)}.open .seal{opacity:0}.door .shine{position:absolute;inset:14%;display:grid;place-items:center;font-size:clamp(2rem,9vw,7rem);color:#fff7b8;text-shadow:0 0 24px #fff}.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:#8ff0bd;color:#0d2720}.cols,.r{display:grid;grid-template-columns:.9fr 1fr 1fr;gap:7px;align-items:center}.r{margin:5px 0}.r input{width:100%;text-align:center}.cols{color:#e1edc7;font-size:.78rem;font-weight:800}.eq{font-weight:850;white-space:nowrap}.clue{margin:.4rem 0 .75rem;font-size:.94rem;color:#d0e6d9}.check{margin-top:14px}.check input{width:min(100%,390px);text-align:center}.scene{margin:23px 0 0;text-align:center;position:relative;overflow:hidden;background:radial-gradient(at 50% 10%,#65447d,#21384a 47%,#102f27);border-color:#a9a56f}.scene p{max-width:62ch;margin:10px auto;color:#edf3dc}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}.card{border:1px solid #bd95cd75;border-radius:17px;padding:6px 3px 12px;background:#19224080;font-weight:800}.card svg{width:100%;max-width:180px;display:block;margin:auto}.scene:not([hidden]){animation:appear .7s both}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@media(max-width:690px){.vgrid{grid-template-columns:1fr}.door{max-width:440px;margin:auto}.cards{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.method{padding:12px 18px;margin:0 0 12px;line-height:1.5}.puzzle{align-items:stretch;margin-bottom:12px}.puzzle .plate{padding:12px 18px}.puzzle h2{font-size:clamp(1.35rem,3vw,2rem)}#questions{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;padding-left:.5em;margin:12px 0;list-style-position:inside}#questions li{padding:5px 4px;border-bottom:1px solid #8abea340;font-size:clamp(1rem,2.5vw,1.45rem);font-weight:750;white-space:nowrap}#questions li::marker{font-size:.72em;color:#eecb77}table{width:100%;margin-top:8px;border-collapse:collapse;text-align:center;color:#f4f5e0}th,td{padding:2px 5px;border-bottom:1px solid #8abea340}th{font-size:.83em;color:#dbedc5}td:last-child{font-weight:900;color:#ffdf8b}.pattern{color:#ffe29b;letter-spacing:.14em;font-size:1.25rem;margin-top:8px;white-space:pre-wrap}.finale{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);align-items:center;gap:12px;padding:13px 18px}.finale .door{width:100%;max-width:190px}.finale .check{margin:0;gap:6px}.finale input{width:min(100%,280px)}.finale .error{min-height:1em}.finale .seal,.finale .shine{font-size:2rem}@media(max-width:460px){.finale{display:flex;flex-direction:column}.finale .check{width:100%}}.finale{margin-top:10px;grid-template-columns:minmax(62px,95px) minmax(0,1fr);padding:7px 9px;gap:7px}.finale .door{border-width:3px}.finale .check label{font-size:.92em}.finale .check{gap:4px}.finale button{padding:6px 10px}.finale .error:empty{display:none}.finale .check input{padding:.36rem}.puzzle{align-items:start}@media(max-width:460px){.finale .door{display:none}}.puzzle{grid-template-areas:"sums decoder" "entry decoder";grid-template-rows:auto 1fr;gap:9px}.sums{grid-area:sums}.decoder{grid-area:decoder}.finale{grid-area:entry;margin-top:0}@media(max-width:690px){.puzzle{grid-template-areas:"sums" "decoder" "entry";grid-template-rows:auto}}</style><main><div class="bar"><a href="/#class-games">← Class Games</a><button class="subtle" id="reset" hidden>Relock</button></div><section class="gate plate" id="gate"><div class="tag">RESTRICTED ACCESS</div><h1>Locked vault</h1><form class="gateform" id="gateform"><label for="pin">Teacher PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button>Enter</button><p id="pinerr" class="error" aria-live="polite"></p></form></section>
-<section id="vault" hidden><header><div class="tag">VANDAWOODS • CHICKEN BANK</div><h1>The Chicken Bank Heist</h1><p>Crack the sums, decode the phrase, open the vault. No worksheet needed.</p></header>
-<div class="plate method"><strong>How to crack a clue:</strong> Start with the first number. Split the second to make ten, then find the total.<br><strong>Example:</strong> 6 + 7 → split 7 into 4 and 3 → 10 + 3 = 13. The sample key is <strong>4 moved, 13 total</strong>.</div>
-<div class="vgrid puzzle"><section class="plate sums"><div class="tag">STEP 1</div><h2>Crack the sums</h2><ol id="questions"></ol><p>Read the letters in question order.</p><p tabindex="-1" id="pattern" class="pattern" aria-label="Word lengths"></p></section><section class="plate decoder"><div class="tag">STEP 2</div><h2>Letter key</h2><table><thead><tr><th scope="col">Moved to make 10</th><th scope="col">Total</th><th scope="col">Letter</th></tr></thead><tbody id="key"></tbody></table></section><div class="plate finale"><div class="door" aria-hidden="true"><div class="shine">✦</div><div class="seal">✦</div></div><form id="check" class="check"><label for="phrase">Step 3: Enter the decoded phrase</label><input id="phrase" type="text" autocomplete="off" spellcheck="false" required><button>Open vault</button><p id="result" class="error" role="status"></p><button class="subtle" id="newcode" type="button">New code</button></form></div></div>
-<section class="scene plate" id="world" hidden tabindex="-1"><div class="tag">NEW WORLD DISCOVERED</div><h2>Vault Hatchery</h2><p>The Twiggynooks have been hiding squishies hatched from the bosses’ stolen treasures. Pick one favourite to claim with your teacher.</p><div class="cards"><div class="card"><svg viewBox="0 0 180 170" role="img" aria-label="Golden Vault Hen"><defs><radialGradient id="g0" cx=".32" cy=".24" r=".77"><stop stop-color="white"/><stop offset=".22" stop-color="#fff6ac"/><stop offset=".57" stop-color="#ffb329"/><stop offset="1" stop-color="#a14319"/></radialGradient></defs><ellipse cx="91" cy="146" rx="61" ry="9" fill="#080b25" opacity=".55"/><path d="M70 53Q49 32 64 30Q67 13 82 28Q98 10 101 31Q117 21 118 51" fill="#fa6651"/><path d="M29 107C29 75 61 37 89 37S151 75 151 107Q149 145 90 146T29 107Z" fill="url(#g0)" stroke="#ffffff65" stroke-width="2"/><ellipse cx="68" cy="92" rx="6" ry="9" fill="#141437"/><ellipse cx="110" cy="92" rx="6" ry="9" fill="#141437"/><circle cx="66" cy="89" r="2" fill="#fff"/><circle cx="108" cy="89" r="2" fill="#fff"/><path d="M81 106Q90 97 99 106L90 115Z" fill="#ffda6e" stroke="#fff0ac" stroke-width="1.5"/><path d="M45 105Q37 113 51 120m84-15q9 8-6 15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><path d="M52 75Q58 58 75 54" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="5" stroke-linecap="round"/><path d="M26 59v13m-6-7h12M143 52v14m-7-7h14M158 87v9m-4-5h8" stroke="#ffedb1" stroke-opacity=".78" stroke-width="2"/></svg>Golden Vault Hen</div><div class="card"><svg viewBox="0 0 180 170" role="img" aria-label="Picklepocket"><defs><radialGradient id="g1" cx=".32" cy=".24" r=".77"><stop stop-color="white"/><stop offset=".22" stop-color="#ddffba"/><stop offset=".57" stop-color="#79d957"/><stop offset="1" stop-color="#14685c"/></radialGradient></defs><ellipse cx="91" cy="146" rx="61" ry="9" fill="#080b25" opacity=".55"/><path d="M71 51Q20 37 46 18Q68 13 85 35Q115 6 134 24Q147 43 102 53" fill="#6dd386"/><path d="M29 107C29 75 61 37 89 37S151 75 151 107Q149 145 90 146T29 107Z" fill="url(#g1)" stroke="#ffffff65" stroke-width="2"/><ellipse cx="68" cy="92" rx="6" ry="9" fill="#141437"/><ellipse cx="110" cy="92" rx="6" ry="9" fill="#141437"/><circle cx="66" cy="89" r="2" fill="#fff"/><circle cx="108" cy="89" r="2" fill="#fff"/><path d="M81 106Q90 97 99 106L90 115Z" fill="#ffda6e" stroke="#fff0ac" stroke-width="1.5"/><path d="M45 105Q37 113 51 120m84-15q9 8-6 15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><path d="M52 75Q58 58 75 54" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="5" stroke-linecap="round"/><path d="M26 59v13m-6-7h12M143 52v14m-7-7h14M158 87v9m-4-5h8" stroke="#ffedb1" stroke-opacity=".78" stroke-width="2"/></svg>Picklepocket</div><div class="card"><svg viewBox="0 0 180 170" role="img" aria-label="Eggclipse"><defs><radialGradient id="g2" cx=".32" cy=".24" r=".77"><stop stop-color="white"/><stop offset=".22" stop-color="#e4cbff"/><stop offset=".57" stop-color="#995aef"/><stop offset="1" stop-color="#20174a"/></radialGradient></defs><ellipse cx="91" cy="146" rx="61" ry="9" fill="#080b25" opacity=".55"/><circle cx="89" cy="49" r="39" fill="none" stroke="#f4c3ff" stroke-width="4"/><path d="M29 107C29 75 61 37 89 37S151 75 151 107Q149 145 90 146T29 107Z" fill="url(#g2)" stroke="#ffffff65" stroke-width="2"/><ellipse cx="68" cy="92" rx="6" ry="9" fill="#141437"/><ellipse cx="110" cy="92" rx="6" ry="9" fill="#141437"/><circle cx="66" cy="89" r="2" fill="#fff"/><circle cx="108" cy="89" r="2" fill="#fff"/><path d="M81 106Q90 97 99 106L90 115Z" fill="#ffda6e" stroke="#fff0ac" stroke-width="1.5"/><path d="M45 105Q37 113 51 120m84-15q9 8-6 15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><path d="M52 75Q58 58 75 54" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="5" stroke-linecap="round"/><path d="M26 59v13m-6-7h12M143 52v14m-7-7h14M158 87v9m-4-5h8" stroke="#ffedb1" stroke-opacity=".78" stroke-width="2"/></svg>Eggclipse</div><div class="card"><svg viewBox="0 0 180 170" role="img" aria-label="Forkfeather"><defs><radialGradient id="g3" cx=".32" cy=".24" r=".77"><stop stop-color="white"/><stop offset=".22" stop-color="#baffee"/><stop offset=".57" stop-color="#2cc9b7"/><stop offset="1" stop-color="#17476f"/></radialGradient></defs><ellipse cx="91" cy="146" rx="61" ry="9" fill="#080b25" opacity=".55"/><path d="M125 97L150 24m-12 24 13-37m2 39 13-35" stroke="#f8cc78" stroke-width="7" stroke-linecap="round"/><path d="M29 107C29 75 61 37 89 37S151 75 151 107Q149 145 90 146T29 107Z" fill="url(#g3)" stroke="#ffffff65" stroke-width="2"/><ellipse cx="68" cy="92" rx="6" ry="9" fill="#141437"/><ellipse cx="110" cy="92" rx="6" ry="9" fill="#141437"/><circle cx="66" cy="89" r="2" fill="#fff"/><circle cx="108" cy="89" r="2" fill="#fff"/><path d="M81 106Q90 97 99 106L90 115Z" fill="#ffda6e" stroke="#fff0ac" stroke-width="1.5"/><path d="M45 105Q37 113 51 120m84-15q9 8-6 15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><path d="M52 75Q58 58 75 54" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="5" stroke-linecap="round"/><path d="M26 59v13m-6-7h12M143 52v14m-7-7h14M158 87v9m-4-5h8" stroke="#ffedb1" stroke-opacity=".78" stroke-width="2"/></svg>Forkfeather</div></div></section></section></main><script>
-const phrases=['HENS RULE','EGG ALERT','NICE YOLK','THE HEN WINS','EGGS ON LEGS','YOLK ATTACK','NO MORE EGGS','FORK THE EGG','CLUCK LOUD','PECK POWER'];
-const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-function shuffle(v){const a=[...v];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const normal=s=>s.toUpperCase().replace(/[^A-Z]/g,'');
-const pool=[];
-for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)if(a+b>10&&a+b<18&&(a!==6||b!==7))pool.push({a,b,m:10-a,n:a+b});
-const pair=q=>q.m+':'+q.n;
-function round(phrase){
- const letters=normal(phrase);const rows=[];const available=shuffle(pool);const byTotal={};
- for(const letter of letters){
-  const i=available.findIndex(q=>(byTotal[q.n]||0)<pool.filter(k=>k.n===q.n).length-1);
-  const q=available.splice(i,1)[0];byTotal[q.n]=(byTotal[q.n]||0)+1;rows.push({...q,letter});
- }
- const keys=[...rows],used=new Set(keys.map(pair));
- for(const row of rows){
-  if(keys.some(k=>k.n===row.n&&k.letter!==row.letter))continue;
-  const q=available.find(k=>k.n===row.n&&!used.has(pair(k)));
-  if(q){keys.push({...q,letter:shuffle(Array.from(abc).filter(c=>c!==row.letter))[0]});used.add(pair(q))}
- }
- return {rows,keys:keys.sort((a,b)=>a.n-b.n||a.m-b.m),phrase};
-}
-const $=id=>document.getElementById(id),gate=$('gate'),vault=$('vault'),world=$('world'),result=$('result');
-let current,timer,deck=[],previous;
-function build(){
- clearTimeout(timer);world.hidden=true;vault.classList.remove('open');$('phrase').value='';result.textContent='';
- if(!deck.length){deck=shuffle(phrases);if(deck.at(-1)===previous)[deck[0],deck[deck.length-1]]=[deck.at(-1),deck[0]]}
- previous=deck.pop();current=round(previous);
- $('questions').innerHTML=current.rows.map(q=>'<li>'+q.a+' + '+q.b+'</li>').join('');
- $('key').innerHTML=current.keys.map(k=>'<tr><td>'+k.m+'</td><td>'+k.n+'</td><td>'+k.letter+'</td></tr>').join('');
- $('pattern').textContent=current.phrase.split(' ').map(w=>'_'.repeat(w.length)).join('   ');
- $('pattern').setAttribute('aria-label','Word lengths: '+current.phrase.split(' ').map(w=>w.length).join(', '));
-}
-$('gateform').addEventListener('submit',e=>{e.preventDefault();if($('pin').value!=='2526'){$('pinerr').textContent='That PIN did not open the vault.';$('pin').select();return} $('pinerr').textContent='';$('pin').value='';gate.hidden=true;vault.hidden=false;$('reset').hidden=false;build();$('pattern').focus({preventScroll:true});});
-$('newcode').onclick=()=>{build();$('questions').scrollIntoView({block:'start'});};
-$('check').addEventListener('submit',e=>{e.preventDefault();if(!current||vault.classList.contains('open'))return;if(normal($('phrase').value)!==normal(current.phrase)){result.textContent='Still locked. Check both numbers for each letter, then read them in order.';return}result.textContent='Vault unlocked!';vault.classList.add('open');const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;timer=setTimeout(()=>{world.hidden=false;world.focus();world.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'})},reduced?0:1050);});
-$('reset').onclick=()=>{clearTimeout(timer);world.hidden=true;vault.classList.remove('open');vault.hidden=true;gate.hidden=false;$('reset').hidden=true;current=null;result.textContent='';$('phrase').value='';$('pin').focus()};
-</script></html>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1821">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Number Vault · The Chicken Bank Heist</title>
+  <link rel="stylesheet" href="vault.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topline" aria-label="Game navigation">
+      <a href="/#class-games" class="brand"><span class="brand-dial" aria-hidden="true"></span>Vandawoods<span class="slash">/</span><span class="brand-sub">Class Games</span></a>
+      <button id="relock" class="quiet" hidden><span class="small-lock" aria-hidden="true"></span> Relock</button>
+    </nav>
+    <main>
+      <section id="gate" class="gate">
+        <div class="gate-picture" aria-hidden="true"></div>
+        <div class="gate-content">
+          <div class="eyebrow"><span class="dash"></span>The Chicken Bank Heist</div>
+          <h1>Number<br><em>Vault</em><span class="title-stop">.</span></h1>
+          <p>Move the counters. Crack the letter key.<br>Find the secret phrase inside the vault.</p>
+          <form id="gate-form" class="pin-form">
+            <label for="pin">Teacher PIN</label>
+            <div class="pin-line"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="• • • •" autocomplete="off" required><button class="primary">Enter vault</button></div>
+            <span class="error" id="pin-error" role="status"></span>
+          </form>
+        </div>
+      </section>
+      <section id="game" hidden aria-label="Number Vault">
+        <header class="mast">
+          <div><div class="eyebrow"><span class="dash"></span>The Chicken Bank Heist</div><h1>Number <em>Vault</em><span class="title-stop">.</span></h1></div>
+        </header>
+        <div class="toolbar">
+          <div class="levels" role="group" aria-label="Difficulty"><button data-level="easy" aria-pressed="true">Easy</button><button data-level="medium" aria-pressed="false">Medium</button></div>
+          <button id="new-code" class="quiet"><span class="refresh" aria-hidden="true">↻</span> New code</button>
+        </div>
+        <div class="layout">
+          <div class="work-column">
+            <section class="board panel" aria-labelledby="equation">
+              <div class="clue-head"><div><div class="kicker"><span class="dial-mark" aria-hidden="true"></span>Counter room</div><h2 id="equation" tabindex="-1"></h2></div><div id="clue-number" class="clue-number"></div></div>
+              <p id="direction" class="direction"></p>
+              <div id="banks" class="banks">
+                <section class="bank left-bank" id="drop-zone" aria-label="Left side"><div class="bank-head"><span><i class="swatch red"></i>Left side</span><b id="left-count"></b></div><div class="frames" id="left-frames"></div></section>
+                <span class="plus" aria-hidden="true">+</span>
+                <section class="bank right-bank" aria-label="Right side"><div class="bank-head"><span><i class="swatch blue"></i>Right side</span><b id="right-count"></b></div><div class="frames" id="right-frames"></div></section>
+              </div>
+              <div class="board-foot"><span id="move-status"></span><button id="undo" class="undo" disabled><span aria-hidden="true">↶</span> Undo move</button></div>
+              <form id="answers" class="answers" hidden novalidate>
+                <div class="answer-fields">
+                  <label for="moved">How many moved?<input id="moved" class="answer-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"></label>
+                  <label for="total">What’s the total?<input id="total" class="answer-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"></label>
+                  <button class="primary">Check key</button>
+                </div>
+                <p id="answer-error" class="error" role="status"></p>
+              </form>
+              <div id="solved" class="solved" hidden><span class="letter-stamp" id="stamp"></span><div><strong id="solved-title"></strong><p id="solved-detail"></p></div><button class="dark-action" id="next-clue">Next clue</button></div>
+            </section>
+            <section class="phrase-panel panel" id="phrase-panel" aria-labelledby="phrase-title">
+              <div class="section-head"><div><div class="kicker"><span class="strip-mark" aria-hidden="true"></span>Vault password</div><h2 id="phrase-title">Secret phrase</h2></div><span id="found-count" class="progress-count"></span></div>
+              <div id="phrase-slots" class="phrase-slots"></div><div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
+              <form id="open-form" class="open-form" hidden novalidate><label for="password">Enter the decoded phrase</label><div class="pin-line"><input type="text" id="password" autocomplete="off" spellcheck="false" placeholder="Secret phrase"><button class="primary">Open vault</button></div><p id="phrase-error" class="error" role="status"></p></form>
+            </section>
+          </div>
+          <section class="decoder panel" id="decoder" aria-labelledby="decoder-title">
+            <div class="decoder-head"><div class="kicker"><span class="key-mark" aria-hidden="true">⚿</span>Code book</div><h2 id="decoder-title">Letter decoder</h2><p>Match <strong>both numbers</strong> to find the letter.</p></div>
+            <div class="chart-scroll" id="chart-scroll" tabindex="0" role="region" aria-label="Letter decoder table"><table><thead><tr><th scope="col">Moved</th><th scope="col">Total</th><th scope="col">Letter</th></tr></thead><tbody id="key-rows"></tbody></table></div>
+            <div id="decoder-result" class="decoder-result" hidden><span id="decoder-note"></span><button class="dark-action" id="chart-next">Next clue</button></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="victory" aria-labelledby="victory-title">
+    <div class="victory-stage">
+      <div class="rays" aria-hidden="true"></div>
+      <div class="hatch hatch-left" aria-hidden="true"><i></i></div><div class="hatch hatch-right" aria-hidden="true"><i></i></div>
+      <div class="victory-content">
+        <div class="prize" aria-hidden="true"><span class="egg"></span><i></i></div>
+        <div class="eyebrow">The Chicken Bank Heist</div><h2 id="victory-title">Vault unlocked!</h2>
+        <p class="victory-phrase" id="victory-phrase"></p>
+        <div class="victory-actions"><button id="play-again" class="primary">Play another code</button><button id="review" class="quiet">See solved code</button></div>
+      </div>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+    </div>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status" aria-atomic="true"></div>
+</body>
+</html>
