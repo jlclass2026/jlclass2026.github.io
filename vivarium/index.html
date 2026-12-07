@@ -6,10 +6,10 @@
 <title>Vandawoods Vivarium</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#060c09;color:#efece0}body{font:16px system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c9ec96;outline-offset:4px}[hidden]{display:none!important}
-#gate{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 73% 0%,#241f32 0%,transparent 60%),radial-gradient(ellipse at 0% 100%,#183a2b 0%,transparent 65%),#080e0b}
-form{width:min(100%,420px);padding:clamp(24px,6vw,46px);border:1px solid #cdd8a943;border-radius:25px;background:#0f1813;box-shadow:0 26px 90px #0008}
-.kicker{font-size:.69rem;letter-spacing:.29em;text-transform:uppercase;color:#d2d9a4;margin:16px 0}.mark{width:66px;height:66px}.title{font:clamp(2.3rem,9vw,3.4rem)/.98 Georgia,serif;margin:0 0 15px;color:#fbf5e6}.intro{line-height:1.55;color:#c3cdbf;margin:0 0 26px}.pin-label{display:block;font-size:.78rem;margin:0 0 8px;color:#d2dccf}.fields{display:flex;gap:10px}input{width:100%;min-width:70px;letter-spacing:.35em;padding:13px;border:1px solid #697c67;border-radius:9px;background:#0a110d;color:white}form button{border:0;border-radius:9px;padding:0 17px;background:#d5e3aa;color:#1b2517;font-weight:700}#error{color:#ffd5cd;min-height:1.4em;margin:9px 0 14px}.back{font-size:.8rem;color:#ccd5c9}.sound-credit{font-size:.72rem;line-height:1.55;color:#b1bfae;margin:14px 0 0}.sound-credit a{color:inherit}.audio-error{position:absolute;right:14px;bottom:64px;padding:8px 12px;background:#07140cec;border:1px solid #adc5ad75;border-radius:8px;font-size:.8rem;z-index:5}
-#viewer{height:100%;display:grid;place-items:center;overflow:hidden;background:#030704;position:relative}#viewer:fullscreen{width:100%;height:100%}
+.sound-credit{font-size:.72rem;line-height:1.55;color:#b1bfae;margin:14px 0 0}.sound-credit a{color:inherit}.audio-error{position:absolute;right:14px;bottom:64px;padding:8px 12px;background:#07140cec;border:1px solid #adc5ad75;border-radius:8px;font-size:.8rem;z-index:5}
+#viewer{height:100%;display:grid;place-items:center;overflow:hidden;background:#030704;position:relative}#credits-dialog{color:#e7eee1;background:#101b15;border:1px solid #697b6d;border-radius:12px;width:min(90vw,445px);max-height:85vh;padding:1.1rem}
+#credits-dialog::backdrop{background:#0209059c}#credits-dialog h2{margin:0;font:1.22rem Georgia,serif}#credits-dialog .close{margin-top:12px;color:#f1f6ef;background:#1f3425;border:1px solid #718779;border-radius:6px;padding:.35em .65em}#credits-dialog a{color:#d3ebbd}
+#viewer:fullscreen{width:100%;height:100%}
 #scene{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;width:min(100vw,177.7778vh);background:#0d251e}@supports(height:100dvh){#scene{width:min(100vw,177.7778dvh)}}
 #habitat,.vignette,.light,.haze,#glass,#spores{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #habitat{object-fit:cover}
@@ -84,12 +84,11 @@ body.still #mist-pass{display:none}
 @keyframes droplet{0%{opacity:0;transform:translateY(-3px) scaleY(.8)}14%,48%{opacity:var(--a);transform:translateY(0)}70%{opacity:var(--a);transform:translateY(18px) scaleY(1.14)}100%{opacity:0;transform:translateY(43px) scaleY(.9)}}
 /* Moonlight is a grade on the same plate, with moonlight kept in the canopy. */
 #habitat{transition:filter 1.05s ease}
-#moonlight,#firefly-glow,#fireflies,#owl-log,#canopy-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+#moonlight,#firefly-glow,#fireflies,#canopy-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 #moonlight{background:radial-gradient(ellipse at 67% 9%,#9cbcf639 0%,#5574a127 28%,transparent 62%),radial-gradient(ellipse at 45% 89%,#427bb33b,transparent 12%),linear-gradient(180deg,#19376628,#08163139);mix-blend-mode:screen;opacity:0;transition:opacity 1.05s ease}
 #moonlight{z-index:2}
 #firefly-glow{z-index:3;mix-blend-mode:plus-lighter}
 #fireflies{z-index:4}
-#owl-log{z-index:1;background:url('./habitat.webp') center/100% 100%;clip-path:polygon(51.3% 20.4%,52.9% 20.95%,54% 21.6%,55.0% 22.25%,56% 23%,56.9% 23.7%,57.7% 24.65%,58.7% 25.2%,60.2% 27.45%,60.2% 32%,51.3% 32%);filter:brightness(.27) saturate(.61) hue-rotate(15deg) contrast(1.04)}
 #canopy-veil{z-index:2;opacity:.27;background:radial-gradient(ellipse at 58% 20%,#7898bb69 0%,#799cb342 15%,transparent 36%);mix-blend-mode:screen;animation:veil-drift 24s ease-in-out infinite alternate}
 @keyframes veil-drift{from{transform:translateX(-3.5%);opacity:.21}to{transform:translateX(6%);opacity:.55}}
 #mist-pass{z-index:5}
@@ -98,27 +97,18 @@ body.still #mist-pass{display:none}
 @keyframes mist-canopy{from{transform:translateX(-31%) scaleY(.94)}to{transform:translateX(32%) scaleY(1.10)}}
 #scene.night #habitat{filter:brightness(.27) saturate(.61) hue-rotate(15deg) contrast(1.04)}
 #scene.night .fronds{filter:brightness(.27) saturate(.61) hue-rotate(15deg) contrast(1.04)}
-#scene.night #moonlight,#scene.night #firefly-glow,#scene.night #fireflies,#scene.night #owl-log,#scene.night #canopy-veil{visibility:visible}
+#scene.night #moonlight,#scene.night #firefly-glow,#scene.night #fireflies,#scene.night #canopy-veil{visibility:visible}
 #scene.night #moonlight{opacity:1}
 #scene.night #glass{opacity:.18}
 #scene.night #spores,#scene.night .light,#scene.night .haze,#scene.night #pool,#scene.night .resident,#scene.night #frog-perch,#scene.night #butterfly{visibility:hidden}
 #scene.night #mist-pass{opacity:.39}
 
-#owl{position:absolute;left:53.15%;top:6.7%;width:6.25%;aspect-ratio:416/740;z-index:1;visibility:hidden;pointer-events:none;isolation:isolate;filter:brightness(.55) saturate(.79) drop-shadow(1px 2px 1.3px #030a10c9);perspective:170px}
-#scene.night #owl{visibility:visible}
-#owl::before{content:"";position:absolute;bottom:-1%;left:25%;width:56%;height:8%;background:radial-gradient(ellipse,#03090ec4,transparent 73%);z-index:-1}
-#owl .owl-part{position:absolute;inset:0;background:var(--owl-body) center/100% 100% no-repeat}
-#owl .owl-body{clip-path:inset(31.6% 0 0)}
-#owl .owl-head{position:absolute;inset:0 0 64.2%;transform-origin:50% 89%;transform-style:preserve-3d;transform:translateX(0) rotateY(0) rotateX(0) rotateZ(0);transition:transform 370ms cubic-bezier(.39,.06,.22,1)}
-#owl .front{background-size:100% 279.33%;background-position:center top;mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)}
-#owl[data-view="1"] .owl-head{transform:translateX(-7%) translateY(7%) rotateY(-38deg) rotateX(14deg) rotateZ(-4deg)}
-#owl[data-view="2"] .owl-head{transform:translateX(7%) translateY(7%) rotateY(38deg) rotateX(14deg) rotateZ(4deg)}
-#owl[data-view="3"] .owl-head{transform:translateY(9%) rotateX(23deg)}
-#owl .owl-lid{position:absolute;border-radius:50%;background:radial-gradient(ellipse,#c0c8d0,#8e969d 75%);transform:scaleY(0);transform-origin:center;opacity:0}
-#owl .owl-lid.one{left:31.7%;top:41%;width:12.6%;height:16.8%}
-#owl .owl-lid.two{left:58.4%;top:41%;width:12.6%;height:16.8%}
-#owl.blink .owl-lid{animation:owl-blink .27s ease-in-out}
-@keyframes owl-blink{0%,100%{opacity:0;transform:scaleY(.04)}46%,64%{opacity:1;transform:scaleY(1)}}
+
+/* Full silhouette, with both feet planted on the contours of the existing mossy branch. */
+#owl{position:absolute;left:52.25%;top:6.85%;width:6.15%;aspect-ratio:380/570;z-index:1;visibility:hidden;pointer-events:none;isolation:isolate}
+#scene.night #owl.ready{visibility:visible}
+#owl-frame{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.52) saturate(.73) contrast(1.06) drop-shadow(1px 1px .7px #06091275)}
+.owl-shadow{position:absolute;inset:0;opacity:.73;background:radial-gradient(ellipse 18% 5% at 25% 84%,#01080cd6 0%,#02080c66 43%,transparent 100%),radial-gradient(ellipse 19% 5% at 54% 94%,#01080cdb 0%,#02080c58 50%,transparent 100%)}
 body.still #fireflies,body.still #firefly-glow{visibility:hidden!important}
 #controls{position:absolute;z-index:2;right:max(11px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
 #viewer.awake #controls,#viewer.keyboard-controls #controls:focus-within{opacity:1;pointer-events:auto}
@@ -132,35 +122,23 @@ body.still #butterfly,body.still #pool{display:none}
 </style>
 </head>
 <body>
-<main id="gate">
-<form id="pin-form">
-<img class="mark" src="../portal/assets/game-icons/vivarium-v2.webp" alt="">
-<p class="kicker">Vandawoods · Class Games</p>
-<h1 class="title">The Vivarium</h1>
-<p class="intro">A little piece of the forest after dusk.</p>
-<label class="pin-label" for="pin">Class PIN</label>
-<div class="fields"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" aria-describedby="error"><button>Open</button></div>
-<p id="error" role="status"></p>
-<a class="back" href="../#class-games">← Class Games</a>
-<p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.<br><a href="https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg" target="_blank" rel="noopener">Amazon toucans</a> by Felix Blume, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.<br><a href="https://freesound.org/people/tim.kahn/sounds/183503/" target="_blank" rel="noopener">Costa Rica dawn chorus</a> by tim.kahn, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (MP3 preview).<br>Night: <a href="https://commons.wikimedia.org/wiki/File:Southern_Boobook.ogv" target="_blank" rel="noopener">Southern Boobook</a> by Aviceda, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> (audio extracted, faded and spaced with silence); <a href="https://freesound.org/people/betchkal/sounds/500646/" target="_blank" rel="noopener">Cooper Creek solitary wolf</a> by betchkal, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> (excerpt).</p>
-</form>
-</main>
-<main id="viewer" tabindex="-1" hidden aria-label="Vandawoods Vivarium moving display">
+<main id="viewer" tabindex="-1" aria-label="Vandawoods Vivarium moving display">
 <div id="scene" role="img" aria-label="Purple orchids and fern fronds hang over a misty rainforest pool; blue and coral butterflies sometimes flutter past. A drip falls from a fern, and a frog, colourful lizard or blue snake may be resting nearby.">
 <img id="habitat" alt="" decoding="async">
-<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div id="moonlight" aria-hidden="true"></div><div id="owl" data-view="0" data-side="left" aria-hidden="true"><span class="owl-part owl-body"></span><div class="owl-head"><span class="owl-part front"></span><span class="owl-lid one"></span><span class="owl-lid two"></span></div></div><div id="owl-log" aria-hidden="true"></div><div id="canopy-veil" aria-hidden="true"></div><canvas id="firefly-glow" width="960" height="540" aria-hidden="true"></canvas><canvas id="fireflies" width="1920" height="1080" aria-hidden="true"></canvas><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i><i class="canopy"></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
+<div class="fronds"></div><canvas id="pool" width="960" height="540" aria-hidden="true"></canvas><div class="light"></div><div id="moonlight" aria-hidden="true"></div><div id="owl" data-view="0" aria-hidden="true"><span class="owl-shadow"></span><canvas id="owl-frame" width="380" height="570"></canvas></div><div id="canopy-veil" aria-hidden="true"></div><canvas id="firefly-glow" width="960" height="540" aria-hidden="true"></canvas><canvas id="fireflies" width="1920" height="1080" aria-hidden="true"></canvas><div class="haze"></div><div class="haze second"></div><div id="spores"></div><div class="resident" id="resident-frog" hidden aria-hidden="true"><span class="base"></span><span class="throat"></span><span class="lid"></span></div><div class="resident" id="resident-lizard" hidden aria-hidden="true"><span class="base"></span><span class="breathe"></span><span class="lizard-eye"></span></div><div class="perch-occlusion" id="frog-perch" hidden aria-hidden="true"></div><div class="resident" id="resident-snake" hidden aria-hidden="true"><svg class="tongue" viewBox="0 0 40 12"><path d="M39 5.2 17 6.2 3 2.6M17 6.2 4 10" stroke="#d28b98" stroke-width="2.75" stroke-linecap="round" fill="none"/></svg><span class="base"></span><span class="glint"></span></div><div id="mist-pass" aria-hidden="true"><i></i><i></i><i class="canopy"></i></div><div id="butterfly" aria-hidden="true"><span class="left"></span><span class="right"></span><span class="body"></span></div><div id="glass"></div><div class="vignette"></div>
 </div>
 <audio id="birds" preload="none" loop></audio><audio id="wolves" preload="none"></audio><div id="audio-error" class="audio-error" role="status" hidden></div>
 <nav id="controls" aria-label="Display controls">
 <button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></svg></button>
 <button id="pause" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false">Ⅱ</button>
-<select id="bird-track" aria-label="Birdsong recording"><option value="india">India · 8:04</option><option value="amazon">Amazon · 7:14</option><option value="costa">Costa Rica · 61:13</option></select><button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="scene-mode" type="button" title="Night mode (N)" aria-label="Night mode">☾</button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="lock" type="button" title="Return to PIN" aria-label="Return to PIN">↶</button>
+<select id="bird-track" aria-label="Birdsong recording"><option value="india">India · 8:04</option><option value="amazon">Amazon · 7:14</option><option value="costa">Costa Rica · 61:13</option></select><button id="bird-button" type="button" title="Play birds (B)" aria-label="Play birds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></svg></button><button id="scene-mode" type="button" title="Night mode (N)" aria-label="Night mode">☾</button><button id="mist-trigger" type="button" title="Test mist (M)" aria-label="Test mist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c4-3 7 3 11 0s7-1 9 0M2 12c4-3 7 3 11 0s7-1 9 0M2 16c4-3 7 3 11 0s7-1 9 0"/></svg></button><button id="credits" type="button" title="Audio credits" aria-label="Audio credits">ⓘ</button>
 </nav>
+<dialog id="credits-dialog" aria-labelledby="credits-title"><h2 id="credits-title">Vivarium · Audio credits</h2><p class="sound-credit">Optional sound: <a href="https://commons.wikimedia.org/wiki/File:Dawn_chorus_at_Glencairnie_big_bungalow_Craigmore_DM.ogg" target="_blank" rel="noopener">Dawn chorus in Craigmore</a> by DivyaCM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Original recording.<br><a href="https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg" target="_blank" rel="noopener">Amazon toucans</a> by Felix Blume, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.<br><a href="https://freesound.org/people/tim.kahn/sounds/183503/" target="_blank" rel="noopener">Costa Rica dawn chorus</a> by tim.kahn, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (MP3 preview).<br>Night: <a href="https://commons.wikimedia.org/wiki/File:Southern_Boobook.ogv" target="_blank" rel="noopener">Southern Boobook</a> by Aviceda, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> (audio extracted, faded and spaced with silence); <a href="https://freesound.org/people/betchkal/sounds/500646/" target="_blank" rel="noopener">Cooper Creek solitary wolf</a> by betchkal, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> (excerpt).</p><form method="dialog"><button class="close">Close</button></form></dialog>
 </main>
 <script>
 (() => {
   'use strict';
-  const $=s=>document.querySelector(s), gate=$('#gate'), viewer=$('#viewer'), habitat=$('#habitat'), butterfly=$('#butterfly'), canvas=$('#pool'), pin=$('#pin'), error=$('#error'), pause=$('#pause');
+  const $=s=>document.querySelector(s), viewer=$('#viewer'), habitat=$('#habitat'), butterfly=$('#butterfly'), canvas=$('#pool'), pause=$('#pause');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let idle, visitTimer, dropTimer, raf, open=false, still=media.matches, first=true;
   const birds=$('#birds'), birdButton=$('#bird-button'), trackPicker=$('#bird-track'), audioError=$('#audio-error');
@@ -169,7 +147,50 @@ body.still #butterfly,body.still #pool{display:none}
   const lightPatch=document.createElement('canvas'); lightPatch.width=lightPatch.height=96;
   const patchCtx=lightPatch.getContext('2d'), patchPixels=patchCtx.createImageData(96,96);
   let forestPixels=null,lastNightFrame=0;
-  let night=false,nightRaf,owlTick,owlBlink,owlBlinkEnd,wolfTick,nightAssets=false,wolfPrimed=false,groundTime=0;
+  let night=false,nightRaf,owlTick,owlBlink,wolfTick,nightAssets=false,wolfPrimed=false,groundTime=0;
+  // Deform only the head, over a continuously weighted neck joint. Feet and wings
+  // always use the same pixels. Render only while a pose is moving.
+  const owlCanvas=$('#owl-frame'),octx=owlCanvas.getContext('2d'),owlPhoto=new Image();
+  const ow=owlCanvas.width,oh=owlCanvas.height;
+  let owlRaf, owlPose=0, owlEyes=0, owlLoaded=false;
+  function paintOwl(pose=owlPose,eyes=owlEyes){
+    if(!owlLoaded)return;
+    owlPose=pose;owlEyes=eyes;
+    octx.clearRect(0,0,ow,oh);
+    if(Math.abs(pose)<.001){octx.drawImage(owlPhoto,0,0);}
+    else {
+      for(let y=0;y<oh;y++){
+        const t=Math.max(0,Math.min(1,(.49-y/oh)/.25));
+        const w=t*t*(3-2*t), shift=pose*ow*.058*w;
+        const dip=Math.abs(pose)*oh*.026*w;
+        const scale=1-.085*Math.abs(pose)*w;
+        const sy=y-dip;
+        if(sy>=0)octx.drawImage(owlPhoto,0,sy,ow,1,shift+ow*(1-scale)*.33,y,ow*scale,1);
+      }
+    }
+    if(eyes>.02){
+      for(const [x,y,rx,ry,rgb] of [[.214,.17,.038,.025,'136,126,121'],[.438,.187,.032,.022,'122,114,113']]){
+        octx.save();octx.translate(ow*(x+.058*pose),oh*(y+.026*Math.abs(pose)));
+        octx.scale(rx*ow,ry*oh*eyes);
+        const lid=octx.createRadialGradient(-.1,-.35,.13,0,.05,1);
+        lid.addColorStop(0,'rgba('+rgb+',1)');lid.addColorStop(.78,'rgba('+rgb+',.98)');lid.addColorStop(1,'rgba('+rgb+',0)');
+        octx.fillStyle=lid;octx.fillRect(-1.2,-1.2,2.4,2.4);octx.restore();
+      }
+    }
+  }
+  function moveOwl(target,duration=420,blink=false){
+    if(!owlLoaded)return;
+    cancelAnimationFrame(owlRaf);
+    const from=owlPose,at=performance.now();
+    function frame(now){
+      const p=Math.max(0,Math.min(1,(now-at)/duration));
+      const k=p*p*(3-2*p);
+      paintOwl(blink?from:from+(target-from)*k,blink?Math.sin(Math.PI*p)**1.6:0);
+      if(p<1)owlRaf=requestAnimationFrame(frame);
+    }
+    owlRaf=requestAnimationFrame(frame);
+  }
+  owlPhoto.onload=()=>{owlLoaded=true;paintOwl();owl.classList.add('ready');};
   const nightMotionLabel='Moonlit Vandawoods with a white owl in the branches and fireflies among the leaves.';
   const dayMotionLabel=scene.getAttribute('aria-label');
   const frog=$('#resident-frog'), perch=$('#frog-perch'), lizard=$('#resident-lizard'), snake=$('#resident-snake'), mist=$('#mist-pass');
@@ -343,22 +364,24 @@ body.still #butterfly,body.still #pool{display:none}
     nightRaf=requestAnimationFrame(drawNight);
   }
   function stopNightVisuals(){
-    cancelAnimationFrame(nightRaf); clearTimeout(owlTick);clearTimeout(owlBlink);clearTimeout(owlBlinkEnd);
-    moon.setTransform(2,0,0,2,0,0);moon.clearRect(0,0,960,540);beam.clearRect(0,0,960,540);owl.dataset.view='0';owl.classList.remove('blink');
+    cancelAnimationFrame(nightRaf); clearTimeout(owlTick);clearTimeout(owlBlink);cancelAnimationFrame(owlRaf);paintOwl(0,0);
+    moon.setTransform(2,0,0,2,0,0);moon.clearRect(0,0,960,540);beam.clearRect(0,0,960,540);owl.dataset.view='0';
   }
   function startNightVisuals(){
     stopNightVisuals();
     if(!open||!night||still||document.hidden)return;
     groundTime=performance.now();lastNightFrame=0;nightRaf=requestAnimationFrame(drawNight);
     const blink=()=>{
-      if(owl.dataset.view==='0'){owl.classList.add('blink');owlBlinkEnd=setTimeout(()=>owl.classList.remove('blink'),410);}
+      if(owl.dataset.view==='0')moveOwl(0,230,true);
       owlBlink=setTimeout(blink,random(3700,9300));
     };
     const turn=()=>{
       // One uninterrupted turn/dip, a still watchful pause, one return.
-      owl.dataset.view=String(1+Math.floor(Math.random()*3));
+      owl.dataset.view=Math.random()<.5?'1':'2';
+      moveOwl(owl.dataset.view==='1'?-.82:1);
       owlTick=setTimeout(()=>{
         owl.dataset.view='0';
+        moveOwl(0);
         owlTick=setTimeout(turn,random(5500,11200));
       },random(2100,3900));
     };
@@ -374,7 +397,7 @@ body.still #butterfly,body.still #pool{display:none}
     modeButton.textContent=night?'☀':'☾';
     modeButton.setAttribute('aria-label',night?'Day mode':'Night mode');
     modeButton.title=night?'Day mode (D)':'Night mode (N)';
-    if(night&&!nightAssets){nightAssets=true;owl.style.setProperty('--owl-body',"url('./owl-snow.webp')");}
+    if(night&&!nightAssets){nightAssets=true;owlPhoto.src='./owl-perched.webp';}
     clearTimeout(dropTimer);cancelAnimationFrame(raf);ctx.clearRect(0,0,960,540);
     stopFlight();stopResidents();stopNightVisuals();
     if(night)startNightVisuals();
@@ -557,10 +580,8 @@ body.still #butterfly,body.still #pool{display:none}
     $('#mist-trigger').disabled=still;
   }
   motion(still);
-  $('#pin-form').addEventListener('submit',e=>{
-    e.preventDefault();
-    if(pin.value!=='2526'){error.textContent='That PIN didn’t match. Try again.';pin.select();return;}
-    error.textContent='';pin.value='';gate.hidden=true;viewer.hidden=false;open=true;first=true;viewer.classList.remove('keyboard-controls');viewer.focus({preventScroll:true});
+  function enter(){
+    open=true;
     if(!habitat.hasAttribute('src')){
       habitat.src='./habitat.webp';
       for(const href of ['./butterfly.webp?v=2','./coral.webp']){const img=new Image();img.src=href;}
@@ -573,7 +594,7 @@ body.still #butterfly,body.still #pool{display:none}
       particles($('#spores'),19,false);particles($('#glass'),12,true);
     }
     wake();schedule();scheduleDrop(2300);residents();queueMist();
-  });
+  }
   async function full(){
     if(!open)return;
     try {
@@ -587,15 +608,11 @@ body.still #butterfly,body.still #pool{display:none}
   birdButton.addEventListener('click',toggleBirds);
   $('#mist-trigger').addEventListener('click',startMist);
   modeButton.addEventListener('click',()=>setNight(!night));
-  $('#lock').addEventListener('click',async()=>{
-    if(document.fullscreenElement)try{await document.exitFullscreen();}catch(_){}
-    if(night) {pauseBirds();setNight(false);}
-    open=false;pauseBirds();viewer.hidden=true;gate.hidden=false;
-    stopFlight();stopResidents();stopNightVisuals();stopMist();clearTimeout(dropTimer);cancelAnimationFrame(raf);clearTimeout(idle);pin.focus();
-  });
+  const creditsDialog=$('#credits-dialog');
+  $('#credits').addEventListener('click',()=>creditsDialog.showModal());
   document.addEventListener('visibilitychange',()=>{schedule();scheduleDrop();animateResidents();startNightVisuals();stopMist();queueMist();if(document.hidden)stopWolves();else if(night&&audioWanted)queueWolf();});
   document.addEventListener('keydown',e=>{
-    if(!open)return;
+    if(!open||creditsDialog.open)return;
     if(e.key==='Tab'){viewer.classList.add('keyboard-controls');wake();return;}
     if(e.key==='Escape'){viewer.classList.remove('keyboard-controls','awake');viewer.focus({preventScroll:true});return;}
     if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
@@ -608,6 +625,7 @@ body.still #butterfly,body.still #pool{display:none}
   viewer.addEventListener('pointermove',wake);
   viewer.addEventListener('pointerdown',()=>{viewer.classList.remove('keyboard-controls');wake();});
   viewer.addEventListener('focusin',()=>{if(viewer.classList.contains('keyboard-controls'))wake();});
+  enter();
 })();
 </script>
 </body>
