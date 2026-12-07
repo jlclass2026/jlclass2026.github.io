@@ -86,15 +86,15 @@
   const vaultTile = document.createElement('a');
   vaultTile.className = 'game-tile class';
   vaultTile.href = '/locked-vault/';
-  vaultTile.dataset.search = 'locked vault';
+  vaultTile.dataset.search = '10 frame code ten frame code number vault locked vault make ten maths';
   const vaultIcon = document.createElement('img');
-  vaultIcon.src = '/portal/assets/game-icons/locked-vault.svg';
+  vaultIcon.src = '/portal/assets/game-icons/10-frame-code-v1.webp';
   vaultIcon.alt = '';
   vaultIcon.width = 400;
   vaultIcon.height = 400;
   vaultIcon.loading = 'lazy';
   const vaultLabel = document.createElement('span');
-  vaultLabel.textContent = 'Locked Vault';
+  vaultLabel.textContent = '10 Frame Code';
   vaultTile.append(vaultIcon, vaultLabel);
   document.querySelector('#class-games .game-tiles').append(vaultTile);
   const vivariumTile = document.createElement('a');
@@ -102,7 +102,7 @@
   vivariumTile.href = '/vivarium/';
   vivariumTile.dataset.search = 'vandawoods vivarium forest orchids frog moving display';
   const vivariumIcon = document.createElement('img');
-  vivariumIcon.src = '/portal/assets/game-icons/vivarium.svg';
+  vivariumIcon.src = '/portal/assets/game-icons/vivarium-v2.webp';
   vivariumIcon.alt = '';
   vivariumIcon.width = vivariumIcon.height = 400;
   vivariumIcon.loading = 'lazy';
@@ -110,19 +110,6 @@
   vivariumLabel.textContent = 'Vandawoods Vivarium';
   vivariumTile.append(vivariumIcon, vivariumLabel);
   document.querySelector('#class-games .game-tiles').append(vivariumTile);
-  const heidiTile = document.createElement('a');
-  heidiTile.className = 'game-tile class';
-  heidiTile.href = '/wheres-heidi/';
-  heidiTile.dataset.search = 'wheres where is heidi n shriek forest fair twiggynook hidden object';
-  const heidiIcon = document.createElement('img');
-  heidiIcon.src = '/wheres-heidi/tile.webp';
-  heidiIcon.alt = '';
-  heidiIcon.width = heidiIcon.height = 400;
-  heidiIcon.loading = 'lazy';
-  const heidiLabel = document.createElement('span');
-  heidiLabel.textContent = 'Where’s Heidi n Shriek?';
-  heidiTile.append(heidiIcon, heidiLabel);
-  document.querySelector('#class-games .game-tiles').append(heidiTile);
   const cards = [...document.querySelectorAll('#class-games .game-tile')];
   search.addEventListener('input', () => {
     const term = search.value.trim().toLowerCase(); let count = 0;
