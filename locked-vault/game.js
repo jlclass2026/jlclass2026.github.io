@@ -349,17 +349,5 @@ document.querySelector('.levels').addEventListener('click', event => {
   announce(level + ' difficulty. ' + $('equation').textContent);
 });
 
-$('gate-form').addEventListener('submit', event => {
-  event.preventDefault();
-  if ($('pin').value !== '2526') {
-    $('pin-error').textContent = 'That PIN didn’t open the vault. Try again.'; $('pin').select(); return;
-  }
-  $('pin').value = ''; $('pin-error').textContent = '';
-  $('gate').hidden = true; $('game').hidden = false; $('relock').hidden = false;
-  newRound(); renderRound(); $('equation').focus({preventScroll:true}); window.scrollTo(0,0);
-});
-$('relock').addEventListener('click', () => {
-  cancelDrag(); stopCelebration(); rounds.clear(); level = 'easy';
-  $('game').hidden = true; $('gate').hidden = false; $('relock').hidden = true;
-  $('pin').focus({preventScroll:true}); window.scrollTo(0,0);
-});
+newRound();
+renderRound();
