@@ -92,3 +92,66 @@ launch.addEventListener('click',()=>{window.speechSynthesis?.cancel();dialog.sho
 dialog.addEventListener('close',()=>{round=[];ix=points=0;dialog.replaceChildren();launch.focus()});
 dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();e.stopPropagation()}});
 })();
+
+(() => {
+'use strict';
+const unitTwo=location.pathname.includes('morpheme-builder-unit-2');
+const words=(unitTwo?
+'command demanding countermand manuscript commander supervisor supervise supervised invisible visibly improvise provided revision revising biology biography geography autograph autobiography correct incorrect correcting direction rectangle rectangular produce producing reduce reduction deduction conductor kilometre millimetre kilogram recede precede intercede describe described describing inscription prescription subscription descriptive transform reformed transformation information uniform proceed exceeding succeeding successor excessive':
+'hope hopeful hopeless hoping hopefully kindness unkind unkindly undo undoing redo neighbour neighbouring neighbourhood tractor distract distracted retract subtract subtraction attractive attracting extract distraction injection projected projector objection reject ejection action reacting inactive transaction proactive portable transport transported reporter exporter disrupt disruption erupting eruption construction construct instruct instructions destructive indestructible destroy compress compressed pressure suppress expression expressive impressive'
+).split(' ');
+const originalBank=new Map([...WORDS.values()].map(row=>[row.word,row]));
+const bank=words.filter(word=>originalBank.has(word));
+const total=10,nav=document.querySelector('header nav');
+if(!nav||bank.length<total)return;
+const el=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n};
+const btn=(cls,t,f)=>{const n=el('button',cls,t);n.type='button';n.addEventListener('click',f);return n};
+const d=el('dialog');d.id='mq-spelling';d.setAttribute('aria-label','Word Origins spelling quiz');document.body.append(d);
+const launch=btn('mq-launch','🔊 Spelling Quiz',()=>{if(!d.open){d.showModal();start()}});
+launch.setAttribute('aria-haspopup','dialog');nav.querySelector('.mq-launch')?.after(launch);if(!launch.parentNode)nav.prepend(launch);
+launch.style.setProperty('background','#1c615a','important');
+const priorStyle=[...document.querySelectorAll('style')].find(x=>x.textContent.includes('#mq-dialog .mq-answer'));
+const cs=el('style');cs.textContent=(priorStyle?.textContent.replaceAll('#mq-dialog','#mq-spelling')||'')+`
+#mq-spelling .sp-main{width:min(100%,620px);margin:0 auto;text-align:center}
+#mq-spelling .sp-say{border:2px solid #b798ee;background:#38277a;color:white;border-radius:24px;padding:.75em 1.05em;font-weight:850;font-size:clamp(1.2rem,4.8vw,2rem);cursor:pointer;min-height:64px}
+#mq-spelling .sp-hint{color:#e6dcf7;margin-block:.6em 1em}
+#mq-spelling .sp-input{box-sizing:border-box;width:100%;margin-bottom:.6em;background:#0e1128;color:white;border:2px solid #ad99e2;border-radius:15px;padding:.45em;text-align:center;letter-spacing:.05em;font:800 clamp(1.4rem,6vw,2.65rem) Inter,system-ui,sans-serif}
+#mq-spelling .sp-input:focus-visible{outline:3px solid #ffdf83;outline-offset:3px}
+#mq-spelling .sp-response{min-height:2em;margin:.75em 0;color:#f3e8ff;font-weight:750}
+#mq-spelling .sp-answer{color:#ffdf83;font-weight:900}
+#mq-spelling .sp-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.6em}
+`;document.head.append(cs);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let last=[],round=[],i=0,score=0,utterance=null;
+const stop=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();utterance=null};
+const speak=(word,status)=>{
+ const engine=window.speechSynthesis;
+ if(!engine||typeof SpeechSynthesisUtterance==='undefined'){status.textContent='This browser can’t play the word. Try another browser or device.';return}
+ stop();status.textContent='';
+ const u=new SpeechSynthesisUtterance(word);utterance=u;u.lang='en-AU';u.rate=.84;
+ const v=engine.getVoices().filter(v=>v.localService);
+ const au=v.find(v=>v.lang.toLowerCase()==='en-au');if(au)u.voice=au;
+ u.onerror=e=>{if(d.open&&utterance===u&&e.error!=='canceled'&&e.error!=='interrupted')status.textContent='Audio couldn’t play. Tap Listen again or try another browser.'};
+ engine.speak(u);
+};
+function start(){stop();round=shuffle([...shuffle(bank.filter(w=>!last.includes(w))),...shuffle(bank.filter(w=>last.includes(w)))].slice(0,total));last=round.slice();i=score=0;paint()}
+function paint(){
+ const shell=el('div','mq-shell'),top=el('div','mq-top');
+ top.append(el('span','mq-brand','🔊 Word Origins Spelling · Unit '+(unitTwo?'2':'1')),btn('mq-close','✕ Close',()=>d.close()));shell.append(top);
+ if(i>=total){const s=el('section','mq-score'),h=el('h2',null,'Round complete');h.tabIndex=-1;s.append(h,el('strong',null,score+' / '+total),btn('mq-primary','Play again',start));shell.append(s);d.replaceChildren(shell);h.focus();return}
+ const word=round[i],meter=el('div','mq-meter');meter.setAttribute('aria-hidden','true');
+ for(let k=0;k<total;k++){const mark=el('span');if(k<=i)mark.dataset.state=k===i?'now':'done';meter.append(mark)}
+ const area=el('section','sp-main'),h=el('h2',null,'Spell what you hear');h.tabIndex=-1;
+ const audio=el('p','sp-hint','You can listen as many times as you like.');const err=el('p');err.setAttribute('role','status');
+ const listen=btn('sp-say','🔊 Listen to word',()=>speak(word,err));
+ const form=el('form'),input=el('input','sp-input');input.type='text';input.name='spelling-response';input.placeholder='Type the word';input.setAttribute('aria-label','Your spelling');input.setAttribute('autocomplete','off');input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','none');input.setAttribute('spellcheck','false');input.maxLength=45;
+ const response=el('div','sp-response');response.setAttribute('role','status');
+ const row=el('div','sp-row'),check=el('button','mq-primary','Check spelling');check.type='submit';
+ const next=btn('mq-primary',i===total-1?'See score':'Next word →',()=>{stop();i++;paint()});next.hidden=true;
+ let answered=false;form.addEventListener('submit',e=>{e.preventDefault();if(answered)return;const guess=input.value.trim().toLowerCase();if(!guess){response.textContent='Type your best guess first.';input.focus();return}answered=true;response.textContent='';input.readOnly=true;check.hidden=true;next.hidden=false;
+ if(guess===word){score++;response.textContent='✓ Correct!'}else{response.append(el('span',null,'The spelling is '),el('strong','sp-answer',word),el('span',null,'.'))}next.focus();
+ });
+ row.append(check,next);form.append(input,row,response);area.append(el('p','mq-phase','Word '+(i+1)+' of '+total),h,listen,audio,err,form);shell.append(meter,area);d.replaceChildren(shell);d.scrollTop=0;h.focus();
+}
+d.addEventListener('close',()=>{stop();round=[];d.replaceChildren();launch.focus()});
+})();
