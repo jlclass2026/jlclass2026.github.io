@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111b43">
 <title>Lost in Space &amp; Time</title>
-<link rel="stylesheet" href="game.css?v=6"><link rel="stylesheet" href="star-map.css?v=6"><link rel="stylesheet" href="dispatch.css?v=6"><script defer src="game.js?v=8-case03"></script><script defer src="star-map.js?v=6"></script><script defer src="dispatch.js?v=6"></script>
+<link rel="stylesheet" href="game.css?v=6"><link rel="stylesheet" href="star-map.css?v=6"><link rel="stylesheet" href="dispatch.css?v=6"><script defer src="game.js?v=9-case04"></script><script defer src="star-map.js?v=6"></script><script defer src="dispatch.js?v=6"></script>
+<style>
+[data-tab="board"][hidden]{display:none!important}
+#play .station nav:has([data-tab="board"]:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:530px){#play .station nav:has([data-tab="board"]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.case-evidence{display:grid;grid-template-columns:1.05fr .95fr 1.25fr;gap:.7rem;line-height:1.34}
+.case-evidence section{min-width:0;padding:.65rem;background:#111b36;border:1px solid #9ebaff42;border-radius:12px;color:#edf4ff}
+.case-evidence h4{margin:0 0 .5rem;color:#9ff3ec}
+.case-evidence ul{list-style:none;margin:.15rem 0 .55rem;padding:0}
+.case-evidence li{border-bottom:1px solid #9ebaff27;padding:.24rem 0}
+.case-evidence small{color:#c6d3e9;font-size:.83em}
+@media(max-width:880px){.case-evidence{grid-template-columns:1fr 1fr}.case-evidence section:last-child{grid-column:1/-1}}
+@media(max-width:530px){.case-evidence{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main id="play" class="mission">
@@ -12,7 +25,7 @@
  <div class="board">
   <section class="brief shell" aria-labelledby="case-title"><p class="kicker" id="case-code"></p><h2 id="case-title"></h2><p id="case-brief"></p><ol id="clues" class="clues"></ol></section>
   <section class="station shell" aria-label="Rescue instruments">
-   <nav aria-label="Rescue instruments"><button data-tab="map" aria-pressed="true">✧ <span>Star map</span></button><button data-tab="clock" aria-pressed="false">◷ <span>Clock</span></button><button data-tab="calendar" aria-pressed="false">▦ <span>Calendar</span></button><button data-tab="roster" aria-pressed="false">♙ <span>Roster</span></button></nav>
+   <nav aria-label="Rescue instruments"><button data-tab="board" aria-pressed="false" hidden>▤ <span>All evidence</span></button><button data-tab="map" aria-pressed="true">✧ <span>Star map</span></button><button data-tab="clock" aria-pressed="false">◷ <span>Clock</span></button><button data-tab="calendar" aria-pressed="false">▦ <span>Calendar</span></button><button data-tab="roster" aria-pressed="false">♙ <span>Roster</span></button></nav>
    <div id="instrument"></div>
   </section>
  </div>
