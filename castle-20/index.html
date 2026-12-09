@@ -18,18 +18,19 @@ details{margin-top:9px;border:1px solid var(--line);border-radius:9px;padding:7p
 @media(max-width:620px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.inside{grid-template-columns:52% 48%;height:106px}.stone{height:36px}.court-title{font-size:.52rem}.toolbar{gap:6px}.spacer{display:none}.namebar h2{font-size:.86rem}.badge{font-size:.5rem}.score{min-width:122px}.score-row{padding:3px 4px;font-size:.72rem;gap:5px}.shield{font-size:.92rem;letter-spacing:.05em}}
 @media(max-width:365px){.board{grid-template-columns:1fr}.inside{height:122px}.stone{height:43px}.namebar h2{font-size:1.08rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.claim-effect{position:absolute;z-index:3;inset:0 0 34px;pointer-events:none;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#fff4c85c,transparent 70%);animation:claimflash .96s ease-out both}.claim-effect .crest{position:relative;z-index:1;font-size:clamp(2.2rem,4.2vw,4rem);filter:drop-shadow(0 3px 5px #241320);animation:crestpop .96s cubic-bezier(.2,.83,.4,1) both}.claim-effect i{position:absolute;inset:auto;font-style:normal;font-size:clamp(1rem,2.7vw,2rem);animation:castlespark .93s ease-out both;filter:drop-shadow(0 1px 2px #3b1e26)}@keyframes claimflash{0%,100%{opacity:0}13%,60%{opacity:1}}@keyframes crestpop{0%{opacity:0;transform:scale(.5)}26%{opacity:1;transform:scale(1.24)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}@keyframes castlespark{0%{opacity:0;transform:scale(.5)}18%{opacity:1}85%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.65)}} .target-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--paper)}.target-switch button{padding:4px 8px;min-height:31px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);font-weight:800;white-space:nowrap}.target-switch button[aria-pressed=true]{color:white;background:#624181;border-color:#523365}.target100 .stone{font-size:clamp(.93rem,2.2vw,1.47rem)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="/#class-games">← Class Games</a>
-<header><div class="headline"><div><p class="eyebrow">Dino Bytes · Vandawoods Castle Atlas</p><h1>Castle 20</h1></div><div class="sub"><p class="eyebrow">Last Stone Wins</p><strong>Four stones. Exactly 20.</strong></div></div>
+<header><div class="headline"><div><p class="eyebrow">Dino Bytes · Vandawoods Castle Atlas</p><h1 id="game-title">Castle 20</h1></div><div class="sub"><p class="eyebrow">Last Stone Wins</p><strong id="target-copy">Four stones. Exactly 20.</strong></div></div>
 <div class="score" aria-label="Race to four castles"><div class="score-row p1" id="score-1"></div><div class="score-row p2" id="score-2"></div></div></header>
 <main>
-<div class="toolbar" aria-label="Turn controls"><span class="turn p1" id="turn">Player 1</span><button type="button" id="roll" class="primary">Roll dice</button><div class="dice" id="dice" role="group" aria-label="Rolled numbers"></div><button type="button" id="pass" class="secondary" disabled>Pass</button><span class="spacer"></span><select id="dice-count" aria-label="Dice per turn"><option value="2">Two dice · use one</option><option value="1">One die</option></select><button type="button" id="reset" class="secondary">New game</button></div>
+<div class="toolbar" aria-label="Turn controls"><span class="turn p1" id="turn">Player 1</span><button type="button" id="roll" class="primary">Roll dice</button><div class="dice" id="dice" role="group" aria-label="Rolled numbers"></div><button type="button" id="pass" class="secondary" disabled>Pass</button><span class="spacer"></span><div class="target-switch" role="group" aria-label="Castle total"><button type="button" data-target="20" aria-pressed="true">Castle 20</button><button type="button" data-target="100" aria-pressed="false">Castle 100</button></div><select id="dice-count" aria-label="Dice per turn"><option value="2">Two dice · use one</option><option value="1">One die</option></select><button type="button" id="reset" class="secondary">New game</button></div>
 <p class="msg" id="msg" role="status" aria-live="polite">Roll to start. First to claim four castles wins.</p>
 <section class="board" id="board" aria-label="Nine castles"></section>
-<details><summary>How to play</summary><ol><li>Take turns. Roll dice numbered 1–9 and use one rolled number. If neither fits, pass.</li><li>Choose any unclaimed castle and fill its next empty square. Any roll fits in square 1 or 2.</li><li>Square 3 must leave the castle on 11–19. Say the total and what you need to make 20 before tapping.</li><li>Square 4 must make exactly 20. Whoever places it claims the castle. First to four wins.</li></ol></details>
+<details><summary>How to play</summary><ol><li id="rule-dice">Take turns. Roll dice numbered 1–9 and use one rolled number. If nothing fits, pass.</li><li id="rule-first">Choose an unclaimed castle and fill its next empty square. Any roll fits in square 1 or 2.</li><li id="rule-third">Square 3 must leave the castle on 11–19. Say the total and what you need to make 20 before tapping.</li><li id="rule-last">Square 4 must make exactly 20. Whoever places it claims the castle. First to four wins.</li></ol></details>
 </main></div>
 <script>
 'use strict';
@@ -43,12 +44,37 @@ const $ = id => document.getElementById(id);
 const board = $('board');
 const tiles = [];
 const make = (tag, name, text) => {const e=document.createElement(tag);if(name)e.className=name;if(text!==undefined)e.textContent=text;return e;};
-function placement(stones, value) {
- if(!Number.isInteger(value)||value<1||value>9||stones.length>=4)return 'invalid';
- if(stones.length<2)return 'place';
+const modes={
+ 20:{sides:9,minimum:11},100:{sides:45,minimum:55}
+};
+let target=20;
+const current=()=>modes[target];
+function placement(stones, value, goal=target) {
+ const {sides,minimum}=modes[goal];
+ if(!Number.isInteger(value)||value<1||value>sides||stones.length>=4)return 'invalid';
  const total=stones.reduce((sum,stone)=>sum+stone,0)+value;
- if(stones.length===2)return total>=11&&total<=19?'place':'third';
- return total===20?'claim':'fourth';
+ if(stones.length<2){
+  const beforeThird=2-stones.length-1;
+  return goal===20||(total+(beforeThird+1)*sides>=minimum&&total+beforeThird+1<goal)?'place':'blocked';
+ }
+ if(stones.length===2)return total>=minimum&&total<goal?'place':'third';
+ return total===goal?'claim':'fourth';
+}
+const emblems=[['🥒','🥒','✨'],['🌺','🌸','✨'],['🍴','🍴','✨'],['👻','🕯️','🌫️'],['🌋','🔥','🟠'],['🦚','🪶','👑'],['🚪','🧱','💨'],['🌙','🌒','⭐'],['🪨','🪨','💫']];
+function celebrateCastle(index){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const node=tiles[index].tile,[crest,one,two]=emblems[index];
+ node.querySelector('.claim-effect')?.remove();
+ const burst=make('div','claim-effect');burst.setAttribute('aria-hidden','true');
+ burst.append(make('span','crest',crest));
+ for(let j=0;j<10;j++){
+  const a=2*Math.PI*j/10,r=63+(j%3)*9;
+  const star=make('i','',j%3===0?two:one);
+  star.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');
+  star.style.setProperty('--y',Math.round(Math.sin(a)*r*.63)+'px');
+  star.style.setProperty('--spin',(j%2?70:-70)+'deg');burst.append(star);
+ }
+ node.append(burst);setTimeout(()=>burst.remove(),1000);
 }
 function fresh(){return {player:1,rolls:[],selection:0,win:0,castles:castles.map(()=>({stones:[],owner:0}))};}
 let state=fresh();
@@ -88,7 +114,7 @@ function draw(){
  }
  for(const [i,{tile,badge,slots}] of tiles.entries()){
   const c=state.castles[i];tile.className='castle'+(c.owner?' claimed p'+c.owner:'');
-  badge.textContent=c.owner?'P'+c.owner+' · 20 ✓':'Unclaimed';
+  badge.textContent=c.owner?'P'+c.owner+' · '+target+' ✓':'Unclaimed';
   slots.forEach(({btn,value},j)=>{
    const occupied=c.stones[j]!==undefined;value.textContent=occupied?c.stones[j]:'';
    btn.disabled=!!state.win||!!c.owner||!state.rolls.length||j!==c.stones.length;
@@ -102,8 +128,8 @@ function play(index,slot){
  const c=state.castles[index], value=state.rolls[state.selection];
  if(state.win||c.owner||!state.rolls.length||slot!==c.stones.length)return;
  const result=placement(c.stones,value);
- if(result==='third'||result==='fourth'){
-  say(result==='third'?'Square 3 must leave a total between 11 and 19. Try another roll or castle.':'Square 4 must make exactly 20. Try another roll or castle.','invalid');
+ if(result==='third'||result==='fourth'||result==='blocked'){
+  say(result==='blocked'?'That stone would leave no way to finish this castle. Try another die or castle.':result==='third'?'Square 3 must leave a total between '+current().minimum+' and '+(target-1)+'. Try another roll or castle.':'Square 4 must make exactly '+target+'. Try another roll or castle.','invalid');
   const b=tiles[index].slots[slot].btn;b.classList.remove('rejected');void b.offsetWidth;b.classList.add('rejected');return;
  }
  if(result==='invalid')return;
@@ -111,21 +137,40 @@ function play(index,slot){
  if(result==='claim'){
   c.owner=state.player;
   const count=state.castles.filter(x=>x.owner===c.owner).length;
-  if(count===4){state.win=c.owner;draw();say('Player '+c.owner+' wins! Four castles claimed.','claim');$('reset').focus();return;}
-  say('Exactly 20! Player '+c.owner+' claims '+castles[index][0]+'.','claim');
+  if(count===4){state.win=c.owner;draw();celebrateCastle(index);say('Player '+c.owner+' wins! Four castles claimed.','claim');$('reset').focus();return;}
+  say('Exactly '+target+'! Player '+c.owner+' claims '+castles[index][0]+'.','claim');
  }else say('Stone placed. Player '+(3-state.player)+' can roll.');
  endTurn();
+ if(result==='claim')celebrateCastle(index);
 }
 $('roll').addEventListener('click',()=>{
  if(state.win||state.rolls.length)return;
- state.rolls=Array.from({length:mode},()=>1+Math.floor(Math.random()*9));state.selection=0;draw();
+ state.rolls=Array.from({length:mode},()=>1+Math.floor(Math.random()*current().sides));state.selection=0;draw();
  say(mode===2?'Pick either number, then tap the next square in a castle.':'Tap the next square in any castle where your number fits.');
  $('dice').firstElementChild.focus();
 });
 $('pass').addEventListener('click',()=>{if(!state.rolls.length||state.win)return;say('Player '+state.player+' passed. Player '+(3-state.player)+' can roll.');endTurn();});
 $('dice-count').addEventListener('change',e=>{if(state.rolls.length||state.win)return;mode=Number(e.target.value);draw();say('Roll to start the next turn.');});
-$('reset').addEventListener('click',()=>{if(!state.win&&(state.rolls.length||state.castles.some(c=>c.stones.length))&&!window.confirm('Start over and clear this board?'))return;state=fresh();draw();say('Roll to start. First to claim four castles wins.');$('roll').focus();});
-draw();
+function activeGame(){return !state.win&&(state.rolls.length||state.castles.some(c=>c.stones.length));}
+function clearBoard(){state=fresh();board.querySelectorAll('.claim-effect').forEach(x=>x.remove());draw();say('Roll to start. First to claim four castles wins.');}
+function titleAndRules(){
+ const {sides,minimum}=current(),label='Castle '+target;
+ $('game-title').textContent=label;document.title=label+' · Last Stone Wins';
+ document.body.classList.toggle('target100',target===100);
+ $('target-copy').textContent='Four stones. Exactly '+target+'.';
+ document.querySelectorAll('[data-target]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.target)===target)));
+ $('rule-dice').textContent='Take turns. Roll dice numbered 1–'+sides+' and use one rolled number. If nothing fits, pass.';
+ $('rule-first').textContent='Choose an unclaimed castle and fill its next empty square. '+(target===20?'Any roll fits in square 1 or 2.':'Square 2 cannot leave the castle impossible to finish.');
+ $('rule-third').textContent='Square 3 must leave the castle on '+minimum+'–'+(target-1)+'. Say the total and what you need to make '+target+' before tapping.';
+ $('rule-last').textContent='Square 4 must make exactly '+target+'. Whoever places it claims the castle. First to four wins.';
+}
+document.querySelectorAll('[data-target]').forEach(btn=>btn.addEventListener('click',()=>{
+ const next=Number(btn.dataset.target);if(next===target)return;
+ if(activeGame()&&!window.confirm('Switch to Castle '+next+' and clear this board?'))return;
+ target=next;titleAndRules();clearBoard();
+}));
+$('reset').addEventListener('click',()=>{if(activeGame()&&!window.confirm('Start over and clear this board?'))return;clearBoard();$('roll').focus();});
+titleAndRules();draw();
 </script>
 </body>
 </html>
