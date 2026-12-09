@@ -209,7 +209,17 @@
     const instructions175 = document.createElement('small');
     instructions175.textContent = 'For v1.74: back up your class, unzip this pack, and run the updater on your working game HTML.';
     release175.append(latest175, document.createElement('br'), instructions175);
-    status.replaceChildren(release175, release163, latest, version, marketInfo);
+    const clockLibrary = document.createElement('a');
+    clockLibrary.href = 'https://chatgpt.com/library';
+    clockLibrary.target = '_blank';
+    clockLibrary.rel = 'noopener noreferrer';
+    clockLibrary.textContent = 'Open ChatGPT Library';
+    clockLibrary.style.textDecoration = 'underline';
+    const clockRelease = document.createElement('p');
+    const clockTitle = document.createElement('strong');
+    clockTitle.textContent = 'Classroom Clocks · 18 designs';
+    clockRelease.append(clockTitle, document.createElement('br'), 'In your ChatGPT Library, download “Our Classroom Clocks - 18 Designs.html” and open it in Chrome or Edge. The gallery runs offline. ', clockLibrary);
+    status.replaceChildren(clockRelease, release175, release163, latest, version, marketInfo);
     gate.hidden = true;
     unlocked.hidden = false;
     latest175.focus();
