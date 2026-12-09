@@ -58,7 +58,8 @@ const cases=[
  ],
  event:{reference:'2026-11-28',days:2,start:1400,parts:[45,10]},
  explain:'Two nights after Saturday 28 November is Monday 30 November. The diagnostics ended at 12:05 am and the countdown ended at 12:15 am on Tuesday 1 December. The rocky crescent in that entry is Sable Moon. Tali’s Monday shift had a second duty block from 12:10 am to 12:35 am on Tuesday.'},
- {"id":"newyear","file":"CASE 03 / YEAR TURN","title":"The New Year distress call","brief":"A supply drone lost its heat shield and sent a distress call. The rescue team needs four coordinates.","art":"assets/case-3-distress-drone.webp","month":11,"year":2026,"clues":["The crew ran a safety check on Sunday 27 December. They run one every second day. The drone sent its call during the second check after that.","The signal scan began at 11:40 pm and ran for 25 minutes. A 20-minute emergency countdown began as soon as the scan finished. The call went out when the countdown reached zero."],"receivers":[["aurora",1420,10],["comet",1425,35],["beacon",0,20],["sable",5,30],["ember",15,45],["prism",30,55]],"logs":[["2026-12-30",5,"Stars shone through the centre of a huge ring.","beacon"],["2026-12-30",25,"A straight gantry crossed the view as a streak of light passed behind it.","comet"],["2026-12-31",5,"A dark crescent of rock filled the camera view.","sable"],["2026-12-31",25,"The camera saw a sliver of dark rock with two curved tips.","sable"],["2027-01-01",5,"A star was visible through the middle of a giant open circle.","beacon"],["2027-01-01",25,"The camera saw an orange building with six sides and a row of refinery pipes.","ember"],["2027-01-01",45,"A tall pointed crystal shone as the camera turned.","prism"],["2027-01-02",5,"A narrow tower had three prongs against the stars.","aurora"],["2027-01-02",25,"One long, straight docking frame stretched across the view.","comet"]],"schedules":[["mira","ember",[4],1415,40,20,25,"sable"],["jax","prism",[4],1420,30,15,30,"comet"],["tali","comet",[4,5],1415,40,10,30,"sable"],["bo","sable",[3,4],1415,30,20,40,"aurora"],["nix","ember",[4],1425,20,10,30,"beacon"],["vela","ember",[5],1420,25,10,30,"prism"]],"event":{"reference":"2026-12-27","days":4,"start":1420,"parts":[25,20]},"explain":"The next checks were Tuesday 29 December and Thursday 31 December. The scan crossed midnight, finishing at 12:05 am. The countdown then ended at 12:25 am on Friday 1 January 2027. The six-sided orange refinery in that log is Ember Port. Nix’s Thursday shift continued into Friday: their second duty was at Ember Port from 12:15 am to 12:45 am."}
+ {"id":"newyear","file":"CASE 03 / YEAR TURN","title":"The New Year distress call","brief":"A supply drone lost its heat shield and sent a distress call. The rescue team needs four coordinates.","art":"assets/case-3-distress-drone.webp","month":11,"year":2026,"clues":["The crew ran a safety check on Sunday 27 December. They run one every second day. The drone sent its call during the second check after that.","The signal scan began at 11:40 pm and ran for 25 minutes. A 20-minute emergency countdown began as soon as the scan finished. The call went out when the countdown reached zero."],"receivers":[["aurora",1420,10],["comet",1425,35],["beacon",0,20],["sable",5,30],["ember",15,45],["prism",30,55]],"logs":[["2026-12-30",5,"Stars shone through the centre of a huge ring.","beacon"],["2026-12-30",25,"A straight gantry crossed the view as a streak of light passed behind it.","comet"],["2026-12-31",5,"A dark crescent of rock filled the camera view.","sable"],["2026-12-31",25,"The camera saw a sliver of dark rock with two curved tips.","sable"],["2027-01-01",5,"A star was visible through the middle of a giant open circle.","beacon"],["2027-01-01",25,"The camera saw an orange building with six sides and a row of refinery pipes.","ember"],["2027-01-01",45,"A tall pointed crystal shone as the camera turned.","prism"],["2027-01-02",5,"A narrow tower had three prongs against the stars.","aurora"],["2027-01-02",25,"One long, straight docking frame stretched across the view.","comet"]],"schedules":[["mira","ember",[4],1415,40,20,25,"sable"],["jax","prism",[4],1420,30,15,30,"comet"],["tali","comet",[4,5],1415,40,10,30,"sable"],["bo","sable",[3,4],1415,30,20,40,"aurora"],["nix","ember",[4],1425,20,10,30,"beacon"],["vela","ember",[5],1420,25,10,30,"prism"]],"event":{"reference":"2026-12-27","days":4,"start":1420,"parts":[25,20]},"explain":"The next checks were Tuesday 29 December and Thursday 31 December. The scan crossed midnight, finishing at 12:05 am. The countdown then ended at 12:25 am on Friday 1 January 2027. The six-sided orange refinery in that log is Ember Port. Nix’s Thursday shift continued into Friday: their second duty was at Ember Port from 12:15 am to 12:45 am."},
+ {"id":"noon-echo","file":"CASE 04 / NOON SHIFT","title":"The noon echo","brief":"A supply pod is drifting with a cracked window. Its camera caught two possible stations in the glare, but only one receiver was listening.","month":2,"year":2027,"clues":["The first drill was Monday 1 March. Drills were planned every three days. The third drill was moved one day earlier.","The drill started at 11:35 am. The sweep took 35 minutes, the radio warmed up for 15 minutes, then the distress call went out after a final 20-minute countdown."],"receivers":[["aurora",720,750],["comet",730,760],["beacon",750,775],["sable",770,800],["ember",750,785],["prism",775,800]],"logs":[["2027-03-05",745,"A thin tower with three antenna prongs.","aurora"],["2027-03-05",765,"A six-sided refinery, orange against the stars.","ember"],["2027-03-06",765,"A single curved edge in the glare. The rest of the station was too bright to make out.",["beacon","sable"]],["2027-03-06",785,"A tall crystal with flat faces.","prism"],["2027-03-07",755,"A long, straight frame with a bright comet trail behind it.","comet"],["2027-03-07",775,"A dark rocky crescent.","sable"]],"schedules":[["mira","beacon",[5,6],690,25,10,15,"comet"],["jax","aurora",[6],725,30,10,25,"sable"],["tali","beacon",[0,6],705,25,40,30,"aurora"],["bo","prism",[6],710,40,10,25,"ember"],["nix","ember",[6],735,35,15,20,"beacon"],["vela","beacon",[0],710,20,10,30,"sable"]],"event":{"reference":"2027-03-01","days":5,"start":695,"parts":[35,15,20]},"explain":"The third drill was planned for Sunday 7 March, so it moved to Saturday 6 March. The sweep ended at 12:10 pm, the warm-up ended at 12:25 pm, and the call went out at 12:45 pm. The curved edge could be Beacon Ring or Sable Moon, but Sable Moon didn’t start listening until 12:50 pm. At Beacon Ring, Mira had finished and Tali was on break. Nix was still on their first duty (12:15 pm to 12:50 pm)."}
 ];
 const tabNames={map:'Where',clock:'Time',calendar:'Date',roster:'Who'};
 const play=one('#play'),instrument=one('#instrument'),summary=one('#summary'),feedback=one('#feedback');
@@ -75,7 +76,8 @@ const head=title=>'<div class="instrument-head"><h3>'+title+'</h3></div>';
 one('#case').innerHTML=cases.map(c=>'<option value="'+c.id+'">'+c.title+'</option>').join('');
 one('#case').addEventListener('change',e=>choose(cases.find(c=>c.id===e.target.value)));
 function choose(c){
- mission=c; tab='map'; pick={}; attempted=false; saveClock=c.id==='midnight'?1410:720; year=c.year; month=c.month;
+ mission=c; tab=c.id==='noon-echo'?'board':'map';
+ const evidenceButton=one('[data-tab="board"]');if(evidenceButton)evidenceButton.hidden=c.id!=='noon-echo'; pick={}; attempted=false; saveClock=c.id==='midnight'?1410:720; year=c.year; month=c.month;
  one('#case').value=c.id;one('#case-code').textContent=c.file;one('#case-title').textContent=c.title;one('#case-brief').textContent=c.brief;
  one('#clues').innerHTML=c.clues.map(x=>'<li><span>'+x+'</span></li>').join('');
  const oldArt=one('.case-file-art');if(oldArt)oldArt.remove();
@@ -92,6 +94,13 @@ function renderMap(){
  const lines=[[0,1],[0,2],[1,2],[1,5],[2,3],[2,4],[2,5],[3,4],[4,5]].map(([i,j])=>'<path d="M '+planets[i][2]*10+' '+planets[i][3]*5.6+' L '+planets[j][2]*10+' '+planets[j][3]*5.6+'" fill="none" stroke="#bbdcff" stroke-width="4" stroke-dasharray="9 9" opacity=".55"/>').join('');
  const windows=mission.receivers.map(([id,start,end])=>'<button type="button" class="window-record" data-planet="'+id+'"'+attr(pick.map===id)+'><strong>'+planetName(id)+'</strong><span>'+windowEnd(start)+' to '+windowEnd(end)+(end<start?' (next day)':'')+'</span><small class="station-shape">'+station(id)[6]+'</small></button>').join('');
  return head('Star map')+'<div class="map"><svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">'+starField+lines+'</svg>'+planets.map(([id,name,x,y,c1,c2,shape])=>'<button type="button" class="planet" data-planet="'+id+'"'+attr(pick.map===id)+' aria-label="'+name+': '+shape+'" style="left:'+x+'%;top:'+y+'%;--planet1:'+c1+';--planet2:'+c2+'"><i aria-hidden="true"></i><img class="station-art" src="assets/'+id+'.webp" alt=""><span>'+name+'</span></button>').join('')+'</div><div class="evidence"><h4>Receiver listening schedules</h4><p>Receivers come online at the first time and go offline at the second.</p><div class="window-list">'+windows+'</div></div>';
+}
+function renderEvidenceBoard(){
+ const logDays=[...new Set(mission.logs.map(([date])=>date))];
+ const logEntries=logDays.map(date=>'<div><strong>'+dateLabel(date)+'</strong><ul>'+mission.logs.filter(([d])=>d===date).map(([,t,description])=>'<li><b>'+timeLabel(t)+'</b> · '+description+'</li>').join('')+'</ul></div>').join('');
+ const windows=mission.receivers.map(([id,start,end])=>'<li><b>'+planetName(id)+'</b> <small>'+station(id)[6]+'</small><br>'+windowEnd(start)+'–'+windowEnd(end)+'</li>').join('');
+ const roster=mission.schedules.map(([id,last,days,start,first,rest,second,where])=>'<li><b>'+crew.find(c=>c[0]===id)[1]+'</b> · '+days.map(d=>weekShort[d]).join('/')+' '+timeLabel(start)+'<br>'+planetName(where)+' '+first+' min → break '+rest+' min → '+planetName(last)+' '+second+' min</li>').join('');
+ return head('Evidence board')+'<div class="case-evidence"><section><h4>Camera logs</h4>'+logEntries+'</section><section><h4>Receiver windows</h4><ul>'+windows+'</ul></section><section><h4>Duty roster</h4><ul>'+roster+'</ul></section></div>';
 }
 function renderClock(){
  const direction=(tick,rad)=>[Math.sin(tick*Math.PI/30)*rad,-Math.cos(tick*Math.PI/30)*rad];
@@ -141,10 +150,14 @@ function caseAnswer(caseFile){
  const minute=elapsed%1440;
  const records=caseFile.logs.filter(([d,t])=>d===date&&t===minute);
  if(records.length!==1)return null;
- const station=records[0][3], r=caseFile.receivers.find(row=>row[0]===station);
- if(!r)return null;
- const [,a,b]=r;
- if(!(a<b?minute>=a&&minute<b:minute>=a||minute<b))return null;
+ const candidates=[records[0][3]].flat().filter(id=>{
+  const r=caseFile.receivers.find(row=>row[0]===id);
+  if(!r)return false;
+  const [,a,b]=r;
+  return a<b?minute>=a&&minute<b:minute>=a||minute<b;
+ });
+ if(candidates.length!==1)return null;
+ const [station]=candidates;
  const roster=onDuty(caseFile,station,date,minute);
  return roster.length!==1?null:{map:station,clock:minute,calendar:date,roster:roster[0]};
 }
@@ -161,7 +174,7 @@ function drawSummary(){
 }
 function render(){
  many('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
- instrument.innerHTML=({map:renderMap,clock:renderClock,calendar:renderCalendar,roster:renderRoster})[tab]();
+ instrument.innerHTML=({map:renderMap,clock:renderClock,calendar:renderCalendar,roster:renderRoster,board:renderEvidenceBoard})[tab]();
  drawSummary();
 }
 function move(t){tab=t;render();instrument.querySelector('h3').setAttribute('tabindex','-1');instrument.querySelector('h3').focus({preventScroll:true});}
@@ -188,5 +201,6 @@ function check(){
  feedback.className='feedback success';feedback.innerHTML='✦ Rescue complete. All four coordinates match.<div class="answer-reason">'+mission.explain+'</div><button type="button" class="primary" data-next>Load '+(cases.indexOf(mission)<cases.length-1?'next case':'first case')+'</button>';
  return 'success';
 }
-choose(cases[0]);
+const requestedCase=new URLSearchParams(location.search).get('case');
+choose(cases.find(c=>c.id===requestedCase)||cases[0]);
 })();
