@@ -110,6 +110,17 @@
   vivariumLabel.textContent = 'Vandawoods Vivarium';
   vivariumTile.append(vivariumIcon, vivariumLabel);
   document.querySelector('#class-games .game-tiles').append(vivariumTile);
+  const hassTile = document.createElement('a');
+  hassTile.className = 'game-tile class';
+  hassTile.href = '/hass-quiz/';
+  hassTile.dataset.search = 'hass you been paying attention hybpa quiz year 3 history geography civics skills';
+  const hassIcon = document.createElement('img');
+  hassIcon.src = '/hass-quiz/icon.svg'; hassIcon.alt = '';
+  hassIcon.width = hassIcon.height = 400; hassIcon.loading = 'lazy';
+  const hassLabel = document.createElement('span');
+  hassLabel.textContent = 'HASS You Been Paying Attention?';
+  hassTile.append(hassIcon, hassLabel);
+  document.querySelector('#class-games .game-tiles').append(hassTile);
   const cards = [...document.querySelectorAll('#class-games .game-tile')];
   search.addEventListener('input', () => {
     const term = search.value.trim().toLowerCase(); let count = 0;

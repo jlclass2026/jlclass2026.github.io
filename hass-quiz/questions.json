@@ -1,0 +1,1202 @@
+[
+  {
+    "topic": "Civics",
+    "question": "Why do swimmers wait for the lifeguard’s signal before racing?",
+    "choices": [
+      "So the race can start safely and fairly",
+      "So the water stays cold",
+      "So nobody needs swimming lessons",
+      "So the loudest person can go first"
+    ],
+    "answer": 0,
+    "explanation": "A shared start rule protects swimmers and gives everyone a fair chance."
+  },
+  {
+    "topic": "Civics",
+    "question": "At the school library books must be returned by Friday. Who would usually help set and explain that rule?",
+    "choices": [
+      "The school and its library staff",
+      "A bus driver on another route",
+      "A nearby sports club",
+      "A group of shoppers"
+    ],
+    "answer": 0,
+    "explanation": "The school and library staff manage how their shared books are borrowed."
+  },
+  {
+    "topic": "Civics",
+    "question": "A park sign says “Keep dogs on a lead here”. What might happen if the rule is ignored?",
+    "choices": [
+      "A dog could run up to people or wildlife",
+      "The park’s paths would become longer",
+      "The sign would no longer belong to the council",
+      "Every dog would leave the park safely"
+    ],
+    "answer": 0,
+    "explanation": "A lead helps keep dogs, visitors and wildlife safer around one another."
+  },
+  {
+    "topic": "Civics",
+    "question": "What makes a class rule fairer?",
+    "choices": [
+      "It applies to everyone in the same situation",
+      "It gives the quickest students two turns",
+      "It is only explained to some students",
+      "It changes depending on who asks"
+    ],
+    "answer": 0,
+    "explanation": "People in the same situation should be treated in the same way."
+  },
+  {
+    "topic": "Civics",
+    "question": "Which group would usually decide the safety rules for its own netball training?",
+    "choices": [
+      "The netball club and its coaches",
+      "The town library staff",
+      "A class at another school",
+      "A shop selling balls"
+    ],
+    "answer": 0,
+    "explanation": "The people responsible for the activity normally set and explain its rules."
+  },
+  {
+    "topic": "Civics",
+    "question": "What is the best reason for a rule to stay behind the line at a station?",
+    "choices": [
+      "It keeps people away from moving trains",
+      "It helps people choose the same train",
+      "It stops the station from getting noisy",
+      "It helps passengers find their tickets"
+    ],
+    "answer": 0,
+    "explanation": "The line marks a safe place to wait."
+  },
+  {
+    "topic": "Civics",
+    "question": "A class chooses a name. Reef gets 9 votes, Banksia gets 7 and Marri gets 5. If the most votes wins, what is chosen?",
+    "choices": [
+      "Reef",
+      "Banksia",
+      "Marri",
+      "No name can win"
+    ],
+    "answer": 0,
+    "explanation": "Nine is the greatest number of votes."
+  },
+  {
+    "topic": "Civics",
+    "question": "What makes a class vote democratic?",
+    "choices": [
+      "Everyone who is eligible can have an equal say",
+      "Each group leader gets as many votes as they want",
+      "The most popular student chooses the winner",
+      "The options aren’t shared until voting ends"
+    ],
+    "answer": 0,
+    "explanation": "A fair vote gives each eligible person an equal vote and a chance to participate."
+  },
+  {
+    "topic": "Civics",
+    "question": "A committee hears ideas and reaches a decision everyone can accept. What has it done?",
+    "choices": [
+      "Reached agreement through discussion",
+      "Asked one person to decide without listening",
+      "Run a secret ballot",
+      "Passed the decision to another group"
+    ],
+    "answer": 0,
+    "explanation": "Voting is one way to decide; talking until people can agree is another."
+  },
+  {
+    "topic": "Civics",
+    "question": "What is an example of actively contributing to your local community?",
+    "choices": [
+      "Helping at a supervised beach clean-up",
+      "Reading about a clean-up but leaving litter behind",
+      "Watching a video of someone else tidying",
+      "Walking past a sign asking for volunteers"
+    ],
+    "answer": 0,
+    "explanation": "Taking part in a clean-up is an action that can help a shared place."
+  },
+  {
+    "topic": "Civics",
+    "question": "Why might someone join a community garden?",
+    "choices": [
+      "To grow food and work with neighbours",
+      "To stop people from meeting each other",
+      "To make the garden private for one member",
+      "To avoid learning from other people"
+    ],
+    "answer": 0,
+    "explanation": "Group projects often help people learn, make friends and contribute."
+  },
+  {
+    "topic": "Civics",
+    "question": "Which action helps more people use a community event?",
+    "choices": [
+      "Provide a clear, wide path to the activities",
+      "Put every activity at the top of narrow steps",
+      "Write the opening time inside a locked gate",
+      "Keep the directions secret until people arrive"
+    ],
+    "answer": 0,
+    "explanation": "A clear route makes it easier for more people to join in."
+  },
+  {
+    "topic": "Civics",
+    "question": "A new player comes to the weekend football group. Which action helps them belong?",
+    "choices": [
+      "Explain the drill and invite them to join a team",
+      "Wait for them to work everything out alone",
+      "Ask them to watch all season",
+      "Let them join only if they already know someone"
+    ],
+    "answer": 0,
+    "explanation": "Explaining and inviting help someone participate."
+  },
+  {
+    "topic": "Civics",
+    "question": "Why do some neighbours volunteer at a food pantry?",
+    "choices": [
+      "To help people get food and support",
+      "To make food harder to find",
+      "To choose what everyone must eat",
+      "To replace every shop in town"
+    ],
+    "answer": 0,
+    "explanation": "Community groups can meet needs by working together."
+  },
+  {
+    "topic": "Civics",
+    "question": "Who benefits when students care for a shared school garden?",
+    "choices": [
+      "The students and the people who enjoy the garden",
+      "Only the first student who plants a seed",
+      "Only people who work for the council",
+      "Only people who see photos from far away"
+    ],
+    "answer": 0,
+    "explanation": "Participation can benefit the person helping as well as the wider group."
+  },
+  {
+    "topic": "Civics",
+    "question": "A playground group wants a new rule to stop people being left out. What helps most?",
+    "choices": [
+      "Hear from students who are often left out",
+      "Ask only the students who already get every turn",
+      "Copy a rule for quiet reading",
+      "Choose the rule before discussing the problem"
+    ],
+    "answer": 0,
+    "explanation": "Listening helps a group understand who the rule may affect."
+  },
+  {
+    "topic": "Civics",
+    "question": "How can a Year 3 class have a say about a damaged park bench?",
+    "choices": [
+      "Write to the local council with a photo and clear request",
+      "Remove the bench without telling anyone",
+      "Vote on a new name for the park",
+      "Ask a different town to change its park"
+    ],
+    "answer": 0,
+    "explanation": "A class can describe a local issue to the group that can act."
+  },
+  {
+    "topic": "Civics",
+    "question": "A community hall asks users to leave chairs ready for the next group. Why?",
+    "choices": [
+      "Different groups can share the hall more easily",
+      "The first group can choose all future bookings",
+      "The chairs will no longer need cleaning",
+      "The next group will have to start later"
+    ],
+    "answer": 0,
+    "explanation": "Shared rules help people care for spaces others use."
+  },
+  {
+    "topic": "Civics",
+    "question": "Which consequence is most closely linked to returning sports gear to the wrong place?",
+    "choices": [
+      "The next class might not find it",
+      "The sports oval could get smaller",
+      "The school day would become shorter",
+      "The gear would be cleaner"
+    ],
+    "answer": 0,
+    "explanation": "Rules have reasons, and consequences are often connected to those reasons."
+  },
+  {
+    "topic": "Civics",
+    "question": "A group paints a mural on its community hall with permission. What is one benefit for the people who help?",
+    "choices": [
+      "They can learn skills and connect with neighbours",
+      "They can keep other groups out of the hall",
+      "They get to change every building in the area",
+      "They no longer need to listen to others"
+    ],
+    "answer": 0,
+    "explanation": "Volunteering can build skills and make people feel connected."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which city is the capital of Western Australia?",
+    "choices": [
+      "Perth",
+      "Albany",
+      "Darwin",
+      "Adelaide"
+    ],
+    "answer": 0,
+    "explanation": "Perth is the capital of WA. Albany is a regional centre."
+  },
+  {
+    "topic": "Geography",
+    "question": "A ferry from mainland Victoria to Tasmania crosses which stretch of water?",
+    "choices": [
+      "Bass Strait",
+      "Torres Strait",
+      "Swan River",
+      "Indian Ocean"
+    ],
+    "answer": 0,
+    "explanation": "Bass Strait separates Tasmania from mainland Australia."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which pair puts the state and its capital together correctly?",
+    "choices": [
+      "Queensland — Brisbane",
+      "Victoria — Hobart",
+      "Tasmania — Melbourne",
+      "South Australia — Sydney"
+    ],
+    "answer": 0,
+    "explanation": "Brisbane is Queensland’s capital. Check the other pairs on a map."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which city is the national capital and is in the Australian Capital Territory?",
+    "choices": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Brisbane"
+    ],
+    "answer": 0,
+    "explanation": "Canberra is the capital city of Australia and is in the ACT."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which pair puts a territory and its capital together correctly?",
+    "choices": [
+      "Northern Territory — Darwin",
+      "Northern Territory — Broome",
+      "Australian Capital Territory — Adelaide",
+      "Australian Capital Territory — Hobart"
+    ],
+    "answer": 0,
+    "explanation": "Darwin is the capital of the Northern Territory."
+  },
+  {
+    "topic": "Geography",
+    "question": "If you visit the capital of South Australia, which city are you in?",
+    "choices": [
+      "Adelaide",
+      "Perth",
+      "Melbourne",
+      "Sydney"
+    ],
+    "answer": 0,
+    "explanation": "Adelaide is South Australia's capital. It lies on the coast beside Gulf St Vincent."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which capital city would a visitor label in Victoria?",
+    "choices": [
+      "Melbourne",
+      "Hobart",
+      "Canberra",
+      "Brisbane"
+    ],
+    "answer": 0,
+    "explanation": "Melbourne is the capital of Victoria, near the south-eastern edge of the mainland."
+  },
+  {
+    "topic": "Geography",
+    "question": "Sydney is a capital city on the east coast. Which state is it in?",
+    "choices": [
+      "New South Wales",
+      "Queensland",
+      "Victoria",
+      "South Australia"
+    ],
+    "answer": 0,
+    "explanation": "Sydney is the capital of New South Wales."
+  },
+  {
+    "topic": "Geography",
+    "question": "A visitor sails up the River Derwent to Tasmania’s capital. Where do they arrive?",
+    "choices": [
+      "Hobart",
+      "Melbourne",
+      "Canberra",
+      "Adelaide"
+    ],
+    "answer": 0,
+    "explanation": "Hobart, on the River Derwent, is the capital of the island state of Tasmania."
+  },
+  {
+    "topic": "Geography",
+    "question": "On a map of WA, which place would you look for on the north-west coast?",
+    "choices": [
+      "Broome",
+      "Albany",
+      "Bunbury",
+      "Kalgoorlie–Boulder"
+    ],
+    "answer": 0,
+    "explanation": "Broome is in the Kimberley, on WA’s north-west coast."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which of these WA regional centres is inland, in the Goldfields?",
+    "choices": [
+      "Kalgoorlie–Boulder",
+      "Bunbury",
+      "Geraldton",
+      "Albany"
+    ],
+    "answer": 0,
+    "explanation": "Kalgoorlie–Boulder is inland; the other three are on the coast."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which WA regional centre is on the south coast?",
+    "choices": [
+      "Albany",
+      "Broome",
+      "Karratha",
+      "Geraldton"
+    ],
+    "answer": 0,
+    "explanation": "Albany is on the south coast, far south of the other choices."
+  },
+  {
+    "topic": "Geography",
+    "question": "Where would a visitor find the Great Barrier Reef?",
+    "choices": [
+      "Off the Queensland coast",
+      "Across the middle of WA",
+      "Up a river near Hobart",
+      "Along Victoria’s western border"
+    ],
+    "answer": 0,
+    "explanation": "The reef is off north-east Australia, in the Coral Sea."
+  },
+  {
+    "topic": "Geography",
+    "question": "What is the Great Dividing Range?",
+    "choices": [
+      "A chain of mountains and highlands in eastern Australia",
+      "A coral reef off northern Queensland",
+      "A desert in the west of Australia",
+      "A long river flowing through Perth"
+    ],
+    "answer": 0,
+    "explanation": "It is a series of mountains and highlands running along the east of the continent."
+  },
+  {
+    "topic": "Geography",
+    "question": "What kind of natural feature is the Murray?",
+    "choices": [
+      "A river",
+      "A mountain range",
+      "A desert",
+      "A reef"
+    ],
+    "answer": 0,
+    "explanation": "The Murray is a major river in south-eastern Australia."
+  },
+  {
+    "topic": "Geography",
+    "question": "A place has thick vegetation, tall trees and very high rainfall. Which feature best matches it?",
+    "choices": [
+      "A rainforest",
+      "A dry desert",
+      "An open salt lake",
+      "A coral reef"
+    ],
+    "answer": 0,
+    "explanation": "High rainfall supports the thick growth found in rainforests."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which feature is the Great Victoria Desert?",
+    "choices": [
+      "A dry inland region that stretches across WA and South Australia",
+      "A mountain chain between Sydney and Brisbane",
+      "An island south of Melbourne",
+      "A tropical forest on the north-east coast"
+    ],
+    "answer": 0,
+    "explanation": "The Great Victoria Desert stretches across parts of WA and South Australia."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which of these is a built feature?",
+    "choices": [
+      "A bridge crossing a river",
+      "A river bend",
+      "A rocky headland",
+      "A sand dune"
+    ],
+    "answer": 0,
+    "explanation": "Bridges are constructed by people; the other features form naturally."
+  },
+  {
+    "topic": "Geography",
+    "question": "Why might a map of Aboriginal language groups look different from a map of states and territories?",
+    "choices": [
+      "They show different kinds of areas and boundaries",
+      "Language groups and surveyed borders are the same thing",
+      "State borders were drawn to show where languages change",
+      "Only the state map is about real places"
+    ],
+    "answer": 0,
+    "explanation": "Language-group maps and maps of government borders answer different questions."
+  },
+  {
+    "topic": "Geography",
+    "question": "On one map a state border cuts through a language area. What does this show?",
+    "choices": [
+      "A language area can extend across a state border",
+      "State borders mark the end of every language",
+      "The map has to be wrong",
+      "Speaking a language moves the state border"
+    ],
+    "answer": 0,
+    "explanation": "A modern surveyed boundary does not define a language group's Country."
+  },
+  {
+    "topic": "Geography",
+    "question": "Why might two maps show slightly different edges for the same language area?",
+    "choices": [
+      "A map is a guide and cannot show every relationship to Country",
+      "Only the map with the thickest lines can be right",
+      "All language areas use precisely surveyed fences",
+      "Language groups never have connections beyond a line"
+    ],
+    "answer": 0,
+    "explanation": "Language maps give an overview; local knowledge and relationships are not always shown as exact lines."
+  },
+  {
+    "topic": "Geography",
+    "question": "Whose knowledge should you prioritise to learn the local First Nations name for a place?",
+    "choices": [
+      "Local Traditional Owners or resources they endorse",
+      "A tourist’s uncredited social media post",
+      "The first suggestion from someone who has never been there",
+      "Any overseas map that shows the street"
+    ],
+    "answer": 0,
+    "explanation": "Traditional Owners have authority to share names and knowledge of their Country or Place."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which country is just north of Australia, across Torres Strait?",
+    "choices": [
+      "Papua New Guinea",
+      "New Zealand",
+      "Fiji",
+      "Japan"
+    ],
+    "answer": 0,
+    "explanation": "Papua New Guinea shares an island with part of Indonesia and lies just north of Australia."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which neighbouring country is made up of many islands north of Australia, including Bali?",
+    "choices": [
+      "Indonesia",
+      "New Zealand",
+      "Papua New Guinea",
+      "Fiji"
+    ],
+    "answer": 0,
+    "explanation": "Bali is one of the many islands of Indonesia."
+  },
+  {
+    "topic": "Geography",
+    "question": "In which direction would you travel from Australia to reach New Zealand?",
+    "choices": [
+      "South-east",
+      "North-west",
+      "Due west",
+      "Due north"
+    ],
+    "answer": 0,
+    "explanation": "A map shows New Zealand to the south-east of Australia, across the Tasman Sea."
+  },
+  {
+    "topic": "Geography",
+    "question": "Timor-Leste shares an island with part of which country?",
+    "choices": [
+      "Indonesia",
+      "Australia",
+      "Fiji",
+      "New Zealand"
+    ],
+    "answer": 0,
+    "explanation": "Timor-Leste and part of Indonesia are on the island of Timor."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which comparison is about natural features?",
+    "choices": [
+      "Both Australia and New Zealand have mountain ranges",
+      "Both countries have airports",
+      "People in both countries use schools",
+      "Both countries have busy shopping streets"
+    ],
+    "answer": 0,
+    "explanation": "Mountains form naturally. Airports, schools and shopping streets are human features."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which comparison describes human features of two neighbouring countries?",
+    "choices": [
+      "Perth and Jakarta both have busy streets and buildings",
+      "Perth and Jakarta both have rain",
+      "Australia and Indonesia both have beaches",
+      "Australia and Indonesia both have mountains"
+    ],
+    "answer": 0,
+    "explanation": "Streets and buildings are examples of human features."
+  },
+  {
+    "topic": "Geography",
+    "question": "A friend says, “It rained in Darwin today, so Darwin has a rainy climate.” What information is missing?",
+    "choices": [
+      "What the weather is usually like there over many years",
+      "The name of the street where they saw the rain",
+      "How many people were outside at the time",
+      "The cost of an umbrella that day"
+    ],
+    "answer": 0,
+    "explanation": "Weather is what happens at a time. Climate describes patterns over many years."
+  },
+  {
+    "topic": "Geography",
+    "question": "One town has 120 rainy days a year, another 30. Which comparison does this support?",
+    "choices": [
+      "The first town usually has more rainy days",
+      "The first town gets exactly four times more rain",
+      "It never rains in the second town",
+      "Both towns are equally rainy"
+    ],
+    "answer": 0,
+    "explanation": "The figures count rainy days, not the amount of rain."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which best describes a link between people in Australia and Indonesia?",
+    "choices": [
+      "People travel between the countries for holidays and family visits",
+      "The countries use the same state boundaries",
+      "The countries are on the same island",
+      "Everyone in both countries speaks the same languages"
+    ],
+    "answer": 0,
+    "explanation": "We are connected in many ways, including travel and family relationships."
+  },
+  {
+    "topic": "Geography",
+    "question": "Which state shares a border with Western Australia along part of its eastern edge?",
+    "choices": [
+      "South Australia",
+      "Queensland",
+      "Victoria",
+      "Tasmania"
+    ],
+    "answer": 0,
+    "explanation": "WA borders South Australia and the Northern Territory."
+  },
+  {
+    "topic": "Geography",
+    "question": "Two children describe the same coastal town: one loves the waves and one finds them scary. What does that show?",
+    "choices": [
+      "People can feel differently about the same place",
+      "One must have visited a different town",
+      "All beaches affect people in the same way",
+      "Only one child could have noticed the waves"
+    ],
+    "answer": 0,
+    "explanation": "Experiences shape how different people see a place."
+  },
+  {
+    "topic": "Geography",
+    "question": "In a small farming settlement most buildings are spread out. In a city many buildings are close together. What is being compared?",
+    "choices": [
+      "Patterns of settlement",
+      "Ancient language boundaries",
+      "How the same street got its name",
+      "The number of rainy days"
+    ],
+    "answer": 0,
+    "explanation": "Settlement means the places and patterns in which people live."
+  },
+  {
+    "topic": "History",
+    "question": "A 1950 photo shows a tram at a Fremantle street corner. A recent photo shows a bus there. Which feature changed?",
+    "choices": [
+      "The kind of public transport shown",
+      "Whether the corner is in Fremantle",
+      "Whether there is a street corner",
+      "The date of the older photo"
+    ],
+    "answer": 0,
+    "explanation": "This evidence shows a different kind of public transport at the same place."
+  },
+  {
+    "topic": "History",
+    "question": "A market used the same hall in 1980 and today. Which detail shows continuity?",
+    "choices": [
+      "The market uses the same hall",
+      "Stallholders use a new way to take payments",
+      "The stalls sell some different goods",
+      "The opening time is now an hour later"
+    ],
+    "answer": 0,
+    "explanation": "Continuity means something has stayed the same over time."
+  },
+  {
+    "topic": "History",
+    "question": "A 1940 school photo shows chalkboards. A 2026 photo shows digital boards. Each photo shows desks. What continued?",
+    "choices": [
+      "Students still used desks",
+      "Students still used the same digital boards",
+      "Students used the same kind of board",
+      "Both photos were taken in 1940"
+    ],
+    "answer": 0,
+    "explanation": "One part of school changed, but another stayed the same."
+  },
+  {
+    "topic": "History",
+    "question": "Which pair of sources could show how a park changed?",
+    "choices": [
+      "A dated park plan from long ago and a current map of the same park",
+      "Two photos of the park taken this morning",
+      "A menu and a sports fixture from one weekend",
+      "Two plans of different parks made on the same day"
+    ],
+    "answer": 0,
+    "explanation": "To find change over time, compare the same place at different dates."
+  },
+  {
+    "topic": "History",
+    "question": "How can a new railway affect a town?",
+    "choices": [
+      "It can change how people travel to work and visit other places",
+      "It always moves the state border",
+      "It stops roads from having any purpose",
+      "It means the town no longer has a past"
+    ],
+    "answer": 0,
+    "explanation": "Transport changes can affect how people live and move."
+  },
+  {
+    "topic": "History",
+    "question": "What is an example of an Italian migrant contribution visible in a town?",
+    "choices": [
+      "Families opened shops offering foods and recipes from Italy",
+      "Rain made new channels in a river bank",
+      "Council printed a new bus timetable",
+      "The town put up signs showing distances"
+    ],
+    "answer": 0,
+    "explanation": "Food businesses can show how people bring traditions and skills into their community."
+  },
+  {
+    "topic": "History",
+    "question": "A town has a mosque, a Buddhist temple and several churches. What can these buildings help show?",
+    "choices": [
+      "Different communities have helped shape the town",
+      "Everyone in the town shares the same faith",
+      "Each building was put there by the same group",
+      "Nobody's traditions affect the places they live"
+    ],
+    "answer": 0,
+    "explanation": "Places of worship can reflect the contributions and needs of different communities."
+  },
+  {
+    "topic": "History",
+    "question": "Which comparison helps explain how people have shaped Fremantle and another town?",
+    "choices": [
+      "Compare what different groups brought to each town, such as shops, festivals and trades",
+      "Count the rainy days in only one of the towns",
+      "Find the speed limit of a single street",
+      "Name Australia's states without looking at either town"
+    ],
+    "answer": 0,
+    "explanation": "Comparing contributions helps explain the character of each place."
+  },
+  {
+    "topic": "History",
+    "question": "A festival started by one cultural group now welcomes the whole area. What is a reasonable conclusion?",
+    "choices": [
+      "People can share traditions beyond the group that started them",
+      "The original group no longer celebrates it",
+      "Every visitor celebrates the festival at home",
+      "Every cultural festival has the same origins"
+    ],
+    "answer": 0,
+    "explanation": "Public celebrations can bring people from different backgrounds together."
+  },
+  {
+    "topic": "History",
+    "question": "Why keep records of a long-running community gathering?",
+    "choices": [
+      "They help people see what was important then and what still matters now",
+      "They show that a place can never change",
+      "They prove that all people felt the same",
+      "They make up for not speaking with anyone in the community"
+    ],
+    "answer": 0,
+    "explanation": "Records let us track what people did and how traditions have changed."
+  },
+  {
+    "topic": "History",
+    "question": "What does it mean to commemorate an event?",
+    "choices": [
+      "To remember and honour it",
+      "To copy a country’s map",
+      "To decide nobody should discuss it",
+      "To write an advertisement about it"
+    ],
+    "answer": 0,
+    "explanation": "A commemoration remembers an important person, group or event."
+  },
+  {
+    "topic": "History",
+    "question": "Why do Australians observe Anzac Day on 25 April?",
+    "choices": [
+      "The date marks the 1915 Gallipoli landing and is used to remember service and sacrifice",
+      "It marks when Australia became a federation",
+      "It marks the first day of spring",
+      "It marks the opening of parliament in Canberra"
+    ],
+    "answer": 0,
+    "explanation": "The day began in remembrance of Gallipoli and now honours Australians who have served more widely."
+  },
+  {
+    "topic": "History",
+    "question": "What can laying a wreath at an Anzac Day service show?",
+    "choices": [
+      "Respect and remembrance",
+      "The start of a competition",
+      "That everyone is going to a party",
+      "That someone is choosing a new leader"
+    ],
+    "answer": 0,
+    "explanation": "A wreath is a symbol people use to honour and remember."
+  },
+  {
+    "topic": "History",
+    "question": "Why is National Sorry Day observed?",
+    "choices": [
+      "To remember and acknowledge the Stolen Generations and their families",
+      "To mark the opening of a school term",
+      "To remember the start of a sports competition",
+      "To celebrate the first fleet of planes"
+    ],
+    "answer": 0,
+    "explanation": "It acknowledges the forced removal of Aboriginal and Torres Strait Islander children and the effects on families."
+  },
+  {
+    "topic": "History",
+    "question": "What does NAIDOC Week recognise and celebrate?",
+    "choices": [
+      "The histories, cultures and achievements of Aboriginal and Torres Strait Islander peoples",
+      "Only the names of capital cities",
+      "Only the opening of a particular sports ground",
+      "European settlement and nothing else"
+    ],
+    "answer": 0,
+    "explanation": "NAIDOC Week celebrates the history, cultures and achievements of Australia's First Peoples."
+  },
+  {
+    "topic": "History",
+    "question": "Why might people feel differently about 26 January?",
+    "choices": [
+      "They connect the date with different histories and experiences, including the harms of colonisation",
+      "The date falls in different seasons across the country",
+      "Every person learns exactly the same family story",
+      "It has no historical meaning for anyone"
+    ],
+    "answer": 0,
+    "explanation": "Understanding differing perspectives is part of investigating significant days."
+  },
+  {
+    "topic": "History",
+    "question": "What does the black part of the Aboriginal Flag represent?",
+    "choices": [
+      "Aboriginal peoples",
+      "The night sky alone",
+      "Australia’s biggest rivers",
+      "The Australian states"
+    ],
+    "answer": 0,
+    "explanation": "In the Aboriginal Flag, black represents Aboriginal peoples, red represents earth, and the yellow circle represents the sun."
+  },
+  {
+    "topic": "History",
+    "question": "What do the five points of the star on the Torres Strait Islander Flag represent?",
+    "choices": [
+      "The five major island groups of the Torres Strait",
+      "Five Australian state capitals",
+      "Five seas around Australia",
+      "Five years since the flag was first made"
+    ],
+    "answer": 0,
+    "explanation": "The star represents the five major island groups; it also recalls navigation."
+  },
+  {
+    "topic": "History",
+    "question": "How can a symbol help people remember something?",
+    "choices": [
+      "Its meaning can remind people of a shared story or event",
+      "It shows the full history without needing an explanation",
+      "It makes everyone have the same opinion",
+      "It replaces the need for any historical evidence"
+    ],
+    "answer": 0,
+    "explanation": "Symbols carry meanings that communities learn and share."
+  },
+  {
+    "topic": "History",
+    "question": "Why do some neighbours sing at a doorway during Las Posadas?",
+    "choices": [
+      "They reenact Mary and Joseph asking for shelter",
+      "They are starting a new school year",
+      "They are choosing the market’s name",
+      "They are welcoming the first day of summer"
+    ],
+    "answer": 0,
+    "explanation": "The procession and doorstep singing help retell a Christian story."
+  },
+  {
+    "topic": "History",
+    "question": "What could link Perth’s Christmas Lights Trail and Dresden’s Christmas market?",
+    "choices": [
+      "Both invite people to gather in public around Christmas",
+      "Both have been held since 1434",
+      "Both happen during a summer holiday in the same season",
+      "Both teach everyone to follow the same tradition at home"
+    ],
+    "answer": 0,
+    "explanation": "The two gatherings have different histories and climates but both bring visitors together."
+  },
+  {
+    "topic": "History",
+    "question": "Which festival is often called a festival of lights and is celebrated by many Hindu, Sikh and Jain communities?",
+    "choices": [
+      "Diwali",
+      "Hanukkah",
+      "Lunar New Year",
+      "Anzac Day"
+    ],
+    "answer": 0,
+    "explanation": "Different communities have their own stories and traditions for Diwali."
+  },
+  {
+    "topic": "History",
+    "question": "During which Jewish festival do many families light candles on a special lamp over eight nights?",
+    "choices": [
+      "Hanukkah",
+      "Diwali",
+      "Ramadan",
+      "Las Posadas"
+    ],
+    "answer": 0,
+    "explanation": "Hanukkah is often called the Jewish Festival of Lights."
+  },
+  {
+    "topic": "History",
+    "question": "Which occasion marks the start of a new year in some East and South-East Asian traditions?",
+    "choices": [
+      "Lunar New Year",
+      "Bastille Day",
+      "Anzac Day",
+      "Thanksgiving"
+    ],
+    "answer": 0,
+    "explanation": "Lunar New Year is observed in many communities and customs vary by place and family."
+  },
+  {
+    "topic": "History",
+    "question": "A source says a celebration was different in two families. What should a historian say?",
+    "choices": [
+      "Families can share a celebration without sharing every custom",
+      "One family must have celebrated the wrong event",
+      "All people from one country have identical customs",
+      "The event must have disappeared from both communities"
+    ],
+    "answer": 0,
+    "explanation": "Customs can vary among families, places and generations."
+  },
+  {
+    "topic": "Skills",
+    "question": "Before researching a suburb, what belongs in the K column of a Know–Want to know–Learned chart?",
+    "choices": [
+      "What you think you already know",
+      "The answers you find at the end",
+      "A list of questions you haven't asked",
+      "The final title for your report"
+    ],
+    "answer": 0,
+    "explanation": "Starting with what you already know helps you choose what to investigate."
+  },
+  {
+    "topic": "Skills",
+    "question": "Which would be the strongest focus question for a study of local transport?",
+    "choices": [
+      "How did transport near our school change in the last 50 years?",
+      "What is everything about our suburb?",
+      "Is transport good?",
+      "What should I draw today?"
+    ],
+    "answer": 0,
+    "explanation": "A focused question names an idea, place and time period you can investigate."
+  },
+  {
+    "topic": "Skills",
+    "question": "You are researching where WA ports are located. What is your best first source?",
+    "choices": [
+      "A map showing WA ports",
+      "A story about someone's pet",
+      "A school lunch menu",
+      "A festival poster without a map"
+    ],
+    "answer": 0,
+    "explanation": "A relevant map can show locations directly."
+  },
+  {
+    "topic": "Skills",
+    "question": "What would be a useful combination for investigating how a town festival changed?",
+    "choices": [
+      "An old program, a current program and an interview with an organiser",
+      "Three copies of the same current program",
+      "The current weather report and a timetable from another town",
+      "Three photos of different events taken on one day"
+    ],
+    "answer": 0,
+    "explanation": "Different sources can show what changed and help you check your observations."
+  },
+  {
+    "topic": "Skills",
+    "question": "You interview someone about their childhood for a project. What should you do before sharing their recording?",
+    "choices": [
+      "Ask for their permission",
+      "Remove their name and share it without asking",
+      "Post it because you made the recording",
+      "Ask a different person to approve it"
+    ],
+    "answer": 0,
+    "explanation": "Asking permission respects the person who shared their story."
+  },
+  {
+    "topic": "Skills",
+    "question": "What do you write next to a fact taken from a museum website?",
+    "choices": [
+      "The name of the website it came from",
+      "A friend's name instead",
+      "Only the time you copied the fact",
+      "Nothing, if you put it in different words"
+    ],
+    "answer": 0,
+    "explanation": "Acknowledging your source lets other people see where the information came from."
+  },
+  {
+    "topic": "Skills",
+    "question": "What is a useful way to record facts comparing two towns?",
+    "choices": [
+      "A table with the same categories for both towns",
+      "A list of unrelated numbers",
+      "A drawing with no notes",
+      "Two texts about different subjects"
+    ],
+    "answer": 0,
+    "explanation": "Using the same categories makes a comparison easier to check."
+  },
+  {
+    "topic": "Skills",
+    "question": "Which source is strongest for checking when a town's library opened?",
+    "choices": [
+      "A dated opening notice in the library archive",
+      "A recent comment saying “ages ago”",
+      "A photo of a person reading outside",
+      "A map showing only the building"
+    ],
+    "answer": 0,
+    "explanation": "A dated opening notice gives direct evidence of the opening."
+  },
+  {
+    "topic": "Skills",
+    "question": "Put these in order from earliest to latest: library added in 2004, school opened in 1962, playground rebuilt in 2018.",
+    "choices": [
+      "School opened → library added → playground rebuilt",
+      "Playground rebuilt → library added → school opened",
+      "Library added → school opened → playground rebuilt",
+      "School opened → playground rebuilt → library added"
+    ],
+    "answer": 0,
+    "explanation": "A timeline orders events by year: 1962, 2004, then 2018."
+  },
+  {
+    "topic": "Skills",
+    "question": "Which statement is an opinion?",
+    "choices": [
+      "Our park has the best playground in WA",
+      "The park has three swings",
+      "The park opened on a Saturday",
+      "Two paths cross at the fountain"
+    ],
+    "answer": 0,
+    "explanation": "“Best” is a judgment. The other statements can be checked."
+  },
+  {
+    "topic": "Skills",
+    "question": "One reader says the renovated library is too noisy. Another says the new group space helps them learn. What do these comments show?",
+    "choices": [
+      "Two points of view about the same change",
+      "That nobody uses the library",
+      "That the group space has no effect",
+      "That one of the comments is not about the library"
+    ],
+    "answer": 0,
+    "explanation": "People can have different experiences and priorities."
+  },
+  {
+    "topic": "Skills",
+    "question": "Which format best shows when a suburb gained a bridge, sports oval and a swimming pool?",
+    "choices": [
+      "A timeline with dates",
+      "A map with no dates",
+      "A list sorted by the first letter of each place",
+      "A story made up by a classmate"
+    ],
+    "answer": 0,
+    "explanation": "A timeline makes the order of events easy to see."
+  },
+  {
+    "topic": "Skills",
+    "question": "The library tally shows 18 visits Monday, 12 Tuesday and 20 Wednesday. Which statement is supported?",
+    "choices": [
+      "More visits were counted Wednesday than on either other day",
+      "Every visitor came on all three days",
+      "Monday always gets the most visits",
+      "Wednesday had exactly twice Tuesday's visits"
+    ],
+    "answer": 0,
+    "explanation": "Twenty is the largest count. The tally cannot tell us who visited or what happens every week."
+  },
+  {
+    "topic": "Skills",
+    "question": "A map marks three footpaths and one road nearby. What can you learn from it?",
+    "choices": [
+      "Where the paths and road run",
+      "Why families chose to live there",
+      "What the place sounded like last night",
+      "How many people walked there on Tuesday"
+    ],
+    "answer": 0,
+    "explanation": "A map can show locations; it doesn't necessarily explain motives or record visits."
+  },
+  {
+    "topic": "Skills",
+    "question": "Two photos show a hall at the same address, in 1960 and today. What's the strongest claim if the photos show the same distinctive window?",
+    "choices": [
+      "The distinctive window looks the same in both photos",
+      "Nobody has changed the inside of the hall",
+      "The same person took both photos",
+      "Everyone used the hall in the same way"
+    ],
+    "answer": 0,
+    "explanation": "State only what your evidence supports. The inside and people's activities aren't shown."
+  },
+  {
+    "topic": "Skills",
+    "question": "A school survey finds some pupils want shade and others want a place to kick a ball. What should the class do first?",
+    "choices": [
+      "Discuss both needs before comparing possible plans",
+      "Pick the proposal of the first person who speaks",
+      "Design a solution without looking at the survey",
+      "Hide the answers that don't fit the first plan"
+    ],
+    "answer": 0,
+    "explanation": "A good decision considers concerns and alternatives before choosing an action."
+  },
+  {
+    "topic": "Skills",
+    "question": "Which would best show younger students how to get to three important places in the school?",
+    "choices": [
+      "A big labelled map with a simple key",
+      "A long paragraph full of street names",
+      "An unlabelled chart with three colours",
+      "A timeline of the school's history"
+    ],
+    "answer": 0,
+    "explanation": "Think of your audience and purpose: a clear map helps people find places."
+  },
+  {
+    "topic": "Skills",
+    "question": "What belongs in a short biography of a local volunteer?",
+    "choices": [
+      "Facts from sources about their life and why their work mattered",
+      "An invented date to make the story more exciting",
+      "Every other person's life story in the suburb",
+      "Only the student's opinion about the volunteer"
+    ],
+    "answer": 0,
+    "explanation": "A biography tells a person's story using researched facts and experiences."
+  },
+  {
+    "topic": "Skills",
+    "question": "A generated image shows a Christmas market in the snow. What can you use to check whether a real market was snowy last year?",
+    "choices": [
+      "A dated photo or weather record from the real place",
+      "The sharpest part of the generated image",
+      "Snow in a picture of a market in another country",
+      "The number of people who liked the generated image"
+    ],
+    "answer": 0,
+    "explanation": "A generated picture is an illustration, not a record of actual weather."
+  },
+  {
+    "topic": "Skills",
+    "question": "Students discover that a creek path collects lots of litter after events. Which action follows from that finding?",
+    "choices": [
+      "Share the evidence and propose bins or a clean-up plan",
+      "Ask people to plant trees in a different town",
+      "Report that litter is never a local problem",
+      "Stop recording what happens at future events"
+    ],
+    "answer": 0,
+    "explanation": "A sensible action links the evidence to a possible solution."
+  },
+  {
+    "topic": "Skills",
+    "question": "After researching a nearby town, which reflection shows new understanding?",
+    "choices": [
+      "I thought the market was new, but a 1965 notice shows it has been running for decades",
+      "I have finished the last slide",
+      "I liked the colour of the poster",
+      "I wrote three paragraphs in my report"
+    ],
+    "answer": 0,
+    "explanation": "A reflection explains what changed in your understanding and what evidence helped."
+  }
+]
