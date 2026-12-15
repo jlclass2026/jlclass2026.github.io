@@ -3152,14 +3152,7 @@
           "art": "assets/57b142bd7588422f8bd61cd4df57eda2d27ae89fe127b4154904928776aeea79.webp"
         }
       ],
-      "room": {
-        "flag": {
-          "held": false,
-          "art": null
-        },
-        "relics": [],
-        "relicUnknown": 0
-      }
+      "room": null
     },
     {
       "key": "708e15669b5ca0c1a65a36ceee2a105f",
