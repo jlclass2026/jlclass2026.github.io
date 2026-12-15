@@ -213,6 +213,11 @@
           "id": "weather_09_hail",
           "name": "Hailibop",
           "art": "assets/883d1feda00a9473e40a7a35eed2cfd8f3969436e9fb6a3421d0447ca2cece53.webp"
+        },
+        {
+          "id": "food_treats_04_salmon_sushi",
+          "name": "Salmon Sushi",
+          "art": "assets/47e0bba836a7014060a3df1cccc93febb39771cf775e6ec075d186ff711d7766.webp"
         }
       ],
       "room": {
